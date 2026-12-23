@@ -1,0 +1,130 @@
+[
+ {
+  "name": "en-editor",
+  "group": "screen",
+  "title": "The editor",
+  "caption": "Menus, tools, a formula bar and the sheet.",
+  "width": 2000,
+  "height": 1040
+ },
+ {
+  "name": "en-dark",
+  "group": "screen",
+  "title": "Dark appearance",
+  "caption": "The bars and the sheet follow the system.",
+  "width": 2000,
+  "height": 1040
+ },
+ {
+  "name": "ja-editor",
+  "group": "screen",
+  "title": "Japanese",
+  "caption": "Menus, dialogs and messages, in English or Japanese.",
+  "width": 2000,
+  "height": 1040
+ },
+ {
+  "name": "timesheet",
+  "group": "sheet",
+  "title": "Time sheet",
+  "caption": "Times, sums and a weekend in gray.",
+  "width": 1800,
+  "height": 920
+ },
+ {
+  "name": "stock",
+  "group": "sheet",
+  "title": "Stock list",
+  "caption": "Check boxes and choices beside the figures.",
+  "width": 1920,
+  "height": 840
+ },
+ {
+  "name": "en-format",
+  "group": "screen",
+  "title": "Style",
+  "caption": "Fonts, colors, alignment, formats and locks in one dialog.",
+  "width": 2000,
+  "height": 1040
+ },
+ {
+  "name": "lesson1_cells",
+  "group": "sheet",
+  "title": "A budget",
+  "caption": "Values, formulas and a format, in ten lines of code.",
+  "width": 1800,
+  "height": 600
+ },
+ {
+  "name": "lesson2_formulas",
+  "group": "sheet",
+  "title": "Formulas",
+  "caption": "The functions of 4D View. Excel's work too.",
+  "width": 1800,
+  "height": 660
+ },
+ {
+  "name": "lesson3_borders",
+  "group": "sheet",
+  "title": "Borders",
+  "caption": "Fourteen line styles, on any edge.",
+  "width": 1800,
+  "height": 660
+ },
+ {
+  "name": "lesson3_formats",
+  "group": "sheet",
+  "title": "Display formats",
+  "caption": "The formats of 4D, and Excel's.",
+  "width": 1800,
+  "height": 660
+ },
+ {
+  "name": "lesson3_styles",
+  "group": "sheet",
+  "title": "Styles",
+  "caption": "Fonts, colors, alignment, wrapping.",
+  "width": 1800,
+  "height": 800
+ },
+ {
+  "name": "lesson4_fill",
+  "group": "sheet",
+  "title": "A table from records",
+  "caption": "One call writes titles, rows and totals.",
+  "width": 1800,
+  "height": 860
+ },
+ {
+  "name": "lesson4_report",
+  "group": "sheet",
+  "title": "A report",
+  "caption": "One line for each group, computed from the records.",
+  "width": 1800,
+  "height": 540
+ },
+ {
+  "name": "lesson6_controls",
+  "group": "sheet",
+  "title": "Controls in cells",
+  "caption": "A check box, a menu and a button, tied to variables.",
+  "width": 1800,
+  "height": 540
+ },
+ {
+  "name": "lesson7_panes",
+  "group": "sheet",
+  "title": "Panes",
+  "caption": "The titles stay when the rows below scroll.",
+  "width": 1800,
+  "height": 860
+ },
+ {
+  "name": "lesson7_viewer",
+  "group": "sheet",
+  "title": "A viewer",
+  "caption": "No bars and no typing: a plain table.",
+  "width": 1800,
+  "height": 660
+ }
+]

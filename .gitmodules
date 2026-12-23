@@ -1,3 +1,6 @@
 [submodule "4D-Plugin-SDK"]
 	path = 4D-Plugin-SDK
 	url = https://github.com/4d/4D-Plugin-SDK.git
+[submodule "third_party/imgui"]
+	path = third_party/imgui
+	url = https://github.com/ocornut/imgui.git

@@ -1,0 +1,2 @@
+#pragma once
+namespace pv { inline constexpr const char* kVersion = "@VIEW_VERSION@"; }

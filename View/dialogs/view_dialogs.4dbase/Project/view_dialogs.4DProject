@@ -1,0 +1,4 @@
+{
+	"$comment": "Forms the 4D View plugin opens with PA_OpenDialog (Go to Full Window).",
+	"compatibilityVersion": 2100
+}

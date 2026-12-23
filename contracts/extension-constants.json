@@ -1,0 +1,60 @@
+{
+ "schema": 1,
+ "note": "Constants added to those of 4D View 2004. Values start at 100 in each theme, so they never meet a legacy value.",
+ "constants": [
+  {
+   "theme": "pv_document_format",
+   "name": "pv xlsx",
+   "value": 100,
+   "read": true,
+   "write": true,
+   "about": "Excel workbook"
+  },
+  {
+   "theme": "pv_document_format",
+   "name": "pv csv",
+   "value": 102,
+   "read": true,
+   "write": true,
+   "about": "Comma-separated values, UTF-8"
+  },
+  {
+   "theme": "pv_document_format",
+   "name": "pv pdf",
+   "value": 103,
+   "read": false,
+   "write": true,
+   "about": "PDF"
+  },
+  {
+   "theme": "pv_document_format",
+   "name": "pv png",
+   "value": 104,
+   "read": false,
+   "write": true,
+   "about": "PNG picture"
+  },
+  {
+   "theme": "pv_document_format",
+   "name": "pv jpeg",
+   "value": 105,
+   "read": false,
+   "write": true,
+   "about": "JPEG picture"
+  },
+  {
+   "theme": "pv_document_format",
+   "name": "pv svg",
+   "value": 106,
+   "read": false,
+   "write": true,
+   "about": "SVG picture"
+  },
+  {
+   "theme": "pv_event",
+   "name": "pv on zoom changed",
+   "value": 100,
+   "about": "The user changed the zoom factor"
+  }
+ ]
+}

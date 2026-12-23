@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="View" uuid="419913B74CD75924AE07C18D45561427" collation_locale="en">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Companies" uuid="3745204C327055E9B154863C08DECF40" id="1">
+		<field name="ID" uuid="C82A3E7F97255D59BDBDE2234134EA9C" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="name" uuid="E3A9CC3A8A09564B8165BC677CA37812" type="10" limiting_length="80" id="2"/>
+		<field name="city" uuid="FE407EAAAF2D5B54885FE74CFF41700F" type="10" limiting_length="80" id="3"/>
+		<primary_key field_name="ID" field_uuid="C82A3E7F97255D59BDBDE2234134EA9C"/>
+	</table>
+	<table name="People" uuid="E5237519CDBB5BA28C2B3396E7042936" id="2">
+		<field name="ID" uuid="E2629EBB87C250AE88D2A23B2EABBDCD" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="firstname" uuid="027F7C8EB4505B0E9D93177B52F66476" type="10" limiting_length="40" id="2"/>
+		<field name="name" uuid="1E5BF8275B0D5A2E9D6862B1AD0BBCC4" type="10" limiting_length="80" id="3"/>
+		<field name="salary" uuid="6481AB5FE93352FCB40F4292A4A9DDA7" type="6" id="4"/>
+		<field name="born" uuid="8F82A2141E2F545CA42E5625280F4F20" type="8" id="5"/>
+		<field name="starts" uuid="55D23B508A8E57FC8948E6A3B64E841F" type="9" id="6"/>
+		<field name="active" uuid="988ADAEE4ED353508B0E4B36A2BD44AE" type="1" id="7"/>
+		<field name="level" uuid="D67638257A1656008267413E29157897" type="3" id="8"/>
+		<field name="photo" uuid="538309FD12075C59A97E5C3BB9882866" type="12" id="9"/>
+		<field name="company_id" uuid="F3361CA4B3F0511F9180C9690A392A9B" type="4" id="10"/>
+		<primary_key field_name="ID" field_uuid="E2629EBB87C250AE88D2A23B2EABBDCD"/>
+	</table>
+	<table name="Budgets" uuid="DD8F0FC8A4E85F33BD0F5AD59F57A459" id="3">
+		<field name="ID" uuid="DBDCC5D6727E52C9887DBB2095DB34C0" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="name" uuid="6FBB9D1FBE245A029C18FFF89219E7E8" type="10" limiting_length="80" id="2"/>
+		<field name="sheet_" uuid="E913DE4FCB575AA29202B09A4BBD4B61" type="18" id="3"/>
+		<primary_key field_name="ID" field_uuid="DBDCC5D6727E52C9887DBB2095DB34C0"/>
+	</table>
+	<relation uuid="181ED8E4057A5BEAA7B0437B0112CC3E" name_Nto1="company" name_1toN="people" auto_load_Nto1="true" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F3361CA4B3F0511F9180C9690A392A9B" name="company_id">
+				<table_ref uuid="E5237519CDBB5BA28C2B3396E7042936" name="People"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="C82A3E7F97255D59BDBDE2234134EA9C" name="ID">
+				<table_ref uuid="3745204C327055E9B154863C08DECF40" name="Companies"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="1B4CDEE0814754C58843909E41C12BDE" type="1">
+		<field_ref uuid="DBDCC5D6727E52C9887DBB2095DB34C0" name="ID">
+			<table_ref uuid="DD8F0FC8A4E85F33BD0F5AD59F57A459" name="Budgets"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="720792F337EF5414B31001B34BC92BD3" type="1">
+		<field_ref uuid="E2629EBB87C250AE88D2A23B2EABBDCD" name="ID">
+			<table_ref uuid="E5237519CDBB5BA28C2B3396E7042936" name="People"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="7AA12C3C8B205E778D56E369A5E51EC0" type="1">
+		<field_ref uuid="C82A3E7F97255D59BDBDE2234134EA9C" name="ID">
+			<table_ref uuid="3745204C327055E9B154863C08DECF40" name="Companies"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="false"/>
+	</base_extra>
+</base>

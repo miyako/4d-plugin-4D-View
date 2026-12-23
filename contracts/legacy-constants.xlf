@@ -1,0 +1,660 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<xliff version="1.0" xmlns:d4="http://www.4d.com/d4-ns">
+<header>
+    <note>4D View</note>
+</header>
+<group resname="themes">
+    <trans-unit id="pv_area_properties" resname="pv_area_properties" translate="no">
+        <source>PV Area properties</source>
+    </trans-unit>
+    <trans-unit id="pv_arrow_keys" resname="pv_arrow_keys" translate="no">
+        <source>PV Arrow keys</source>
+    </trans-unit>
+    <trans-unit id="pv_border_edge" resname="pv_border_edge" translate="no">
+        <source>PV Border edge</source>
+    </trans-unit>
+    <trans-unit id="pv_border_style" resname="pv_border_style" translate="no">
+        <source>PV Border style</source>
+    </trans-unit>
+    <trans-unit id="pv_carriage_return" resname="pv_carriage_return" translate="no">
+        <source>PV Carriage return</source>
+    </trans-unit>
+    <trans-unit id="pv_cell_properties" resname="pv_cell_properties" translate="no">
+        <source>PV Cell properties</source>
+    </trans-unit>
+    <trans-unit id="pv_cell_value_type" resname="pv_cell_value_type" translate="no">
+        <source>PV Cell value type</source>
+    </trans-unit>
+    <trans-unit id="pv_commands" resname="pv_commands" translate="no">
+        <source>PV Commands</source>
+    </trans-unit>
+    <trans-unit id="pv_control" resname="pv_control" translate="no">
+        <source>PV Control</source>
+    </trans-unit>
+    <trans-unit id="pv_directions" resname="pv_directions" translate="no">
+        <source>PV Directions</source>
+    </trans-unit>
+    <trans-unit id="pv_document_format" resname="pv_document_format" translate="no">
+        <source>PV Document format</source>
+    </trans-unit>
+    <trans-unit id="pv_document_properties" resname="pv_document_properties" translate="no">
+        <source>PV Document properties</source>
+    </trans-unit>
+    <trans-unit id="pv_drag_drop_allowed" resname="pv_drag_drop_allowed" translate="no">
+        <source>PV Drag drop allowed</source>
+    </trans-unit>
+    <trans-unit id="pv_drop_action" resname="pv_drop_action" translate="no">
+        <source>PV Drop action</source>
+    </trans-unit>
+    <trans-unit id="pv_drop_info" resname="pv_drop_info" translate="no">
+        <source>PV Drop info</source>
+    </trans-unit>
+    <trans-unit id="pv_drop_mode" resname="pv_drop_mode" translate="no">
+        <source>PV Drop mode</source>
+    </trans-unit>
+    <trans-unit id="pv_event" resname="pv_event" translate="no">
+        <source>PV Event</source>
+    </trans-unit>
+    <trans-unit id="pv_header_sort" resname="pv_header_sort" translate="no">
+        <source>PV Header sort</source>
+    </trans-unit>
+    <trans-unit id="pv_headers_footers" resname="pv_headers_footers" translate="no">
+        <source>PV Headers &amp; footers</source>
+    </trans-unit>
+    <trans-unit id="pv_input_enter_key_mode" resname="pv_input_enter_key_mode" translate="no">
+        <source>PV Input enter key mode</source>
+    </trans-unit>
+    <trans-unit id="pv_pane_properties" resname="pv_pane_properties" translate="no">
+        <source>PV Pane properties</source>
+    </trans-unit>
+    <trans-unit id="pv_picture_mapping_mode" resname="pv_picture_mapping_mode" translate="no">
+        <source>PV Picture mapping mode</source>
+    </trans-unit>
+    <trans-unit id="pv_picture_properties" resname="pv_picture_properties" translate="no">
+        <source>PV Picture properties</source>
+    </trans-unit>
+    <trans-unit id="pv_plugin_properties" resname="pv_plugin_properties" translate="no">
+        <source>PV Plugin properties</source>
+    </trans-unit>
+    <trans-unit id="pv_print_properties" resname="pv_print_properties" translate="no">
+        <source>PV Print properties</source>
+    </trans-unit>
+    <trans-unit id="pv_print_values" resname="pv_print_values" translate="no">
+        <source>PV Print values</source>
+    </trans-unit>
+    <trans-unit id="pv_report_functions" resname="pv_report_functions" translate="no">
+        <source>PV Report functions</source>
+    </trans-unit>
+    <trans-unit id="pv_select_mode" resname="pv_select_mode" translate="no">
+        <source>PV Select mode</source>
+    </trans-unit>
+    <trans-unit id="pv_selection_action" resname="pv_selection_action" translate="no">
+        <source>PV Selection action</source>
+    </trans-unit>
+    <trans-unit id="pv_style_format_date_time" resname="pv_style_format_date_time" translate="no">
+        <source>PV Style format date time</source>
+    </trans-unit>
+    <trans-unit id="pv_style_properties" resname="pv_style_properties" translate="no">
+        <source>PV Style properties</source>
+    </trans-unit>
+    <trans-unit id="pv_style_special_values" resname="pv_style_special_values" translate="no">
+        <source>PV Style special values</source>
+    </trans-unit>
+    <trans-unit id="pv_style_values" resname="pv_style_values" translate="no">
+        <source>PV Style values</source>
+    </trans-unit>
+    <trans-unit id="pv_triggers" resname="pv_triggers" translate="no">
+        <source>PV Triggers</source>
+    </trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_area_properties">
+    <trans-unit d4:value="39:L" id="pv_allow_undo_redo"><source>pv allow undo redo</source></trans-unit>
+    <trans-unit d4:value="9:L" id="pv_arrow_keys"><source>pv arrow keys</source></trans-unit>
+    <trans-unit d4:value="8:L" id="pv_carriage_return"><source>pv carriage return</source></trans-unit>
+    <trans-unit d4:value="21:L" id="pv_column_headers_height"><source>pv column headers height</source></trans-unit>
+    <trans-unit d4:value="19:L" id="pv_copy_hidden"><source>pv copy hidden</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_current_cell_highlight"><source>pv current cell highlight</source></trans-unit>
+    <trans-unit d4:value="13:L" id="pv_drag_allowed"><source>pv drag allowed</source></trans-unit>
+    <trans-unit d4:value="12:L" id="pv_drag_trigger"><source>pv drag trigger</source></trans-unit>
+    <trans-unit d4:value="33:L" id="pv_drop_allowed"><source>pv drop allowed</source></trans-unit>
+    <trans-unit d4:value="14:L" id="pv_drop_mode"><source>pv drop mode</source></trans-unit>
+    <trans-unit d4:value="17:L" id="pv_field_tag"><source>pv field tag</source></trans-unit>
+    <trans-unit d4:value="18:L" id="pv_field_wrapper"><source>pv field wrapper</source></trans-unit>
+    <trans-unit d4:value="20:L" id="pv_headers_sort"><source>pv headers sort</source></trans-unit>
+    <trans-unit d4:value="11:L" id="pv_hor_pane_count"><source>pv hor pane count</source></trans-unit>
+    <trans-unit d4:value="15:L" id="pv_input_enter_key_mode"><source>pv input enter key mode</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_input_trigger"><source>pv input trigger</source></trans-unit>
+    <trans-unit d4:value="16:L" id="pv_record_tag"><source>pv record tag</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_resizable_columns"><source>pv resizable columns</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_resizable_rows"><source>pv resizable rows</source></trans-unit>
+    <trans-unit d4:value="22:L" id="pv_row_headers_width"><source>pv row headers width</source></trans-unit>
+    <trans-unit d4:value="37:L" id="pv_saving_dialog"><source>pv saving dialog</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_select_highlight"><source>pv select highlight</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_select_mode"><source>pv select mode</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_select_null"><source>pv select null</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_select_trigger"><source>pv select trigger</source></trans-unit>
+    <trans-unit d4:value="29:L" id="pv_show_borders_toolbar"><source>pv show borders toolbar</source></trans-unit>
+    <trans-unit d4:value="23:L" id="pv_show_column_headers"><source>pv show column headers</source></trans-unit>
+    <trans-unit d4:value="30:L" id="pv_show_formula_toolbar"><source>pv show formula toolbar</source></trans-unit>
+    <trans-unit d4:value="31:L" id="pv_show_hor_grid"><source>pv show hor grid</source></trans-unit>
+    <trans-unit d4:value="34:L" id="pv_show_hor_scrollbar"><source>pv show hor scrollbar</source></trans-unit>
+    <trans-unit d4:value="25:L" id="pv_show_menu_bar"><source>pv show menu bar</source></trans-unit>
+    <trans-unit d4:value="27:L" id="pv_show_numbers_toolbar"><source>pv show numbers toolbar</source></trans-unit>
+    <trans-unit d4:value="24:L" id="pv_show_row_headers"><source>pv show row headers</source></trans-unit>
+    <trans-unit d4:value="40:L" id="pv_show_selection"><source>pv show selection</source></trans-unit>
+    <trans-unit d4:value="26:L" id="pv_show_standard_toolbar"><source>pv show standard toolbar</source></trans-unit>
+    <trans-unit d4:value="28:L" id="pv_show_style_toolbar"><source>pv show style toolbar</source></trans-unit>
+    <trans-unit d4:value="32:L" id="pv_show_vert_grid"><source>pv show vert grid</source></trans-unit>
+    <trans-unit d4:value="35:L" id="pv_show_vert_scrollbar"><source>pv show vert scrollbar</source></trans-unit>
+    <trans-unit d4:value="10:L" id="pv_vert_pane_count"><source>pv vert pane count</source></trans-unit>
+    <trans-unit d4:value="36:L" id="pv_zoom_factor"><source>pv zoom factor</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_arrow_keys">
+    <trans-unit d4:value="0:L" id="pv_arrow_keys_allowed"><source>pv arrow keys allowed</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_arrow_keys_not_allowed"><source>pv arrow keys not allowed</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_right_and_left_arrow_keys"><source>pv right and left arrow keys</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_top_and_bottom_arrow_keys"><source>pv top and bottom arrow keys</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_border_edge">
+    <trans-unit d4:value="8:L" id="pv_border_edge_bottom"><source>pv border edge bottom</source></trans-unit>
+    <trans-unit d4:value="16:L" id="pv_border_edge_inner_hor"><source>pv border edge inner hor</source></trans-unit>
+    <trans-unit d4:value="32:L" id="pv_border_edge_inner_vert"><source>pv border edge inner vert</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_border_edge_left"><source>pv border edge left</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_border_edge_right"><source>pv border edge right</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_border_edge_top"><source>pv border edge top</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_border_style">
+    <trans-unit d4:value="1:L" id="pv_border_style_1"><source>pv border style 1</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_border_style_111"><source>pv border style 111</source></trans-unit>
+    <trans-unit d4:value="9:L" id="pv_border_style_112"><source>pv border style 112</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_border_style_2"><source>pv border style 2</source></trans-unit>
+    <trans-unit d4:value="8:L" id="pv_border_style_211"><source>pv border style 211</source></trans-unit>
+    <trans-unit d4:value="10:L" id="pv_border_style_212"><source>pv border style 212</source></trans-unit>
+    <trans-unit d4:value="11:L" id="pv_border_style_222"><source>pv border style 222</source></trans-unit>
+    <trans-unit d4:value="12:L" id="pv_border_style_232"><source>pv border style 232</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_border_style_3"><source>pv border style 3</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_border_style_4"><source>pv border style 4</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_border_style_5"><source>pv border style 5</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_border_style_6"><source>pv border style 6</source></trans-unit>
+    <trans-unit d4:value="14:L" id="pv_border_style_half"><source>pv border style half</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_border_style_none"><source>pv border style none</source></trans-unit>
+    <trans-unit d4:value="13:L" id="pv_border_style_quarter"><source>pv border style quarter</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_carriage_return">
+    <trans-unit d4:value="1:L" id="pv_cr_allowed"><source>pv cr allowed</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_cr_allowed_with_ctrl"><source>pv cr allowed with ctrl</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_cr_allowed_with_shift"><source>pv cr allowed with shift</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_cr_not_allowed"><source>pv cr not allowed</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_cell_properties">
+    <trans-unit d4:value="0:L" id="pv_add_name"><source>pv add name</source></trans-unit>
+    <trans-unit d4:value="101:L" id="pv_cell_height"><source>pv cell height</source></trans-unit>
+    <trans-unit d4:value="100:L" id="pv_cell_width"><source>pv cell width</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_replace_name"><source>pv replace name</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_cell_value_type">
+    <trans-unit d4:value="6:L" id="pv_value_type_boolean"><source>pv value type boolean</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_value_type_date"><source>pv value type date</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_value_type_date_time"><source>pv value type date time</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_value_type_none"><source>pv value type none</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_value_type_numeric"><source>pv value type numeric</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_value_type_picture"><source>pv value type picture</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_value_type_string"><source>pv value type string</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_value_type_time"><source>pv value type time</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_commands">
+    <trans-unit d4:value="120:L" id="pv_cmd_calculate_now"><source>pv cmd calculate now</source></trans-unit>
+    <trans-unit d4:value="119:L" id="pv_cmd_calculation_mode"><source>pv cmd calculation mode</source></trans-unit>
+    <trans-unit d4:value="213:L" id="pv_cmd_db_import_fields"><source>pv cmd db import fields</source></trans-unit>
+    <trans-unit d4:value="214:L" id="pv_cmd_db_import_report"><source>pv cmd db import report</source></trans-unit>
+    <trans-unit d4:value="215:L" id="pv_cmd_db_linked_cells"><source>pv cmd db linked cells</source></trans-unit>
+    <trans-unit d4:value="217:L" id="pv_cmd_db_linked_pictures"><source>pv cmd db linked pictures</source></trans-unit>
+    <trans-unit d4:value="109:L" id="pv_cmd_document_information"><source>pv cmd document information</source></trans-unit>
+    <trans-unit d4:value="234:L" id="pv_cmd_edit_clear_all"><source>pv cmd edit clear all</source></trans-unit>
+    <trans-unit d4:value="233:L" id="pv_cmd_edit_clear_borders"><source>pv cmd edit clear borders</source></trans-unit>
+    <trans-unit d4:value="232:L" id="pv_cmd_edit_clear_formats"><source>pv cmd edit clear formats</source></trans-unit>
+    <trans-unit d4:value="230:L" id="pv_cmd_edit_clear_formulas"><source>pv cmd edit clear formulas</source></trans-unit>
+    <trans-unit d4:value="235:L" id="pv_cmd_edit_clear_other"><source>pv cmd edit clear other</source></trans-unit>
+    <trans-unit d4:value="231:L" id="pv_cmd_edit_clear_values"><source>pv cmd edit clear values</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_cmd_edit_copy"><source>pv cmd edit copy</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_cmd_edit_cut"><source>pv cmd edit cut</source></trans-unit>
+    <trans-unit d4:value="136:L" id="pv_cmd_edit_delete"><source>pv cmd edit delete</source></trans-unit>
+    <trans-unit d4:value="134:L" id="pv_cmd_edit_fill_down"><source>pv cmd edit fill down</source></trans-unit>
+    <trans-unit d4:value="135:L" id="pv_cmd_edit_fill_right"><source>pv cmd edit fill right</source></trans-unit>
+    <trans-unit d4:value="125:L" id="pv_cmd_edit_find"><source>pv cmd edit find</source></trans-unit>
+    <trans-unit d4:value="126:L" id="pv_cmd_edit_find_next"><source>pv cmd edit find next</source></trans-unit>
+    <trans-unit d4:value="129:L" id="pv_cmd_edit_go_to"><source>pv cmd edit go to</source></trans-unit>
+    <trans-unit d4:value="130:L" id="pv_cmd_edit_go_to_last_cell"><source>pv cmd edit go to last cell</source></trans-unit>
+    <trans-unit d4:value="124:L" id="pv_cmd_edit_move"><source>pv cmd edit move</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_cmd_edit_paste"><source>pv cmd edit paste</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_cmd_edit_redo"><source>pv cmd edit redo</source></trans-unit>
+    <trans-unit d4:value="122:L" id="pv_cmd_edit_repeat"><source>pv cmd edit repeat</source></trans-unit>
+    <trans-unit d4:value="127:L" id="pv_cmd_edit_replace"><source>pv cmd edit replace</source></trans-unit>
+    <trans-unit d4:value="128:L" id="pv_cmd_edit_replace_next"><source>pv cmd edit replace next</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_cmd_edit_select_all"><source>pv cmd edit select all</source></trans-unit>
+    <trans-unit d4:value="170:L" id="pv_cmd_edit_set_name"><source>pv cmd edit set name</source></trans-unit>
+    <trans-unit d4:value="131:L" id="pv_cmd_edit_sort"><source>pv cmd edit sort</source></trans-unit>
+    <trans-unit d4:value="123:L" id="pv_cmd_edit_special_paste"><source>pv cmd edit special paste</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_cmd_edit_undo"><source>pv cmd edit undo</source></trans-unit>
+    <trans-unit d4:value="105:L" id="pv_cmd_export"><source>pv cmd export</source></trans-unit>
+    <trans-unit d4:value="107:L" id="pv_cmd_export_area_clear"><source>pv cmd export area clear</source></trans-unit>
+    <trans-unit d4:value="106:L" id="pv_cmd_export_area_set"><source>pv cmd export area set</source></trans-unit>
+    <trans-unit d4:value="108:L" id="pv_cmd_export_area_show"><source>pv cmd export area show</source></trans-unit>
+    <trans-unit d4:value="100:L" id="pv_cmd_file_new"><source>pv cmd file new</source></trans-unit>
+    <trans-unit d4:value="101:L" id="pv_cmd_file_open"><source>pv cmd file open</source></trans-unit>
+    <trans-unit d4:value="110:L" id="pv_cmd_file_page_setup"><source>pv cmd file page setup</source></trans-unit>
+    <trans-unit d4:value="118:L" id="pv_cmd_file_preferences"><source>pv cmd file preferences</source></trans-unit>
+    <trans-unit d4:value="114:L" id="pv_cmd_file_print_document"><source>pv cmd file print document</source></trans-unit>
+    <trans-unit d4:value="113:L" id="pv_cmd_file_print_formulas"><source>pv cmd file print formulas</source></trans-unit>
+    <trans-unit d4:value="112:L" id="pv_cmd_file_print_preview"><source>pv cmd file print preview</source></trans-unit>
+    <trans-unit d4:value="111:L" id="pv_cmd_file_printing_options"><source>pv cmd file printing options</source></trans-unit>
+    <trans-unit d4:value="102:L" id="pv_cmd_file_save"><source>pv cmd file save</source></trans-unit>
+    <trans-unit d4:value="103:L" id="pv_cmd_file_save_as"><source>pv cmd file save as</source></trans-unit>
+    <trans-unit d4:value="104:L" id="pv_cmd_file_save_template"><source>pv cmd file save template</source></trans-unit>
+    <trans-unit d4:value="202:L" id="pv_cmd_format_borders"><source>pv cmd format borders</source></trans-unit>
+    <trans-unit d4:value="187:L" id="pv_cmd_format_cells"><source>pv cmd format cells</source></trans-unit>
+    <trans-unit d4:value="175:L" id="pv_cmd_format_col_default_w"><source>pv cmd format col default W</source></trans-unit>
+    <trans-unit d4:value="174:L" id="pv_cmd_format_column_auto_width"><source>pv cmd format column auto width</source></trans-unit>
+    <trans-unit d4:value="179:L" id="pv_cmd_format_column_hide"><source>pv cmd format column hide</source></trans-unit>
+    <trans-unit d4:value="180:L" id="pv_cmd_format_column_show"><source>pv cmd format column show</source></trans-unit>
+    <trans-unit d4:value="173:L" id="pv_cmd_format_column_width"><source>pv cmd format column width</source></trans-unit>
+    <trans-unit d4:value="177:L" id="pv_cmd_format_row_auto_height"><source>pv cmd format row auto height</source></trans-unit>
+    <trans-unit d4:value="178:L" id="pv_cmd_format_row_default_h"><source>pv cmd format row default H</source></trans-unit>
+    <trans-unit d4:value="176:L" id="pv_cmd_format_row_height"><source>pv cmd format row height</source></trans-unit>
+    <trans-unit d4:value="181:L" id="pv_cmd_format_row_hide"><source>pv cmd format row hide</source></trans-unit>
+    <trans-unit d4:value="182:L" id="pv_cmd_format_row_show"><source>pv cmd format row show</source></trans-unit>
+    <trans-unit d4:value="188:L" id="pv_cmd_format_style_sheets"><source>pv cmd format style sheets</source></trans-unit>
+    <trans-unit d4:value="121:L" id="pv_cmd_freeze_references"><source>pv cmd freeze references</source></trans-unit>
+    <trans-unit d4:value="20:L" id="pv_cmd_go_to_full_screen"><source>pv cmd go to full screen</source></trans-unit>
+    <trans-unit d4:value="154:L" id="pv_cmd_insert_cell"><source>pv cmd insert cell</source></trans-unit>
+    <trans-unit d4:value="155:L" id="pv_cmd_insert_column"><source>pv cmd insert column</source></trans-unit>
+    <trans-unit d4:value="211:L" id="pv_cmd_insert_column_break"><source>pv cmd insert column break</source></trans-unit>
+    <trans-unit d4:value="156:L" id="pv_cmd_insert_row"><source>pv cmd insert row</source></trans-unit>
+    <trans-unit d4:value="212:L" id="pv_cmd_insert_row_break"><source>pv cmd insert row break</source></trans-unit>
+    <trans-unit d4:value="219:L" id="pv_cmd_linked_columns_arrays"><source>pv cmd linked columns arrays</source></trans-unit>
+    <trans-unit d4:value="218:L" id="pv_cmd_linked_columns_fields"><source>pv cmd linked columns fields</source></trans-unit>
+    <trans-unit d4:value="116:L" id="pv_cmd_print_area_clear"><source>pv cmd print area clear</source></trans-unit>
+    <trans-unit d4:value="115:L" id="pv_cmd_print_area_set"><source>pv cmd print area set</source></trans-unit>
+    <trans-unit d4:value="117:L" id="pv_cmd_print_area_show"><source>pv cmd print area show</source></trans-unit>
+    <trans-unit d4:value="183:L" id="pv_cmd_security_hide"><source>pv cmd security hide</source></trans-unit>
+    <trans-unit d4:value="185:L" id="pv_cmd_security_lock"><source>pv cmd security lock</source></trans-unit>
+    <trans-unit d4:value="184:L" id="pv_cmd_security_show"><source>pv cmd security show</source></trans-unit>
+    <trans-unit d4:value="186:L" id="pv_cmd_security_unlock"><source>pv cmd security unlock</source></trans-unit>
+    <trans-unit d4:value="142:L" id="pv_cmd_view_col_headers"><source>pv cmd view col headers</source></trans-unit>
+    <trans-unit d4:value="141:L" id="pv_cmd_view_formula"><source>pv cmd view formula</source></trans-unit>
+    <trans-unit d4:value="144:L" id="pv_cmd_view_grid"><source>pv cmd view grid</source></trans-unit>
+    <trans-unit d4:value="146:L" id="pv_cmd_view_hscrollbar"><source>pv cmd view Hscrollbar</source></trans-unit>
+    <trans-unit d4:value="140:L" id="pv_cmd_view_menu_bar"><source>pv cmd view menu bar</source></trans-unit>
+    <trans-unit d4:value="147:L" id="pv_cmd_view_page_breaks"><source>pv cmd view page breaks</source></trans-unit>
+    <trans-unit d4:value="149:L" id="pv_cmd_view_pictures"><source>pv cmd view pictures</source></trans-unit>
+    <trans-unit d4:value="148:L" id="pv_cmd_view_references"><source>pv cmd view references</source></trans-unit>
+    <trans-unit d4:value="143:L" id="pv_cmd_view_row_headers"><source>pv cmd view row headers</source></trans-unit>
+    <trans-unit d4:value="153:L" id="pv_cmd_view_toolbar_border"><source>pv cmd view toolbar border</source></trans-unit>
+    <trans-unit d4:value="151:L" id="pv_cmd_view_toolbar_number"><source>pv cmd view toolbar number</source></trans-unit>
+    <trans-unit d4:value="150:L" id="pv_cmd_view_toolbar_standard"><source>pv cmd view toolbar standard</source></trans-unit>
+    <trans-unit d4:value="152:L" id="pv_cmd_view_toolbar_style"><source>pv cmd view toolbar style</source></trans-unit>
+    <trans-unit d4:value="145:L" id="pv_cmd_view_vscrollbar"><source>pv cmd view Vscrollbar</source></trans-unit>
+    <trans-unit d4:value="207:L" id="pv_pal_border_all"><source>pv pal border all</source></trans-unit>
+    <trans-unit d4:value="203:L" id="pv_pal_border_bottom"><source>pv pal border bottom</source></trans-unit>
+    <trans-unit d4:value="210:L" id="pv_pal_border_color"><source>pv pal border color</source></trans-unit>
+    <trans-unit d4:value="205:L" id="pv_pal_border_columns"><source>pv pal border columns</source></trans-unit>
+    <trans-unit d4:value="204:L" id="pv_pal_border_frame"><source>pv pal border frame</source></trans-unit>
+    <trans-unit d4:value="209:L" id="pv_pal_border_kind"><source>pv pal border kind</source></trans-unit>
+    <trans-unit d4:value="208:L" id="pv_pal_border_none"><source>pv pal border none</source></trans-unit>
+    <trans-unit d4:value="206:L" id="pv_pal_border_rows"><source>pv pal border rows</source></trans-unit>
+    <trans-unit d4:value="160:L" id="pv_pal_format_string"><source>pv pal format string</source></trans-unit>
+    <trans-unit d4:value="221:L" id="pv_pal_formula_cancel"><source>pv pal formula cancel</source></trans-unit>
+    <trans-unit d4:value="222:L" id="pv_pal_formula_validate"><source>pv pal formula validate</source></trans-unit>
+    <trans-unit d4:value="189:L" id="pv_pal_number_align_auto"><source>pv pal number align auto</source></trans-unit>
+    <trans-unit d4:value="191:L" id="pv_pal_number_align_center"><source>pv pal number align center</source></trans-unit>
+    <trans-unit d4:value="190:L" id="pv_pal_number_align_left"><source>pv pal number align left</source></trans-unit>
+    <trans-unit d4:value="192:L" id="pv_pal_number_align_right"><source>pv pal number align right</source></trans-unit>
+    <trans-unit d4:value="201:L" id="pv_pal_number_money"><source>pv pal number money</source></trans-unit>
+    <trans-unit d4:value="200:L" id="pv_pal_number_percentage"><source>pv pal number percentage</source></trans-unit>
+    <trans-unit d4:value="199:L" id="pv_pal_number_scientific"><source>pv pal number scientific</source></trans-unit>
+    <trans-unit d4:value="132:L" id="pv_pal_standard_sort_asc"><source>pv pal standard sort asc</source></trans-unit>
+    <trans-unit d4:value="133:L" id="pv_pal_standard_sort_desc"><source>pv pal standard sort desc</source></trans-unit>
+    <trans-unit d4:value="139:L" id="pv_pal_standard_zoom"><source>pv pal standard zoom</source></trans-unit>
+    <trans-unit d4:value="196:L" id="pv_pal_style_bold"><source>pv pal style bold</source></trans-unit>
+    <trans-unit d4:value="193:L" id="pv_pal_style_font_name"><source>pv pal style font name</source></trans-unit>
+    <trans-unit d4:value="194:L" id="pv_pal_style_font_size"><source>pv pal style font size</source></trans-unit>
+    <trans-unit d4:value="197:L" id="pv_pal_style_italic"><source>pv pal style italic</source></trans-unit>
+    <trans-unit d4:value="195:L" id="pv_pal_style_style_sheet"><source>pv pal style style sheet</source></trans-unit>
+    <trans-unit d4:value="198:L" id="pv_pal_style_underline"><source>pv pal style underline</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_control">
+    <trans-unit d4:value="3:L" id="pv_control_check_box"><source>pv control check box</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_control_combo_box"><source>pv control combo box</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_control_drop_down"><source>pv control drop down</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_control_none"><source>pv control none</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_control_push_button"><source>pv control push button</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_control_radio_button"><source>pv control radio button</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_directions">
+    <trans-unit d4:value="1:L" id="pv_to_the_bottom"><source>pv to the bottom</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_to_the_left"><source>pv to the left</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_to_the_right"><source>pv to the right</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_to_the_top"><source>pv to the top</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_document_format">
+    <trans-unit d4:value="3:L" id="pv_html"><source>pv html</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_sylk"><source>pv sylk</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_tab_tab_return"><source>pv tab tab return</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_view"><source>pv view</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_document_properties">
+    <trans-unit d4:value="0:L" id="pv_column_count"><source>pv column count</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_document_modified"><source>pv document modified</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_no_external_call"><source>pv no external call</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_picture_count"><source>pv picture count</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_row_count"><source>pv row count</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_drag_drop_allowed">
+    <trans-unit d4:value="1024:L" id="pv_dd_4d_objects"><source>pv DD 4D objects</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_dd_adjacent_cells"><source>pv DD adjacent cells</source></trans-unit>
+    <trans-unit d4:value="256:L" id="pv_dd_adjacent_columns"><source>pv DD adjacent columns</source></trans-unit>
+    <trans-unit d4:value="32:L" id="pv_dd_adjacent_rows"><source>pv DD adjacent rows</source></trans-unit>
+    <trans-unit d4:value="8:L" id="pv_dd_multiple_cells"><source>pv DD multiple cells</source></trans-unit>
+    <trans-unit d4:value="512:L" id="pv_dd_multiple_columns"><source>pv DD multiple columns</source></trans-unit>
+    <trans-unit d4:value="64:L" id="pv_dd_multiple_rows"><source>pv DD multiple rows</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_dd_not_allowed"><source>pv DD not allowed</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_dd_single_cell"><source>pv DD single cell</source></trans-unit>
+    <trans-unit d4:value="128:L" id="pv_dd_single_column"><source>pv DD single column</source></trans-unit>
+    <trans-unit d4:value="16:L" id="pv_dd_single_row"><source>pv DD single row</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_drop_action">
+    <trans-unit d4:value="1:L" id="pv_entire_area"><source>pv entire area</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_insert_cell_down"><source>pv insert cell down</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_insert_cell_right"><source>pv insert cell right</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_insert_column"><source>pv insert column</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_insert_row"><source>pv insert row</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_replace_cell"><source>pv replace cell</source></trans-unit>
+    <trans-unit d4:value="8:L" id="pv_replace_column"><source>pv replace column</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_replace_row"><source>pv replace row</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_drop_info">
+    <trans-unit d4:value="2:L" id="pv_drag_column"><source>pv drag column</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_drag_content"><source>pv drag content</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_drag_plugin"><source>pv drag plugin</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_drag_process"><source>pv drag process</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_drag_row"><source>pv drag row</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_drag_x_offset"><source>pv drag X offset</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_drag_y_offset"><source>pv drag Y offset</source></trans-unit>
+    <trans-unit d4:value="14:L" id="pv_drop_action"><source>pv drop action</source></trans-unit>
+    <trans-unit d4:value="9:L" id="pv_drop_column"><source>pv drop column</source></trans-unit>
+    <trans-unit d4:value="13:L" id="pv_drop_content"><source>pv drop content</source></trans-unit>
+    <trans-unit d4:value="8:L" id="pv_drop_plugin"><source>pv drop plugin</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_drop_process"><source>pv drop process</source></trans-unit>
+    <trans-unit d4:value="10:L" id="pv_drop_row"><source>pv drop row</source></trans-unit>
+    <trans-unit d4:value="11:L" id="pv_drop_x_offset"><source>pv drop X offset</source></trans-unit>
+    <trans-unit d4:value="12:L" id="pv_drop_y_offset"><source>pv drop Y offset</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_drop_mode">
+    <trans-unit d4:value="1:L" id="pv_drop_insert_only"><source>pv drop insert only</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_drop_insert_or_replace"><source>pv drop insert or replace</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_drop_replace_only"><source>pv drop replace only</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_event">
+    <trans-unit d4:value="8:L" id="pv_on_active_cell_changed"><source>pv on active cell changed</source></trans-unit>
+    <trans-unit d4:value="9:L" id="pv_on_cell_value_changed"><source>pv on cell value changed</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_on_clicked"><source>pv on clicked</source></trans-unit>
+    <trans-unit d4:value="12:L" id="pv_on_column_resize"><source>pv on column resize</source></trans-unit>
+    <trans-unit d4:value="14:L" id="pv_on_column_sort"><source>pv on column sort</source></trans-unit>
+    <trans-unit d4:value="15:L" id="pv_on_contextual_click"><source>pv on contextual click</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_on_double_clicked"><source>pv on double clicked</source></trans-unit>
+    <trans-unit d4:value="10:L" id="pv_on_drag"><source>pv on drag</source></trans-unit>
+    <trans-unit d4:value="11:L" id="pv_on_drop"><source>pv on drop</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_on_getting_focus"><source>pv on getting focus</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_on_keyboard"><source>pv on keyboard</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_on_losing_focus"><source>pv on losing focus</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_on_right_clicked"><source>pv on right clicked</source></trans-unit>
+    <trans-unit d4:value="13:L" id="pv_on_row_resize"><source>pv on row resize</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_on_scrolled"><source>pv on scrolled</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_on_selection_changed"><source>pv on selection changed</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_header_sort">
+    <trans-unit d4:value="2:L" id="pv_ascending_sort"><source>pv ascending sort</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_descending_sort"><source>pv descending sort</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_sort_allowed"><source>pv sort allowed</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_sort_not_allowed"><source>pv sort not allowed</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_headers_footers">
+    <trans-unit d4:value="5:L" id="pv_footer_center"><source>pv footer center</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_footer_left"><source>pv footer left</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_footer_right"><source>pv footer right</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_header_center"><source>pv header center</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_header_left"><source>pv header left</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_header_right"><source>pv header right</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_input_enter_key_mode">
+    <trans-unit d4:value="2:L" id="pv_enter_key_as_return"><source>pv enter key as return</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_enter_key_as_tab"><source>pv enter key as tab</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_enter_key_standard"><source>pv enter key standard</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_pane_properties">
+    <trans-unit d4:value="5:L" id="pv_pane_columns_count"><source>pv pane columns count</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_pane_first_column"><source>pv pane first column</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_pane_first_row"><source>pv pane first row</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_pane_lock_scrollbar"><source>pv pane lock scrollbar</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_pane_lock_splitter"><source>pv pane lock splitter</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_pane_relative_scroll"><source>pv pane relative scroll</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_pane_rows_count"><source>pv pane rows count</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_pane_size_in_pixels"><source>pv pane size in pixels</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_pane_true_scroll"><source>pv pane true scroll</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_pane_view_splitter_cursor"><source>pv pane view splitter cursor</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_picture_mapping_mode">
+    <trans-unit d4:value="3:L" id="pv_mapping_replicated"><source>pv mapping replicated</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_mapping_scaled_centered_prop"><source>pv mapping scaled centered prop</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_mapping_scaled_to_fit"><source>pv mapping scaled to fit</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_mapping_scaled_to_fit_prop"><source>pv mapping scaled to fit prop</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_mapping_trunc_non_centered"><source>pv mapping trunc non-centered</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_mapping_truncated_centered"><source>pv mapping truncated centered</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_picture_properties">
+    <trans-unit d4:value="8:L" id="pv_picture_background"><source>pv picture background</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_picture_column"><source>pv picture column</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_picture_data_height"><source>pv picture data height</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_picture_data_width"><source>pv picture data width</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_picture_display_height"><source>pv picture display height</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_picture_display_width"><source>pv picture display width</source></trans-unit>
+    <trans-unit d4:value="10:L" id="pv_picture_fixed_size"><source>pv picture fixed size</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_picture_hor_offset"><source>pv picture hor offset</source></trans-unit>
+    <trans-unit d4:value="11:L" id="pv_picture_locked"><source>pv picture locked</source></trans-unit>
+    <trans-unit d4:value="9:L" id="pv_picture_mapping_mode"><source>pv picture mapping mode</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_picture_row"><source>pv picture row</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_picture_vert_offset"><source>pv picture vert offset</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_plugin_properties">
+    <trans-unit d4:value="5:L" id="pv_button_height"><source>pv button height</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_button_width"><source>pv button width</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_confirm_convert_dialog"><source>pv confirm convert dialog</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_default_columns_count"><source>pv default columns count</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_default_rows_count"><source>pv default rows count</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_load_template_on_server"><source>pv load template on server</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_write_template_on_server"><source>pv write template on server</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_print_properties">
+    <trans-unit d4:value="10:L" id="pv_print_adjust_area"><source>pv print adjust area</source></trans-unit>
+    <trans-unit d4:value="26:L" id="pv_print_binding"><source>pv print binding</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_print_bottom_margin"><source>pv print bottom margin</source></trans-unit>
+    <trans-unit d4:value="9:L" id="pv_print_centered"><source>pv print centered</source></trans-unit>
+    <trans-unit d4:value="23:L" id="pv_print_color"><source>pv print color</source></trans-unit>
+    <trans-unit d4:value="18:L" id="pv_print_dead_bottom_margin"><source>pv print dead bottom margin</source></trans-unit>
+    <trans-unit d4:value="15:L" id="pv_print_dead_left_margin"><source>pv print dead left margin</source></trans-unit>
+    <trans-unit d4:value="17:L" id="pv_print_dead_right_margin"><source>pv print dead right margin</source></trans-unit>
+    <trans-unit d4:value="16:L" id="pv_print_dead_top_margin"><source>pv print dead top margin</source></trans-unit>
+    <trans-unit d4:value="24:L" id="pv_print_destination"><source>pv print destination</source></trans-unit>
+    <trans-unit d4:value="27:L" id="pv_print_document_name"><source>pv print document name</source></trans-unit>
+    <trans-unit d4:value="25:L" id="pv_print_double_sided"><source>pv print double sided</source></trans-unit>
+    <trans-unit d4:value="11:L" id="pv_print_frame_each_page"><source>pv print frame each page</source></trans-unit>
+    <trans-unit d4:value="12:L" id="pv_print_grid"><source>pv print grid</source></trans-unit>
+    <trans-unit d4:value="8:L" id="pv_print_headers"><source>pv print headers</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_print_left_margin"><source>pv print left margin</source></trans-unit>
+    <trans-unit d4:value="21:L" id="pv_print_number_copies"><source>pv print number copies</source></trans-unit>
+    <trans-unit d4:value="19:L" id="pv_print_orientation"><source>pv print orientation</source></trans-unit>
+    <trans-unit d4:value="28:L" id="pv_print_pages_from"><source>pv print pages from</source></trans-unit>
+    <trans-unit d4:value="29:L" id="pv_print_pages_to"><source>pv print pages to</source></trans-unit>
+    <trans-unit d4:value="14:L" id="pv_print_paper_height"><source>pv print paper height</source></trans-unit>
+    <trans-unit d4:value="22:L" id="pv_print_paper_source"><source>pv print paper source</source></trans-unit>
+    <trans-unit d4:value="13:L" id="pv_print_paper_width"><source>pv print paper width</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_print_repeat_first_column"><source>pv print repeat first column</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_print_repeat_first_row"><source>pv print repeat first row</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_print_repeat_last_column"><source>pv print repeat last column</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_print_repeat_last_row"><source>pv print repeat last row</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_print_right_margin"><source>pv print right margin</source></trans-unit>
+    <trans-unit d4:value="20:L" id="pv_print_scale"><source>pv print scale</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_print_top_margin"><source>pv print top margin</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_print_values">
+    <trans-unit d4:value="2:L" id="pv_black_and_white"><source>pv black and white</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_color"><source>pv color</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_destination_eps_file"><source>pv destination EPS file</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_destination_file"><source>pv destination file</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_destination_pdf_file"><source>pv destination PDF file</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_destination_printer"><source>pv destination printer</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_landscape_orientation"><source>pv landscape orientation</source></trans-unit>
+    <trans-unit d4:value="8:L" id="pv_left_binding"><source>pv left binding</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_portrait_orientation"><source>pv portrait orientation</source></trans-unit>
+    <trans-unit d4:value="9:L" id="pv_top_binding"><source>pv top binding</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_report_functions">
+    <trans-unit d4:value="1:L" id="pv_report_function_average"><source>pv report function average</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_report_function_count"><source>pv report function count</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_report_function_max"><source>pv report function max</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_report_function_min"><source>pv report function min</source></trans-unit>
+    <trans-unit d4:value="-1:L" id="pv_report_function_none"><source>pv report function none</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_report_function_sum"><source>pv report function sum</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_select_mode">
+    <trans-unit d4:value="8:L" id="pv_select_adjacent_cells"><source>pv select adjacent cells</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_select_adjacent_columns"><source>pv select adjacent columns</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_select_adjacent_rows"><source>pv select adjacent rows</source></trans-unit>
+    <trans-unit d4:value="9:L" id="pv_select_multiple_cells"><source>pv select multiple cells</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_select_multiple_columns"><source>pv select multiple columns</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_select_multiple_rows"><source>pv select multiple rows</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_select_not_allowed"><source>pv select not allowed</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_select_single_cell"><source>pv select single cell</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_select_single_column"><source>pv select single column</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_select_single_row"><source>pv select single row</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_selection_action">
+    <trans-unit d4:value="1:L" id="pv_selection_add"><source>pv selection add</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_selection_reduce"><source>pv selection reduce</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_selection_set"><source>pv selection set</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_style_format_date_time">
+    <trans-unit d4:value="6:L" id="pv_abbr_month_day_year"><source>pv Abbr Month Day Year</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_abbreviated"><source>pv Abbreviated</source></trans-unit>
+    <trans-unit d4:value="13:L" id="pv_abbreviated_h_mm_am_pm"><source>pv Abbreviated H MM AM PM</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_day_name"><source>pv Day Name</source></trans-unit>
+    <trans-unit d4:value="8:L" id="pv_day_number"><source>pv Day Number</source></trans-unit>
+    <trans-unit d4:value="18:L" id="pv_hh_mm"><source>pv HH MM</source></trans-unit>
+    <trans-unit d4:value="21:L" id="pv_hh_mm_am_pm"><source>pv HH MM AM PM</source></trans-unit>
+    <trans-unit d4:value="17:L" id="pv_hh_mm_ss"><source>pv HH MM SS</source></trans-unit>
+    <trans-unit d4:value="20:L" id="pv_hour_min"><source>pv Hour Min</source></trans-unit>
+    <trans-unit d4:value="19:L" id="pv_hour_min_sec"><source>pv Hour Min Sec</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_long"><source>pv Long</source></trans-unit>
+    <trans-unit d4:value="12:L" id="pv_long_h_mm_am_pm"><source>pv Long H MM AM PM</source></trans-unit>
+    <trans-unit d4:value="5:L" id="pv_month_day_year"><source>pv Month Day Year</source></trans-unit>
+    <trans-unit d4:value="15:L" id="pv_month_day_year_h_mm_am_pm"><source>pv Month Day Year H MM AM PM</source></trans-unit>
+    <trans-unit d4:value="9:L" id="pv_month_name"><source>pv Month Name</source></trans-unit>
+    <trans-unit d4:value="10:L" id="pv_month_number"><source>pv Month Number</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_short"><source>pv Short</source></trans-unit>
+    <trans-unit d4:value="14:L" id="pv_short_hh_mm_ss"><source>pv Short HH MM SS</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_short2"><source>pv Short2</source></trans-unit>
+    <trans-unit d4:value="16:L" id="pv_short2_hour_min_sec"><source>pv Short2 Hour Min Sec</source></trans-unit>
+    <trans-unit d4:value="11:L" id="pv_year_number"><source>pv Year Number</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_style_properties">
+    <trans-unit d4:value="33:L" id="pv_style_automatic_word_wrap"><source>pv style automatic word wrap</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_style_based_on"><source>pv style based on</source></trans-unit>
+    <trans-unit d4:value="11:L" id="pv_style_color_back_even"><source>pv style color back even</source></trans-unit>
+    <trans-unit d4:value="12:L" id="pv_style_color_back_odd"><source>pv style color back odd</source></trans-unit>
+    <trans-unit d4:value="17:L" id="pv_style_color_minus_even"><source>pv style color minus even</source></trans-unit>
+    <trans-unit d4:value="18:L" id="pv_style_color_minus_odd"><source>pv style color minus odd</source></trans-unit>
+    <trans-unit d4:value="13:L" id="pv_style_color_text_even"><source>pv style color text even</source></trans-unit>
+    <trans-unit d4:value="14:L" id="pv_style_color_text_odd"><source>pv style color text odd</source></trans-unit>
+    <trans-unit d4:value="15:L" id="pv_style_color_zero_even"><source>pv style color zero even</source></trans-unit>
+    <trans-unit d4:value="16:L" id="pv_style_color_zero_odd"><source>pv style color zero odd</source></trans-unit>
+    <trans-unit d4:value="6:L" id="pv_style_format_alpha"><source>pv style format alpha</source></trans-unit>
+    <trans-unit d4:value="8:L" id="pv_style_format_bool"><source>pv style format bool</source></trans-unit>
+    <trans-unit d4:value="9:L" id="pv_style_format_date_time"><source>pv style format date time</source></trans-unit>
+    <trans-unit d4:value="32:L" id="pv_style_format_forced_text"><source>pv style format forced text</source></trans-unit>
+    <trans-unit d4:value="7:L" id="pv_style_format_num"><source>pv style format num</source></trans-unit>
+    <trans-unit d4:value="10:L" id="pv_style_format_picture"><source>pv style format picture</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_style_hidden"><source>pv style hidden</source></trans-unit>
+    <trans-unit d4:value="29:L" id="pv_style_hor_alignment"><source>pv style hor alignment</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_style_locked"><source>pv style locked</source></trans-unit>
+    <trans-unit d4:value="31:L" id="pv_style_rotation"><source>pv style rotation</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_style_spellcheck"><source>pv style spellcheck</source></trans-unit>
+    <trans-unit d4:value="22:L" id="pv_style_text_bold"><source>pv style text bold</source></trans-unit>
+    <trans-unit d4:value="27:L" id="pv_style_text_condensed"><source>pv style text condensed</source></trans-unit>
+    <trans-unit d4:value="28:L" id="pv_style_text_extended"><source>pv style text extended</source></trans-unit>
+    <trans-unit d4:value="21:L" id="pv_style_text_face"><source>pv style text face</source></trans-unit>
+    <trans-unit d4:value="19:L" id="pv_style_text_font"><source>pv style text font</source></trans-unit>
+    <trans-unit d4:value="23:L" id="pv_style_text_italic"><source>pv style text italic</source></trans-unit>
+    <trans-unit d4:value="25:L" id="pv_style_text_outline"><source>pv style text outline</source></trans-unit>
+    <trans-unit d4:value="26:L" id="pv_style_text_shadow"><source>pv style text shadow</source></trans-unit>
+    <trans-unit d4:value="20:L" id="pv_style_text_size"><source>pv style text size</source></trans-unit>
+    <trans-unit d4:value="24:L" id="pv_style_text_underline"><source>pv style text underline</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_style_use_picture_height"><source>pv style use picture height</source></trans-unit>
+    <trans-unit d4:value="30:L" id="pv_style_vert_alignment"><source>pv style vert alignment</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_style_special_values">
+    <trans-unit d4:value="-1:L" id="pv_style_cells"><source>pv style cells</source></trans-unit>
+    <trans-unit d4:value="-2:L" id="pv_style_col_row_headers"><source>pv style col row headers</source></trans-unit>
+    <trans-unit d4:value="-3:L" id="pv_style_page_footer_header"><source>pv style page footer header</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_style_values">
+    <trans-unit d4:value="65535:L" id="pv_value_base_style_mixed"><source>pv value base style mixed</source></trans-unit>
+    <trans-unit d4:value="65535:L" id="pv_value_color_mixed"><source>pv value color mixed</source></trans-unit>
+    <trans-unit d4:value="65535:L" id="pv_value_font_name_mixed"><source>pv value font name mixed</source></trans-unit>
+    <trans-unit d4:value="65535:L" id="pv_value_font_size_mixed"><source>pv value font size mixed</source></trans-unit>
+    <trans-unit d4:value="65535:L" id="pv_value_format_mixed"><source>pv value format mixed</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_value_hor_alignment_center"><source>pv value hor alignment center</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_value_hor_alignment_default"><source>pv value hor alignment default</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_value_hor_alignment_left"><source>pv value hor alignment left</source></trans-unit>
+    <trans-unit d4:value="255:L" id="pv_value_hor_alignment_mixed"><source>pv value hor alignment mixed</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_value_hor_alignment_right"><source>pv value hor alignment right</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_value_ignore"><source>pv value ignore</source></trans-unit>
+    <trans-unit d4:value="65535:L" id="pv_value_ignore_base_style"><source>pv value ignore base style</source></trans-unit>
+    <trans-unit d4:value="-1:L" id="pv_value_ignore_color"><source>pv value ignore color</source></trans-unit>
+    <trans-unit d4:value="65535:L" id="pv_value_ignore_font_name"><source>pv value ignore font name</source></trans-unit>
+    <trans-unit d4:value="65535:L" id="pv_value_ignore_font_size"><source>pv value ignore font size</source></trans-unit>
+    <trans-unit d4:value="65535:L" id="pv_value_ignore_format"><source>pv value ignore format</source></trans-unit>
+    <trans-unit d4:value="255:L" id="pv_value_ignore_hor_alignment"><source>pv value ignore hor alignment</source></trans-unit>
+    <trans-unit d4:value="255:L" id="pv_value_ignore_rotation"><source>pv value ignore rotation</source></trans-unit>
+    <trans-unit d4:value="255:L" id="pv_value_ignore_vert_alignment"><source>pv value ignore vert alignment</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_value_mixed"><source>pv value mixed</source></trans-unit>
+    <trans-unit d4:value="-3:L" id="pv_value_none"><source>pv value none</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_value_off"><source>pv value off</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_value_on"><source>pv value on</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_value_rotation_0"><source>pv value rotation 0</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_value_rotation_180"><source>pv value rotation 180</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_value_rotation_270"><source>pv value rotation 270</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_value_rotation_90"><source>pv value rotation 90</source></trans-unit>
+    <trans-unit d4:value="255:L" id="pv_value_rotation_mixed"><source>pv value rotation mixed</source></trans-unit>
+    <trans-unit d4:value="3:L" id="pv_value_vert_alignment_bottom"><source>pv value vert alignment bottom</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_value_vert_alignment_center"><source>pv value vert alignment center</source></trans-unit>
+    <trans-unit d4:value="255:L" id="pv_value_vert_alignment_mixed"><source>pv value vert alignment mixed</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_value_vert_alignment_top"><source>pv value vert alignment top</source></trans-unit>
+</group>
+<group restype="x-4DK#" d4:groupName="pv_triggers">
+    <trans-unit d4:value="1:L" id="pv_trigger_input_key"><source>pv trigger input key</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_trigger_input_on_enter"><source>pv trigger input on enter</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_trigger_input_on_gain_sel"><source>pv trigger input on gain sel</source></trans-unit>
+    <trans-unit d4:value="0:L" id="pv_trigger_none"><source>pv trigger none</source></trans-unit>
+    <trans-unit d4:value="32:L" id="pv_trigger_on_alt_click"><source>pv trigger on alt click</source></trans-unit>
+    <trans-unit d4:value="64:L" id="pv_trigger_on_alt_double_click"><source>pv trigger on alt double click</source></trans-unit>
+    <trans-unit d4:value="8:L" id="pv_trigger_on_click"><source>pv trigger on click</source></trans-unit>
+    <trans-unit d4:value="128:L" id="pv_trigger_on_ctrl_click"><source>pv trigger on ctrl click</source></trans-unit>
+    <trans-unit d4:value="256:L" id="pv_trigger_on_ctrl_double_click"><source>pv trigger on ctrl double click</source></trans-unit>
+    <trans-unit d4:value="16:L" id="pv_trigger_on_double_click"><source>pv trigger on double click</source></trans-unit>
+    <trans-unit d4:value="512:L" id="pv_trigger_on_shift_click"><source>pv trigger on shift click</source></trans-unit>
+    <trans-unit d4:value="1024:L" id="pv_trigger_on_shift_double_clic"><source>pv trigger on shift double clic</source></trans-unit>
+    <trans-unit d4:value="1:L" id="pv_trigger_select_on_arrow"><source>pv trigger select on arrow</source></trans-unit>
+    <trans-unit d4:value="4:L" id="pv_trigger_select_on_return"><source>pv trigger select on return</source></trans-unit>
+    <trans-unit d4:value="2:L" id="pv_trigger_select_on_tab"><source>pv trigger select on tab</source></trans-unit>
+</group>
+</xliff>

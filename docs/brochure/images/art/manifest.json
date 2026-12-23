@@ -1,0 +1,62 @@
+{
+  "$comment": "Illustrations generated through OpenRouter's Image API for the brochure and the site. They are decoration only: every picture of the product is drawn by the plug-in (tools/render_images.py). The banners were scaled to 2200 pixels and the site's picture to 2560, and each image was re-encoded to JPEG (quality 84); nothing else was edited. Generated on 2026-12-23.",
+  "service": "OpenRouter Image API (generate-image)",
+  "images": [
+    {
+      "file": "cover.jpg",
+      "used_on": "page 1, cover; page 8, background",
+      "model": "black-forest-labs/flux-3-1-image",
+      "aspect_ratio": "5:7",
+      "resolution": "2K",
+      "delivered": "1690x2366 JPEG",
+      "generation": "gen-img-1798015470-262snFg8d0A9hVntjDf2",
+      "cost_usd": 0.045,
+      "prompt": "Editorial 3D illustration for a software product brochure cover, portrait. In the lower half, small loose glowing glass cubes drift in from the left like a stream of separate records, and toward the right they settle one by one into a perfectly ordered grid: neat rows and columns of thin rounded square tiles, seen in gentle perspective, like a large woven table made of frosted glass. One column of tiles glows warm amber and one single tile is soft coral. All tiles are completely blank and smooth. The upper left half is calm, almost plain deep navy, empty space for a title. Materials: frosted glass and soft matte ceramic with subtle inner glow. Color palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no symbols, no logos, no user interface, no screens."
+    },
+    {
+      "file": "overview.jpg",
+      "used_on": "page 2, overview",
+      "model": "black-forest-labs/flux-3-1-image",
+      "aspect_ratio": "16:9",
+      "resolution": "2K",
+      "delivered": "2666x1500 JPEG",
+      "generation": "gen-img-1798015747-bqcMPOeSQEcBXF4SYcuf",
+      "cost_usd": 0.045,
+      "prompt": "Editorial 3D illustration, wide banner. On the right, a large floating sheet made of neat rows and columns of thin rounded square tiles in frosted glass, curving gently upward like a wave or a landscape of soft hills; the tiles rise and fall a little in height, and their color moves smoothly from royal blue through teal to warm amber at the crest, with one single tile in soft coral. A few small glass cubes float above it and are about to settle into empty places. All tiles are completely blank and smooth. The left third is calm, almost plain deep navy, empty space for a title. Materials: frosted glass and soft matte ceramic with subtle inner glow. Color palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no symbols, no logos, no user interface, no screens, no keyboards."
+    },
+    {
+      "file": "formulas.jpg",
+      "used_on": "page 5, formulas; page 8, banner",
+      "model": "black-forest-labs/flux-3-1-image",
+      "aspect_ratio": "21:9",
+      "resolution": "2K",
+      "delivered": "3055x1309 JPEG",
+      "generation": "gen-img-1798015781-RsoQdMg2FDvO3cLsH7kH",
+      "cost_usd": 0.045,
+      "prompt": "Editorial 3D illustration, very wide banner, about calculation. Neat rows and columns of thin rounded square frosted glass tiles in royal blue and teal lie in gentle perspective from the center to the right edge, placed in the middle of the picture height. From several separate tiles, fine curved threads of glowing light rise in smooth arcs above the grid and all come together in one single larger tile that glows warm amber, as if many values became one result. One other tile is soft coral. All tiles are completely blank and smooth. The left third is calm, almost plain deep navy, empty space for a title. Materials: frosted glass and soft matte ceramic with subtle inner glow. Color palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no symbols, no logos, no user interface, no screens, no keyboards."
+    },
+    {
+      "file": "continuity.jpg",
+      "used_on": "page 7, compatibility",
+      "model": "black-forest-labs/flux-3-1-image",
+      "aspect_ratio": "21:9",
+      "resolution": "2K",
+      "delivered": "3055x1309 JPEG",
+      "generation": "gen-img-1798015771-bOsCxF2RJL6tVFyf6gNu",
+      "cost_usd": 0.045,
+      "prompt": "Editorial 3D illustration, very wide banner, about old work continuing in a new version. One continuous flat pavement of neat rows and columns of square tiles runs from the center to the right edge, all in the same perfectly aligned grid, placed in the middle of the picture height. The tiles in the center are old weathered grey stone with worn edges; toward the right they change, column by column, into sleek rounded tiles of frosted glass in royal blue and teal with a soft inner glow. A thin line of warm amber light runs along one row through the stone tiles and on through the glass tiles without a break. All tiles are completely blank and smooth. The left third is calm, almost plain deep navy, empty space for a title. Color palette strictly limited to royal blue (#2563EB), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) and muted grey stone on a deep navy (#1B2A4A) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no symbols, no engravings, no logos, no people, no user interface, no screens, no keyboards."
+    },
+    {
+      "file": "site/src/assets/cover-wide.jpg",
+      "used_on": "the site's home page, behind the title",
+      "model": "black-forest-labs/flux-3-1-image",
+      "aspect_ratio": "16:9",
+      "resolution": "2.5K",
+      "delivered": "3771x2121 JPEG",
+      "generation": "gen-img-1798015791-uylJ1vZI4TShtb3xL3Il",
+      "cost_usd": 0.0975,
+      "prompt": "Editorial 3D illustration, wide website background. A vast floor of neat rows and columns of thin rounded square frosted glass tiles stretches across the right two thirds of the picture and far into the distance, seen from a low angle; small glowing glass cubes float down from the upper right like a gentle stream of records and settle into the grid, each one lighting up the tile it reaches. Most tiles are deep blue and quiet, some glow teal, a few warm amber, one soft coral. All tiles are completely blank and smooth. The left third fades into calm, almost plain dark navy, empty space for a title. Materials: frosted glass and soft matte ceramic with subtle inner glow. Color palette strictly limited to royal blue (#2563EB), indigo (#4F46E5), teal (#0EA5A4), warm amber (#F59E0B), soft coral (#EF6F51) on a very dark navy (#171A2B) background with gentle gradient lighting and soft depth of field. Clean, premium, minimal. Absolutely no text, no letters, no numbers, no symbols, no logos, no user interface, no screens, no keyboards."
+    }
+  ],
+  "total_cost_usd": 0.2775
+}

@@ -1,0 +1,58 @@
+{
+	"Lessons": {
+		"methods": [
+			"lesson1_cells",
+			"lesson1_commands",
+			"lesson1_types",
+			"lesson2_formulas",
+			"lesson2_references",
+			"lesson2_methods",
+			"lesson3_styles",
+			"lesson3_borders",
+			"lesson3_formats",
+			"lesson3_sheets",
+			"lesson4_fill",
+			"lesson4_sort",
+			"lesson4_arrays",
+			"lesson4_report",
+			"lesson5_fields",
+			"lesson5_calculated",
+			"lesson6_variables",
+			"lesson6_controls",
+			"lesson7_editor",
+			"lesson7_viewer",
+			"lesson7_panes",
+			"lesson8_events",
+			"lesson8_commands",
+			"lesson9_save",
+			"lesson9_export",
+			"lesson9_field",
+			"lesson9_print",
+			"lesson10_errors",
+			"lesson10_fast"
+		]
+	},
+	"Tutorial": {
+		"methods": [
+			"Compiler_variables",
+			"tutorial_button",
+			"tutorial_changed",
+			"tutorial_check",
+			"tutorial_code",
+			"tutorial_form_check",
+			"tutorial_form_probe",
+			"tutorial_lessons",
+			"tutorial_open",
+			"tutorial_output",
+			"tutorial_pdf",
+			"tutorial_pdf_end",
+			"tutorial_reset",
+			"tutorial_run",
+			"tutorial_save",
+			"tutorial_seed",
+			"tutorial_show",
+			"tutorial_total",
+			"tutorial_words"
+		]
+	}
+}

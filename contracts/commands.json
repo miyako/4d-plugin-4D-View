@@ -1,0 +1,4219 @@
+{
+ "version": 1,
+ "pluginId": 28420,
+ "pluginName": "4D View",
+ "area": "%PVArea",
+ "commands": [
+  {
+   "name": "PV GET CURRENT CELL",
+   "selector": 2,
+   "theme": "PV Current Cell",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "out"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV VALIDATE CURRENT CELL",
+   "selector": 3,
+   "theme": "PV Current Cell",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET NEXT FREE CELL",
+   "selector": 4,
+   "theme": "PV Current Cell",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "direction",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "out"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV GOTO CELL",
+   "selector": 5,
+   "theme": "PV Current Cell",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GOTO NEXT CELL",
+   "selector": 6,
+   "theme": "PV Current Cell",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "direction",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET PREVIOUS ACTIVE CELL",
+   "selector": 7,
+   "theme": "PV Current Cell",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "out"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV New offscreen area",
+   "selector": 8,
+   "theme": "PV Area",
+   "params": [],
+   "returns": "integer"
+  },
+  {
+   "name": "PV DELETE OFFSCREEN AREA",
+   "selector": 9,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET AREA PROPERTY",
+   "selector": 10,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get area property",
+   "selector": 11,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV BLOB TO AREA",
+   "selector": 12,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "blob",
+     "type": "blob",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Area to blob",
+   "selector": 13,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "blob"
+  },
+  {
+   "name": "PV ON EVENT",
+   "selector": 14,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "event",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "method",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get on event method",
+   "selector": 15,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "event",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "text"
+  },
+  {
+   "name": "PV ON COMMAND",
+   "selector": 16,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "command",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "method",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get on command method",
+   "selector": 17,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "command",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "text"
+  },
+  {
+   "name": "PV ON ERROR",
+   "selector": 18,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "method",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get on error method",
+   "selector": 19,
+   "theme": "PV Area",
+   "params": [],
+   "returns": "text"
+  },
+  {
+   "name": "PV GET LAST ERROR",
+   "selector": 20,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "errorCode",
+     "type": "integer",
+     "dir": "out"
+    },
+    {
+     "name": "errorText",
+     "type": "text",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV EXECUTE COMMAND",
+   "selector": 21,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "command",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET COMMAND STATUS",
+   "selector": 22,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "command",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "status",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET COMMAND STATUS",
+   "selector": 23,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "command",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "status",
+     "type": "integer",
+     "dir": "out"
+    },
+    {
+     "name": "checkbox",
+     "type": "integer",
+     "dir": "out"
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV REDRAW",
+   "selector": 24,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SCROLL AREA",
+   "selector": 25,
+   "theme": "PV Area",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "horizontal",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "vertical",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "mode",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET RANGE BORDER",
+   "selector": 26,
+   "theme": "PV Borders",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "left",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "top",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "right",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "bottom",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET BORDER STYLE",
+   "selector": 27,
+   "theme": "PV Borders",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "edge",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "style",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "color",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET BORDER STYLE",
+   "selector": 28,
+   "theme": "PV Borders",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "edge",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "style",
+     "type": "integer",
+     "dir": "out"
+    },
+    {
+     "name": "color",
+     "type": "integer",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV SET CELL PROPERTY",
+   "selector": 29,
+   "theme": "PV Cell Property",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET RANGE PROPERTY",
+   "selector": 30,
+   "theme": "PV Cell Property",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "left",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "top",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "right",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "bottom",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get cell property",
+   "selector": 31,
+   "theme": "PV Cell Property",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV Get range property",
+   "selector": 32,
+   "theme": "PV Cell Property",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "left",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "top",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "right",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "bottom",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV SET CELL NAME",
+   "selector": 33,
+   "theme": "PV Cell Property",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "mode",
+     "type": "integer",
+     "dir": "in",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "PV Get cell name",
+   "selector": 34,
+   "theme": "PV Cell Property",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "text"
+  },
+  {
+   "name": "PV GET CELL NAME LIST",
+   "selector": 35,
+   "theme": "PV Cell Property",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "columns",
+     "type": "array",
+     "dir": "out"
+    },
+    {
+     "name": "rows",
+     "type": "array",
+     "dir": "out"
+    },
+    {
+     "name": "names",
+     "type": "array",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV Get cell value type",
+   "selector": 36,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV SET CELL STRING VALUE",
+   "selector": 37,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get cell string value",
+   "selector": 38,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "text"
+  },
+  {
+   "name": "PV SET CELL TEXT VALUE",
+   "selector": 39,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "line",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get cell text value",
+   "selector": 40,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "text"
+  },
+  {
+   "name": "PV SET CELL NUM VALUE",
+   "selector": 41,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "real",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get cell num value",
+   "selector": 42,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "real"
+  },
+  {
+   "name": "PV SET CELL DATE VALUE",
+   "selector": 43,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "date",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get cell date value",
+   "selector": 44,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "date"
+  },
+  {
+   "name": "PV SET CELL TIME VALUE",
+   "selector": 45,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "time",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get cell time value",
+   "selector": 46,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "time"
+  },
+  {
+   "name": "PV SET CELL DATE TIME VALUE",
+   "selector": 47,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "date",
+     "type": "date",
+     "dir": "in"
+    },
+    {
+     "name": "time",
+     "type": "time",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET CELL DATE TIME VALUE",
+   "selector": 48,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "dateValue",
+     "type": "date",
+     "dir": "out"
+    },
+    {
+     "name": "timeValue",
+     "type": "time",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV SET CELL BOOLEAN VALUE",
+   "selector": 49,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get cell boolean value",
+   "selector": 50,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV SET CELL PICTURE VALUE",
+   "selector": 51,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "picture",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get cell picture value",
+   "selector": 52,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "picture"
+  },
+  {
+   "name": "PV SET CELL VARIABLE",
+   "selector": 53,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "variable",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get cell variable",
+   "selector": 54,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "text"
+  },
+  {
+   "name": "PV SET CELL FIELD",
+   "selector": 55,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "table",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "field",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET CELL FIELD",
+   "selector": 56,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "table",
+     "type": "integer",
+     "dir": "out"
+    },
+    {
+     "name": "field",
+     "type": "integer",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV SET CELL FORMULA",
+   "selector": 57,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "formula",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get cell formula",
+   "selector": 58,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "text"
+  },
+  {
+   "name": "PV SET CELL CONTROL",
+   "selector": 59,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "type",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "varName",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "method",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET CELL CONTROL",
+   "selector": 60,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "type",
+     "type": "integer",
+     "dir": "out"
+    },
+    {
+     "name": "varName",
+     "type": "text",
+     "dir": "out"
+    },
+    {
+     "name": "method",
+     "type": "text",
+     "dir": "out"
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV ARRAY TO CELLS",
+   "selector": 61,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "direction",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "conversion",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "array",
+     "type": "array",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV CELLS TO ARRAY",
+   "selector": 62,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "direction",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "array",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "number",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV FIELD TO CELLS",
+   "selector": 63,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "direction",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "conversion",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "master",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "table",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "field",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV FIELDS LIST TO CELLS",
+   "selector": 64,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "direction",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "columns",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "rows",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "conversions",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "master",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "tables",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "fields",
+     "type": "array",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV REPORT MANY",
+   "selector": 65,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "master",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "tableBreak",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "fieldBreak",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "operator",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "tables",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "fields",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "insert",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "detail",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV REPORT ONE",
+   "selector": 66,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "master",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "tableBreak",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "fieldBreak",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "operator",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "tables",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "fields",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "insert",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "detail",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV ADD DYNAMIC ARRAYS",
+   "selector": 67,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "array",
+     "type": "array",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV ADD DYNAMIC FIELDS",
+   "selector": 68,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "master",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "tables",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "fields",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "methods",
+     "type": "array",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV CLEAR DYNAMIC COLUMNS",
+   "selector": 69,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "start",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "number",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV UPDATE DYNAMIC AREA",
+   "selector": 70,
+   "theme": "PV Cell Value",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV FIND ONE",
+   "selector": 71,
+   "theme": "PV Cell Manipulation",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "criteria",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "where",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "contains",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "inout",
+     "optional": true
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "inout",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "PV FIND ALL",
+   "selector": 72,
+   "theme": "PV Cell Manipulation",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "criteria",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "where",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "contains",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV REPLACE ONE",
+   "selector": 73,
+   "theme": "PV Cell Manipulation",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "string",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "replace",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "where",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "contains",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "inout",
+     "optional": true
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "inout",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "PV REPLACE ALL",
+   "selector": 74,
+   "theme": "PV Cell Manipulation",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "string",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "replace",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "where",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "contains",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SORT ONE",
+   "selector": 75,
+   "theme": "PV Cell Manipulation",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "left",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "top",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "right",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "bottom",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "direction",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "key",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "order",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SORT MANY",
+   "selector": 76,
+   "theme": "PV Cell Manipulation",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "left",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "top",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "right",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "bottom",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "direction",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "keys",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "order",
+     "type": "array",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SORT COLUMN",
+   "selector": 77,
+   "theme": "PV Cell Manipulation",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "order",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SPECIAL CLEAR",
+   "selector": 78,
+   "theme": "PV Cell Manipulation",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "formula",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "format",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "borders",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SPECIAL PASTE",
+   "selector": 79,
+   "theme": "PV Cell Manipulation",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "formula",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "format",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "borders",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SPECIAL CUT",
+   "selector": 80,
+   "theme": "PV Cell Manipulation",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "formula",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "format",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "borders",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Copy to blob",
+   "selector": 81,
+   "theme": "PV Cell Manipulation",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "blob"
+  },
+  {
+   "name": "PV PASTE FROM BLOB",
+   "selector": 82,
+   "theme": "PV Cell Manipulation",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "blob",
+     "type": "blob",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "formula",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "format",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "borders",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV INSERT COLUMNS",
+   "selector": 83,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "start",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "number",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV INSERT ROWS",
+   "selector": 84,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "start",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "number",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV INSERT CELLS",
+   "selector": 85,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "number",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "direction",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV DELETE COLUMNS",
+   "selector": 86,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "start",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "number",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV DELETE ROWS",
+   "selector": 87,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "start",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "number",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV DELETE CELLS",
+   "selector": 88,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "number",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "direction",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET COLUMNS WIDTH",
+   "selector": 89,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "first",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "last",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "width",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET ROWS HEIGHT",
+   "selector": 90,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "first",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "last",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "height",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get column width",
+   "selector": 91,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV Get row height",
+   "selector": 92,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV SET COLUMN HEADER",
+   "selector": 93,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET COLUMN HEADER",
+   "selector": 94,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV SET ROW HEADER",
+   "selector": 95,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get row header",
+   "selector": 96,
+   "theme": "PV Columns and Rows",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "text"
+  },
+  {
+   "name": "PV OPEN DOCUMENT",
+   "selector": 97,
+   "theme": "PV Document",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "document",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "template",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SAVE DOCUMENT",
+   "selector": 98,
+   "theme": "PV Document",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "document",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "template",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "replace",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "format",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV EXPORT",
+   "selector": 99,
+   "theme": "PV Document",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "document",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "replace",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "format",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET DOCUMENT PROPERTY",
+   "selector": 100,
+   "theme": "PV Document",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "option",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get document property",
+   "selector": 101,
+   "theme": "PV Document",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "option",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV SET DOCUMENT INFO",
+   "selector": 102,
+   "theme": "PV Document",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "subject",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "author",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "company",
+     "type": "text",
+     "dir": "in"
+    },
+    {
+     "name": "comment",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET DOCUMENT INFO",
+   "selector": 103,
+   "theme": "PV Document",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "dir": "out"
+    },
+    {
+     "name": "subject",
+     "type": "text",
+     "dir": "out"
+    },
+    {
+     "name": "author",
+     "type": "text",
+     "dir": "out"
+    },
+    {
+     "name": "company",
+     "type": "text",
+     "dir": "out"
+    },
+    {
+     "name": "comment",
+     "type": "text",
+     "dir": "out"
+    },
+    {
+     "name": "creationDate",
+     "type": "date",
+     "dir": "out"
+    },
+    {
+     "name": "creationTime",
+     "type": "time",
+     "dir": "out"
+    },
+    {
+     "name": "modificationDate",
+     "type": "date",
+     "dir": "out"
+    },
+    {
+     "name": "modificationTime",
+     "type": "time",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV ADD VERT SPLITTER",
+   "selector": 104,
+   "theme": "PV Panes",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "splitter",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "position",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "locked",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV ADD HOR SPLITTER",
+   "selector": 105,
+   "theme": "PV Panes",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "splitter",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "position",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "locked",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV REMOVE VERT SPLITTER",
+   "selector": 106,
+   "theme": "PV Panes",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "splitter",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV REMOVE HOR SPLITTER",
+   "selector": 107,
+   "theme": "PV Panes",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "splitter",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET VERT PANE PROPERTY",
+   "selector": 108,
+   "theme": "PV Panes",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "pane",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET HOR PANE PROPERTY",
+   "selector": 109,
+   "theme": "PV Panes",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "pane",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get vert pane property",
+   "selector": 110,
+   "theme": "PV Panes",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "pane",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV Get hor pane property",
+   "selector": 111,
+   "theme": "PV Panes",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "pane",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV Add picture",
+   "selector": 112,
+   "theme": "PV Pictures",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "picture",
+     "type": "picture",
+     "dir": "in"
+    },
+    {
+     "name": "expression",
+     "type": "text",
+     "dir": "in",
+     "optional": true
+    },
+    {
+     "name": "tableNum",
+     "type": "integer",
+     "dir": "in",
+     "optional": true
+    },
+    {
+     "name": "fieldNum",
+     "type": "integer",
+     "dir": "in",
+     "optional": true
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV REMOVE PICTURE",
+   "selector": 113,
+   "theme": "PV Pictures",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "picNum",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get picture",
+   "selector": 114,
+   "theme": "PV Pictures",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "picNum",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "picture"
+  },
+  {
+   "name": "PV Create picture",
+   "selector": 115,
+   "theme": "PV Pictures",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "left",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "top",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "right",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "bottom",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "ignoreEmptyCells",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "picture"
+  },
+  {
+   "name": "PV SET PICTURE PROPERTY",
+   "selector": 116,
+   "theme": "PV Pictures",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "picNum",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get picture property",
+   "selector": 117,
+   "theme": "PV Pictures",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "picNum",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV PRINT",
+   "selector": 118,
+   "theme": "PV Printing",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV PRINT FORMULAS",
+   "selector": 119,
+   "theme": "PV Printing",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET HEADER",
+   "selector": 120,
+   "theme": "PV Printing",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "header",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "string",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get header",
+   "selector": 121,
+   "theme": "PV Printing",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "header",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "text"
+  },
+  {
+   "name": "PV SET PRINT PROPERTY",
+   "selector": 122,
+   "theme": "PV Printing",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value2",
+     "type": "text",
+     "dir": "in",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "PV Get print property",
+   "selector": 123,
+   "theme": "PV Printing",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value2",
+     "type": "text",
+     "dir": "out",
+     "optional": true
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV Print settings to blob",
+   "selector": 124,
+   "theme": "PV Printing",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "blob"
+  },
+  {
+   "name": "PV BLOB TO PRINT SETTINGS",
+   "selector": 125,
+   "theme": "PV Printing",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "printSettings",
+     "type": "blob",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SELECT CELL",
+   "selector": 126,
+   "theme": "PV Selection",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "action",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Is cell selected",
+   "selector": 127,
+   "theme": "PV Selection",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV SELECT RANGE",
+   "selector": 128,
+   "theme": "PV Selection",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "left",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "top",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "right",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "bottom",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "action",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Is range selected",
+   "selector": 129,
+   "theme": "PV Selection",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "left",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "top",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "right",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "bottom",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV SELECT RANGES LIST",
+   "selector": 130,
+   "theme": "PV Selection",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "left",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "top",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "right",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "bottom",
+     "type": "array",
+     "dir": "in"
+    },
+    {
+     "name": "action",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET SELECTED RANGES LIST",
+   "selector": 131,
+   "theme": "PV Selection",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "left",
+     "type": "array",
+     "dir": "out"
+    },
+    {
+     "name": "top",
+     "type": "array",
+     "dir": "out"
+    },
+    {
+     "name": "right",
+     "type": "array",
+     "dir": "out"
+    },
+    {
+     "name": "bottom",
+     "type": "array",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV SELECT COLUMNS",
+   "selector": 132,
+   "theme": "PV Selection",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "first",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "last",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "action",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Is column selected",
+   "selector": 133,
+   "theme": "PV Selection",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "column",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV SELECT ROWS",
+   "selector": 134,
+   "theme": "PV Selection",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "first",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "last",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "action",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Is row selected",
+   "selector": 135,
+   "theme": "PV Selection",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "row",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV Is all selected",
+   "selector": 136,
+   "theme": "PV Selection",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV SELECT ALL",
+   "selector": 137,
+   "theme": "PV Selection",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "selection",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Add style",
+   "selector": 138,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV REMOVE STYLE",
+   "selector": 139,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "stylesheet",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET STYLE NAME",
+   "selector": 140,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "stylesheet",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET STYLE LIST",
+   "selector": 141,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "stylesheets",
+     "type": "array",
+     "dir": "out"
+    },
+    {
+     "name": "names",
+     "type": "array",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV SET STYLE PROPERTY",
+   "selector": 142,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "style",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get style property",
+   "selector": 143,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "style",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV Add font",
+   "selector": 144,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV REMOVE FONT",
+   "selector": 145,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "font",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET FONT LIST",
+   "selector": 146,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "fonts",
+     "type": "array",
+     "dir": "out"
+    },
+    {
+     "name": "names",
+     "type": "array",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV Add format",
+   "selector": 147,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "string",
+     "type": "text",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV REMOVE FORMAT",
+   "selector": 148,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "format",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV SET FORMAT",
+   "selector": 149,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "format",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "string",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET FORMAT LIST",
+   "selector": 150,
+   "theme": "PV Style",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "formats",
+     "type": "array",
+     "dir": "out"
+    },
+    {
+     "name": "strings",
+     "type": "array",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV SET DRAG SIGNATURES",
+   "selector": 151,
+   "theme": "PV Drag and Drop",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "signatures",
+     "type": "array",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET DRAG SIGNATURES",
+   "selector": 152,
+   "theme": "PV Drag and Drop",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "signatures",
+     "type": "array",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV SET DROP SIGNATURES",
+   "selector": 153,
+   "theme": "PV Drag and Drop",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "signatures",
+     "type": "array",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET DROP SIGNATURES",
+   "selector": 154,
+   "theme": "PV Drag and Drop",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "signatures",
+     "type": "array",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV Get drop info",
+   "selector": 155,
+   "theme": "PV Drag and Drop",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "option",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV GET DRAG SOURCE",
+   "selector": 156,
+   "theme": "PV Drag and Drop",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "source",
+     "type": "pointer",
+     "dir": "out"
+    },
+    {
+     "name": "signatures",
+     "type": "array",
+     "dir": "out",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "PV GET DROP TARGET",
+   "selector": 157,
+   "theme": "PV Drag and Drop",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "target",
+     "type": "pointer",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV SET PLUGIN PROPERTY",
+   "selector": 158,
+   "theme": "PV Plugin Property",
+   "params": [
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "value",
+     "type": "integer",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get plugin property",
+   "selector": 159,
+   "theme": "PV Plugin Property",
+   "params": [
+    {
+     "name": "property",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV RGB to color",
+   "selector": 160,
+   "theme": "PV Tools",
+   "params": [
+    {
+     "name": "red",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "green",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "blue",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV COLOR TO RGB",
+   "selector": 161,
+   "theme": "PV Tools",
+   "params": [
+    {
+     "name": "color",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "red",
+     "type": "integer",
+     "dir": "out"
+    },
+    {
+     "name": "green",
+     "type": "integer",
+     "dir": "out"
+    },
+    {
+     "name": "blue",
+     "type": "integer",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV Color to index",
+   "selector": 162,
+   "theme": "PV Tools",
+   "params": [
+    {
+     "name": "color",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV Index to color",
+   "selector": 163,
+   "theme": "PV Tools",
+   "params": [
+    {
+     "name": "index",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "integer"
+  },
+  {
+   "name": "PV SET WINDOW TITLE",
+   "selector": 164,
+   "theme": "PV Tools",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV Get window title",
+   "selector": 165,
+   "theme": "PV Tools",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "text"
+  },
+  {
+   "name": "PV SET ALLOWED VAR LIST",
+   "selector": 166,
+   "theme": "PV Allowed Input",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "arrayVar",
+     "type": "array",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET ALLOWED VAR LIST",
+   "selector": 167,
+   "theme": "PV Allowed Input",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "arrayVar",
+     "type": "array",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV SET ALLOWED MET LIST",
+   "selector": 168,
+   "theme": "PV Allowed Input",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "arrayMet",
+     "type": "array",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET ALLOWED MET LIST",
+   "selector": 169,
+   "theme": "PV Allowed Input",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "arrayMet",
+     "type": "array",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV SET ALLOWED COM LIST",
+   "selector": 170,
+   "theme": "PV Allowed Input",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "arrayCom",
+     "type": "array",
+     "dir": "in"
+    }
+   ]
+  },
+  {
+   "name": "PV GET ALLOWED COM LIST",
+   "selector": 171,
+   "theme": "PV Allowed Input",
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    },
+    {
+     "name": "arrayCom",
+     "type": "array",
+     "dir": "out"
+    }
+   ]
+  },
+  {
+   "name": "PV Get document report",
+   "selector": 172,
+   "theme": "PV Document",
+   "extension": true,
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "object"
+  }
+ ]
+}
