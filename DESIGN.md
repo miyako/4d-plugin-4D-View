@@ -1,12 +1,12 @@
 # 4D View Next
-## Consolidated Developer Implementation Specification
+## Full Developer Implementation Specification
 
-**Revision:** 1.0 — 23 December 2026  
+**Revision:** 2.0 — 23 December 2026  
 **Status:** Engineering baseline for implementation  
 **Product:** Modern, cross-platform replacement for the classic 4D View plug-in  
 **Primary implementation:** C++20 and the 4D Plug-in SDK  
 **Platforms:** macOS (arm64 + x86_64 universal) and Windows x64  
-**Compatibility authority:** 4D View 2004.6 Language Reference and 4D View 2004 User Reference
+**Compatibility authority:** 4D View 2004.6 Language Reference and 4D View 2004 User Reference; supplied `manifest.json` and `constants.xlf` are extraction artefacts to be verified against those manuals
 
 ---
 
@@ -882,3 +882,278 @@ Do not build a generic spreadsheet with a thin 4D wrapper. Build a native 4D com
 The modern implementation may replace every internal subsystem, but externally observable legacy behaviour must remain stable unless a deviation is explicitly documented and approved. The first successful release is one in which existing 4D View applications can migrate with minimal source changes and gain Unicode, 32-bit parameters, modern document exchange, robust CSV, high-quality graphics, DPI awareness, modern input and reliable offscreen processing.
 
 **A registered command is not an implemented command. A file that opens is not a successful round trip. A visually similar grid is not functional parity.**
+
+
+---
+
+## 22. Source-specific implementation contract and decisions
+
+This section records decisions that are particularly important in the supplied 23 December 2026 sketch and the five proposals. It overrides any more generic wording elsewhere in this document.
+
+### 22.1 Verified extraction baseline
+
+The supplied archive contains:
+
+- `manifest.json`: 170 command entries, including the area registration entry (`%PVArea`); the manifest currently uses plug-in ID `0` and marks every entry not thread-safe.
+- `constants.xlf`: 482 constants distributed across 34 themes.
+- Five design proposals: Claude, Gemini, GPT, Grok and Meta.
+
+These counts are extraction baselines, not proof that the command registration identity is correct. The manifest's plug-in ID, area name, command ordering and optional-parameter metadata are unresolved placeholders. The original 2004 plug-in bundle, if available, MUST be used to confirm plug-in ID and command numbering because converted 4D methods may reference commands numerically.
+
+**Required first milestone:** compare every manifest entry, in order, with the original Language Reference and the original plug-in bundle. Publish a signed-off inventory showing exact command name, exact syntax, parameter types, optional parameters, return types, theme, registration number and source page. Do not reorder entries to make an inventory count match.
+
+### 22.2 Compatibility invariants
+
+The following are fixed unless the product owner explicitly approves a breaking change:
+
+- Preserve every legacy command name, parameter order, constant name and constant numeric value.
+- Preserve the original four file-format values: `pv view = 0`, `pv tab tab return = 1`, `pv sylk = 2`, and `pv html = 3`.
+- Preserve legacy error numbers, including documented examples such as error 86 for insertion inside a dynamic area.
+- Preserve RGB `Longint` representation `0x00RRGGBB`; `-1` retains its legacy “ignore” meaning.
+- Preserve the legacy 256-colour palette mapping used by `PV Color to index`.
+- Preserve 1-based row/column addressing and legacy special values such as mixed-value sentinels (including 65535 and 255 where documented).
+- Preserve `PV ON EVENT` callback ordering and its synchronous cancellation contract. The six-Longint callback shape described in the sketch must be verified against the manual and original plug-in before implementation.
+- Preserve `PV ON COMMAND` and control/dynamic-column callback parameter conventions.
+- Preserve the documented BLOB round-trip and autosave field convention where applicable.
+- Preserve the default legacy sheet dimensions of 65,535 rows × 2,048 columns. Larger extents are opt-in and may extend to XLSX limits (1,048,576 × 16,384) only when the host and document format can represent them safely.
+
+All integer parameters and returned integer values in the new ABI use 32-bit signed `Longint`. Where old 4D methods pass `C_INTEGER`, conversion is performed at the plug-in boundary; do not reinterpret the caller's memory as a 32-bit value.
+
+### 22.3 File-format contract: ordinary XLSX is the everyday file
+
+The ordinary user-facing document is `.xlsx`, not a proprietary replacement extension. `pv view` (legacy format value 0) opens and saves an XLSX package that carries both standard workbook content and a private 4D View extension part.
+
+Recommended package layout:
+
+```text
+[Content_Types].xml
+_rels/.rels
+xl/workbook.xml
+xl/_rels/workbook.xml.rels
+xl/worksheets/sheet1.xml
+xl/styles.xml
+xl/sharedStrings.xml          (optional)
+xl/media/*
+customXml/4dview/document.xml
+customXml/4dview/relationships.xml
+```
+
+The custom part stores information that ordinary OOXML cannot express, including (where applicable):
+
+- Original 4D View formula source and dialect metadata.
+- Dynamic field/array definitions and source bindings.
+- Cell controls and control-specific properties.
+- Event/callback method names and area-level properties.
+- Drag/drop signatures and plug-in-specific state.
+- Legacy print settings not representable in standard OOXML.
+- 4D-specific style metadata, palette-index identity and compatibility flags.
+
+The custom part MUST be versioned, namespaced and relationship-linked through OOXML. It MUST NOT overwrite or corrupt standard Excel parts. The workbook remains usable in Excel/LibreOffice if the custom part is stripped; only 4D-specific behaviour may be lost.
+
+When importing a workbook that has been edited by another application, validate each custom extension record against its target cell/range fingerprint. If a row, column, sheet or cell identity has changed, discard only the stale extension record, preserve the standard workbook content, and emit a structured warning. Never attach a control, callback or dynamic binding to a different cell merely because its old address still exists.
+
+`PV Area to blob` MUST return the same XLSX bytes as a normal save of the corresponding document. `PV BLOB to area` MUST accept that representation and restore supported 4D extension parts. Save atomically and ensure the resulting package passes ZIP and OOXML structural validation.
+
+A standalone `.4pvx` ZIP/JSON package MAY be offered as a diagnostic or future native archival format, but it is not the default everyday file in v1 and must not replace `.xlsx` compatibility.
+
+### 22.4 Format constants and extension values
+
+Keep the four legacy format values unchanged. Allocate new values beginning at 100, after checking all existing constants and reserved ranges:
+
+| Proposed value | Constant | Read | Write |
+|---:|---|---:|---:|
+| 100 | `pv xlsx` | Yes | Yes |
+| 101 | `pv xls` | Optional | Optional |
+| 102 | `pv csv` | Yes | Yes |
+| 103 | `pv pdf` | No | Yes |
+| 104 | `pv png` | No | Yes |
+| 105 | `pv jpeg` | No | Yes |
+| 106 | `pv svg` | No | Yes |
+
+The values above are proposed extension values and MUST be checked against the complete constants inventory before they are committed. Existing values may not be renumbered. HTML write support remains compatible with the legacy value; read support is not required unless the manual says otherwise.
+
+### 22.5 CSV contract
+
+CSV uses UTF-8 by default and an RFC 4180-compatible state machine. Required behaviour:
+
+- CRLF record terminators on output.
+- Commas, quotes, CR and LF inside quoted fields.
+- Embedded quotes doubled.
+- Empty fields and trailing empty fields retained.
+- Equal field count per record for generated rectangular exports.
+- Optional UTF-8 BOM on output for Excel interoperability; input accepts BOM.
+- Parser reports malformed quoting with row and column diagnostics.
+- Import does not evaluate formula-looking strings.
+- Formula-injection neutralization on export is an explicit option, not silent default data mutation. If enabled, it must be documented and report modified fields.
+- Legacy `pv field tag`, `pv record tag` and `pv field wrapper` behaviour remains available for tab-delimited and clipboard paths; CSV defaults follow RFC rules.
+
+### 22.6 Formula dialect and translation
+
+Maintain two formula front ends:
+
+1. **4D View dialect:** user entry and `PV SET CELL FORMULA`, preserving legacy syntax, separators, operators, name resolution and coercion.
+2. **Excel dialect:** formulas imported from XLSX, parsed according to OOXML/Excel syntax.
+
+Both produce a shared internal AST where semantics are equivalent. Store original source text and dialect metadata so that round-trip export does not rewrite formulas unnecessarily.
+
+The implementation MUST explicitly test and resolve these source-manual ambiguities before claiming parity:
+
+- Operator precedence, especially the manual's apparent grouping of multiplication, division, exponentiation and concatenation.
+- `Rate2` printed formula versus its numeric example.
+- `PeriodNumber2` truncation/rounding behaviour.
+- Negative-number semantics for integer division and remainder.
+- Locale-specific decimal and argument separators.
+- Name-resolution priority: cell reference, cell name, 4D View function, project method, 4D command, variable.
+- Whether external methods/commands can be called during recalculation and on which process.
+
+Do not “correct” an apparent manual inconsistency based on Excel conventions. Reproduce observed legacy behaviour, or document a product-owner-approved deviation.
+
+Excel functions unsupported by the 4D View evaluator must retain their formula source and cached result, display the cached result and be marked unsupported. Never silently replace them with a guessed formula.
+
+### 22.7 Formula trust policy
+
+The sketch's security change is deliberate and is the one intentional default-behaviour difference:
+
+- Documents constructed programmatically through the legacy API retain the legacy trust default.
+- Documents loaded from external files start with external formula calls disabled.
+- External 4D methods, commands and variable access are permitted only after the host explicitly trusts the document and the configured allow-list permits the call.
+- `PV` allow-list commands remain source-compatible.
+- A blocked call returns a defined formula error and cannot execute as a side effect of opening, importing, recalculating or previewing an untrusted document.
+- Trust transitions are explicit and auditable. A UI prompt alone is not sufficient unless the host records the decision.
+
+### 22.8 Legacy document migration
+
+Do not claim direct `.4pv` or legacy BLOB compatibility until a parser is demonstrated against real files. The old binary layout is not specified by the supplied manuals.
+
+Prototype the proposed migration route using 4D View Pro's `VP Convert from 4D View` command:
+
+1. Convert legacy BLOB to a View Pro object.
+2. Load into an offscreen View Pro area.
+3. Export to XLSX.
+4. Open the XLSX in the new plug-in.
+5. Compare values, formulas, formats, pictures, dimensions and print settings.
+
+This path is unverified and may lose dynamic links, controls and callbacks. Publish a migration report that lists exactly what survives, what is converted, and what is lost. Provide a clear unsupported-format error when migration is not possible.
+
+The 2004 open dialog also references `.4tp`, `.4sp` and `.4qr`. These formats require separate specifications and must not be advertised as supported until their structures and conversion paths are established.
+
+### 22.9 External window and Quick Report behaviour
+
+The original “Open external window” workflow must be checked against current 4D SDK and form APIs. The preferred v1 direction is a component method that opens a normal 4D form window containing a plug-in area, rather than relying on a removed legacy external-window mechanism. This must be prototyped and approved.
+
+The Quick Report destination labelled “4D View” belongs to 4D itself and may no longer be extensible. Do not promise restoration of that destination. Preserve the programmatic report APIs (`PV REPORT ONE` and `PV REPORT MANY`) and provide a documented helper method/sample workflow.
+
+### 22.10 UI parity inventory
+
+The interactive implementation must include the legacy user workflows, not merely a cell grid:
+
+- Menus: File, Edit, View, Insert, Style, Tools and Database.
+- Toolbars: Standard, Numbers, Style and Borders, plus formula bar; hide, dock and float where host support allows.
+- Grid headers, multiple splitters, discontinuous selection, in-cell/formula-bar editing and 25–1000% zoom.
+- Formula insertion pop-up grouped into Database, Math, Strings, Logical, Date/Time, Trigonometry, Financial, Cell Names and Cell References.
+- Format dialog pages: Font, Color, Alignment, Format and Attributes.
+- Style sheets for cells, headers, page header/footer and user-named styles.
+- Find/replace, names, Go To, four-key sort, paste/clear choices, insert/delete, row/column sizing, preferences, print options, page setup, preview and document information.
+- Database workflows for importing fields, reports, pictures, linked cells and linked columns.
+- Advanced Properties/Code page only if the current 4D form editor still exposes a supported extension point; otherwise provide equivalent component documentation and sample methods.
+- Localized UI; English and Japanese are v1 languages.
+- Legacy keyboard shortcuts, using Command in place of Ctrl on macOS.
+
+Every menu and toolbar item must route through the same command registry used by `PV EXECUTE COMMAND`, `PV SET COMMAND STATUS` and `PV GET COMMAND STATUS`.
+
+### 22.11 Pointer and gesture contract
+
+Legacy events and modifier values remain unchanged. New gestures are opt-in extensions and use new event identifiers.
+
+| Input | Expected action | Event contract |
+|---|---|---|
+| Click/tap | Select cell/row/column | Legacy clicked event |
+| Double-click/double-tap | Edit or header autofit | Legacy double-click event; preserve click-before-double-click order |
+| Right-click/contextual click/long press | Context menu | Legacy right-click/contextual events as applicable |
+| Wheel/two-finger scroll | Smooth vertical/horizontal scroll | Legacy scrolled event |
+| Pinch or Ctrl/Command + wheel | Pointer-centred zoom | New zoom-changed event, proposed ID 100 after collision audit |
+| Two-finger double-tap | Toggle 100% and fit selection | New zoom-changed event |
+| Touch drag | Scroll or manipulate selection handles | Existing selection/scroll events where meaningful |
+| Pen | Pointer-equivalent select/edit | Existing click/hover events |
+
+The proposed event ID 100 is provisional and must be checked against all legacy and reserved event values. Native event interception is a prototype gate: macOS view/event monitor and Windows window-message handling must be validated without breaking 4D's own input routing.
+
+### 22.12 Data-binding implementation
+
+Dynamic field and array areas must remain lazy views over 4D data sources:
+
+- A dynamic area does not eagerly materialize all rows as cells.
+- The renderer requests only visible row ranges.
+- Dynamic callbacks receive the documented first-row and row-count arguments.
+- Source edits invalidate affected visible rows and cached values.
+- Sort operations preserve a source-index mapping and do not mutate source ordering unless the legacy contract says they do.
+- Writes validate target type and transaction state before changing the source.
+- On record deletion, transaction rollback, form unload or process termination, bindings detach safely.
+- No callback or pointer may survive its owning process/area.
+- Field, variable, method and report operations remain cooperative unless individually proven safe by SDK contract and tests.
+
+### 22.13 Print and picture semantics
+
+- Preserve the six legacy picture mapping modes and their exact placement/scale semantics.
+- Preserve picture ordering and the documented renumbering behaviour after removal.
+- `PV Add picture` accepts 4D pictures and stores PNG/JPEG/SVG/PDF source bytes unchanged where possible.
+- PICT and QuickDraw are not supported in the new runtime; return a clear conversion error or use a separately approved converter.
+- `PV Create picture` returns SVG or PNG at a requested scale.
+- Print/PDF/raster output uses the light document theme by default.
+- Preserve all 30 legacy print properties and the page setup semantics.
+- Print settings BLOB is versioned and migrated; old BLOB compatibility must be proven, not assumed.
+
+---
+
+## 23. Required prototypes before production implementation
+
+These prototypes are mandatory because they represent the largest technical or compatibility risks:
+
+1. **SDK and ABI prototype:** command registration order, plug-in ID, 32-bit parameter marshalling, optional parameters, callbacks and area lifecycle.
+2. **IME/accessibility prototype:** native text overlay, Japanese IME candidate positioning, focus transitions, screen-reader tree for the grid.
+3. **DPI prototype:** macOS backing scale and Windows per-monitor DPI; move a live area between monitors and validate hit testing.
+4. **Gesture prototype:** pinch, two-finger scroll, contextual click and touch target scaling without disrupting 4D event delivery.
+5. **XLSX extension prototype:** save custom XML, open/save in Excel and LibreOffice, then verify extension retention or fingerprint-based stale-record handling.
+6. **Formula parity prototype:** execute a golden suite against a running 4D View 2004 instance and compare results, errors and reference adjustment.
+7. **Migration prototype:** legacy BLOB → View Pro → XLSX → new plug-in, with a loss report.
+8. **Skia packaging prototype:** build and sign the renderer on macOS universal and Windows x64; verify PDF/SVG output and font handling.
+
+No architecture choice dependent on these prototypes should be treated as fully validated before the relevant prototype passes.
+
+---
+
+## 24. Command implementation workflow
+
+For each command in the manifest:
+
+1. Verify its exact syntax against the manual.
+2. Record parameter type, optionality, default, input/output direction and return type.
+3. Define validation order and exact legacy error behaviour.
+4. Define area-type support and thread class.
+5. Define document state changes and whether the modified flag changes.
+6. Define callback/event side effects.
+7. Implement a typed handler in the adapter/core boundary.
+8. Add unit tests for the core operation.
+9. Add 4D integration tests for marshalling, callbacks, errors and process context.
+10. Add regression tests for boundary and malformed inputs.
+11. Update generated docs and compatibility matrix.
+
+Command handlers must not contain document algorithms directly. They validate/marshal arguments, invoke a typed service, map errors and marshal results. This keeps the engine testable without a running 4D process.
+
+---
+
+## 25. Final release gate
+
+In addition to the acceptance criteria above, v1 MUST NOT ship until:
+
+- The original 2004 command ordering and plug-in identity are verified.
+- All 482 extracted constants are compared with the manual and retained without renumbering.
+- The 170-entry manifest is reconciled with the full command inventory, including the area registration command and any optional/hidden entries.
+- The exact legacy default dimensions and the opt-in extended-size behaviour are tested.
+- XLSX custom-part behaviour is validated after Excel and LibreOffice round trips.
+- Formula ambiguities identified in §22.6 are resolved against the original runtime or documented as approved deviations.
+- The trust policy for external formula calls is implemented and security-tested.
+- The migration tool reports data loss rather than silently dropping unsupported content.
+- The interactive UI parity checklist is test-covered.
+- macOS and Windows packages pass the same compatibility suite.
+
