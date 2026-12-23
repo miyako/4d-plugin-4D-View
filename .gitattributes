@@ -1,3 +1,5 @@
+# Compared byte for byte with generated output.
+View/dialogs/** text eol=lf
 # BEGIN 4D PLUGIN PIPELINE (managed)
 View/manifest.json text eol=lf
 View/constants.xlf text eol=lf

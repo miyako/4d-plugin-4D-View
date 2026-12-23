@@ -1,8 +1,8 @@
 # Windows handover
 
 For the agent, or person, who takes over on **Windows**. The plugin is complete and tested on macOS.
-It has **never been built on Windows**. The Windows code was only checked for syntax, with mingw on a Mac:
-no errors, but nothing was linked or run.
+It builds on GitHub's Windows runner (the **Build and Test** workflow), and the native tests run there.
+It has **never run in 4D on Windows**: that is your part.
 
 Read first: [AGENTS.md](../AGENTS.md) and [SKILL.md](../SKILL.md) for the repository's rules, then
 [DESIGN.md](../DESIGN.md) as needed. [STATUS.md](STATUS.md) says what is tested.

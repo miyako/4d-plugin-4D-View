@@ -35,11 +35,11 @@ A frame takes about 1.5 ms at any of these sizes. These numbers are from an earl
 
 ## Windows
 
-**Never built, never run.** The Windows code was checked for syntax with mingw on a Mac, no more. The [handover](WINDOWS-HANDOVER.md) says how to build it and what to check.
+**Builds on GitHub's Windows runner, but has never run in 4D there.** In the first run that got through the build, 7 of the 8 native test groups passed, the core, file, renderer and editor tests among them. The eighth, `dialogs`, failed only because Git had changed the line endings of its source files; `.gitattributes` now prevents that. The [handover](WINDOWS-HANDOVER.md) says what to check in 4D.
 
 ## Not done
 
-- **Windows**, as above.
+- **Windows**: everything that needs 4D, as above.
 - **Release**: notarization and the Build workflow have not been run.
 - **Translations**: the Japanese menus and brochure have not been read by a native speaker.
 - **`view_export`**, in the migration guide, has not been run in 4D 2004.

@@ -21,7 +21,7 @@ It has all 170 commands of the 4D View plug-in that came with 4D 2004, so old co
 
 Copy `View.bundle` to your project's `Plugins` folder, and `ViewKit.4dbase` to `Components` if you want the classes. You need 4D 21 LTS or later.
 
-It is made for macOS (Apple silicon and Intel) and Windows x64. **It has not been built or tested on Windows yet.** [Status](docs/STATUS.md) says what was tested.
+It is made for macOS (Apple silicon and Intel) and Windows x64. **On Windows it builds, but it has not been tested in 4D yet.** [Status](docs/STATUS.md) says what was tested.
 
 ## Learn
 
