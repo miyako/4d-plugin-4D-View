@@ -84,7 +84,7 @@ The message `-10508 Project method not found` belongs to a test and is not an er
 Run one 4D at a time. Two of them on the same project fight over its `DerivedData`.
 
 `run_gui_tests.py` needs 4D in front: `POST CLICK` and `POST KEY` go to the front application. The runner
-brings 4D forward and says when another application was in front, but Windows may refuse the first.
+brings 4D forward, and says when a test failed while another application was in front.
 Do not touch the computer during the tests, and repeat a test before looking for a bug. A test that does
 not end is usually showing a dialog.
 

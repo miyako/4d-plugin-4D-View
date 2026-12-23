@@ -37,12 +37,12 @@ A frame takes about 1.5 ms at any of these sizes. These numbers are from an earl
 
 Built and tested on 23 December 2026 with Windows 11 (10.0.26300), Visual Studio 2022 (ClangCL 19.1.5) and 4D 21.2, on an ARM computer that runs the x64 code in emulation. Display at 200%, Japanese system, dark appearance.
 
-These results are from **before** the last fixes: undo in variables and records, undo of New and Open, warnings for workbooks, and `PV Get document report`. The changed plug-in code passes a syntax check with MinGW, but the plug-in has not been built or run on Windows since. The tests in the table have to run again there.
+Everything in the table ran again the same day on commit `d16a10e`, which has the last fixes: undo in variables and records, undo of New and Open, warnings for workbooks, and `PV Get document report`.
 
 | Check | Result |
 |:--|:--|
 | `ctest` | 8 of 8 |
-| `view_fuzz 60 7` | 13,960 damaged files for each reader, no error |
+| `view_fuzz 60 7` | 14,520 damaged files for each reader, no error |
 | `run_4d_tests.py`, interpreted and compiled | pass |
 | `run_gui_tests.py` | 7 of 7 at 200%; `gui_form` and `gui_window` also at 100% (4D run as a DPI-unaware process) |
 | Tutorial | 29 steps in tool4d and in 4D |
@@ -50,7 +50,7 @@ These results are from **before** the last fixes: undo in variables and records,
 | Clipboard | text, HTML with colors and exact byte offsets, cells with formulas between two areas; text and a bitmap from a .NET program |
 | Printing to Microsoft Print to PDF, as a form and with `PV PRINT` | white paper, sharp, right margins |
 
-**Speed**, in emulation: 100,000 rows of 5 columns fill in 409 ms, calculate in 92 ms, save in 0.9 s and open in 1.0 s; a frame takes about 2 ms. A real x64 processor was not measured.
+**Speed**, in emulation: 100,000 rows of 5 columns fill in 358 ms, calculate in 123 ms, save in 1.0 s and open in 1.6 s; a frame takes 2 to 4 ms. A real x64 processor was not measured.
 
 The [handover](WINDOWS-HANDOVER.md#6-done-means) lists what is open.
 
