@@ -43,8 +43,32 @@ TESTS = {
 }
 
 
+def front_windows(pid=None):
+    from ctypes import WINFUNCTYPE, byref, windll, wintypes
+    user32 = windll.user32
+    user32.GetForegroundWindow.restype = wintypes.HWND
+    user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, wintypes.LPDWORD]
+    user32.IsWindowVisible.argtypes = user32.SetForegroundWindow.argtypes = [wintypes.HWND]
+
+    def owner(window):
+        value = wintypes.DWORD()
+        user32.GetWindowThreadProcessId(window, byref(value))
+        return value.value or None
+
+    if pid and owner(user32.GetForegroundWindow()) != pid:
+        found = []
+        callback = WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        user32.EnumWindows.argtypes = [callback, wintypes.LPARAM]
+        user32.EnumWindows(callback(lambda w, _: found.append(w) or True if owner(w) == pid and user32.IsWindowVisible(w) else True), 0)
+        if found:
+            user32.SetForegroundWindow(found[0])           # Windows may refuse; the caller looks again
+    return owner(user32.GetForegroundWindow())
+
+
 def front(pid=None):
-    """The process id of the application in front, macOS only; with pid, brings that one there first."""
+    """The process id of the application in front; with pid, brings that one there first."""
+    if sys.platform == "win32":
+        return front_windows(pid)
     script = 'tell application "System Events"\n'
     if pid:
         script += f"set frontmost of (first process whose unix id is {pid}) to true\n"
@@ -59,15 +83,15 @@ def run(engine, name, keep, seconds, away):
         with open(folder / "trace.txt", "w+", encoding="utf-8", errors="replace") as trace:
             p = subprocess.Popen([engine, "--project", str(PROJECT), "--opening-mode", "interpreted", "--create-data", "--data", str(folder / "data.4DD"),
                                   "--user-param", name], env={**os.environ, "PV_TRACE": "1", **environment}, stdin=subprocess.DEVNULL, stdout=trace, stderr=trace)
-            if sys.platform == "darwin":
-                for _ in range(8):                         # until 4D is there
+            if sys.platform in ("darwin", "win32"):
+                for _ in range(8 if sys.platform == "darwin" else 40):                         # until 4D is there
                     time.sleep(0.4)
                     if p.poll() is not None or front(p.pid) == p.pid:
                         break
             limit = time.time() + seconds
             while p.poll() is None and time.time() < limit:
                 time.sleep(0.7)
-                if sys.platform == "darwin" and front() not in (p.pid, None) and p.poll() is None:
+                if sys.platform in ("darwin", "win32") and front() not in (p.pid, None) and p.poll() is None:
                     away.append(True)
             if p.poll() is None:
                 p.kill()

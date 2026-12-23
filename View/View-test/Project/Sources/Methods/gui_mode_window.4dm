@@ -17,7 +17,11 @@ Case of
 		Form.title2:=[Get window title(Form.sheet.window); PV Get window title(Form.ref)]
 		GET WINDOW RECT($l; $t; $r; $b; Form.sheet.window)
 		Form.rect:=[$l; $t; $r; $b]
-		POST CLICK($l+40+108+50; $t+20+19+9; Current process; *)
+		$l+=40+108+50  // the middle of cell B2
+		$t+=20+19+9
+		CONVERT COORDINATES($l; $t; XY Main window; XY Screen)  // not the same on Windows
+		Form.click:=[$l; $t]
+		POST CLICK($l; $t; Current process; *)
 	: (Form.step=7)
 		PV GET CURRENT CELL(Form.ref; $c; $r)
 		Form.current:=[$c; $r]

@@ -35,11 +35,27 @@ A frame takes about 1.5 ms at any of these sizes. These numbers are from an earl
 
 ## Windows
 
-**Never built, never run.** The Windows code was checked for syntax with mingw on a Mac, no more. The [handover](WINDOWS-HANDOVER.md) says how to build it and what to check.
+Built and tested on 23 December 2026 with Windows 11 (10.0.26300), Visual Studio 2022 (ClangCL 19.1.5) and 4D 21.2, on an ARM computer that runs the x64 code in emulation. Display at 200%, Japanese system, dark appearance.
+
+| Check | Result |
+|:--|:--|
+| `ctest` | 8 of 8 |
+| `view_fuzz 60 7` | 13,960 damaged files for each reader, no error |
+| `run_4d_tests.py`, interpreted and compiled | pass |
+| `run_gui_tests.py` | 7 of 7 at 200%; `gui_form` and `gui_window` also at 100% (4D run as a DPI-unaware process) |
+| Tutorial | 29 steps in tool4d and in 4D |
+| Imports of `View.4DX` | system DLLs only |
+| Clipboard | text, HTML with colours and exact byte offsets, cells with formulas between two areas; text and a bitmap from a .NET program |
+| Printing to Microsoft Print to PDF, as a form and with `PV PRINT` | white paper, sharp, right margins |
+
+**Speed**, in emulation: 100,000 rows of 5 columns fill in 409 ms, calculate in 92 ms, save in 0.9 s and open in 1.0 s; a frame takes about 2 ms. A real x64 processor was not measured.
+
+The [handover](WINDOWS-HANDOVER.md#6-done-means) lists what is open.
 
 ## Not done
 
-- **Windows**, as above.
+- **Windows, by hand**: 150% scaling and a display of another scale, Fluent UI, a contrast theme, the Microsoft IME, another region, Excel, paper, menus by keyboard, drag and drop, a computer without Visual Studio, 4D 21.3 and a real x64 processor.
+- **macOS again**: one line of shared code changed for Windows (`SdkHost.cpp`), and `gui_window` now converts its click position.
 - **Release**: notarization and the Build workflow have not been run.
 - **Translations**: the Japanese menus and brochure have not been read by a native speaker.
 - **`view_export`**, in the migration guide, has not been run in 4D 2004.

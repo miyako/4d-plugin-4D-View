@@ -21,7 +21,7 @@ $area.close()
 
 `View.bundle`をプロジェクトの`Plugins`フォルダにコピーします。クラスを使う場合は`ViewKit.4dbase`を`Components`にコピーします。4D 21 LTS以降が必要です。
 
-macOS（AppleシリコンとIntel）とWindows x64向けです。**Windowsではまだビルドもテストもしていません。** テスト済みの範囲は[現在の状況](docs/STATUS.md)をご覧ください。
+macOS（AppleシリコンとIntel）とWindows x64向けです。Windowsでは自動テストに合格していますが、手作業の確認が一部残っています。 テスト済みの範囲は[現在の状況](docs/STATUS.md)をご覧ください。
 
 ## 使い方を学ぶ
 

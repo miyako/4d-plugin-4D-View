@@ -1,8 +1,8 @@
 # Windows handover
 
 For the agent, or person, who takes over on **Windows**. The plugin is complete and tested on macOS.
-It has **never been built on Windows**. The Windows code was only checked for syntax, with mingw on a Mac:
-no errors, but nothing was linked or run.
+On Windows it builds and passes the automated checks of section 2 since 23 December 2026.
+Checks by hand are open: [section 6](#6-done-means) has the state.
 
 Read first: [AGENTS.md](../AGENTS.md) and [SKILL.md](../SKILL.md) for the repository's rules, then
 [DESIGN.md](../DESIGN.md) as needed. [STATUS.md](STATUS.md) says what is tested.
@@ -52,6 +52,14 @@ Look here first if the build fails:
 | Long string literals | `StringsData.inc` | Split for MSVC's limit |
 | C runtime | `CMAKE_MSVC_RUNTIME_LIBRARY` | Must be `/MT` in every configuration, like the Skia archive |
 
+What the first Windows build needed:
+
+- `PA_long32` is `long` on Windows and `int` on macOS, so `std::min` with an `int32_t` needs a cast.
+- LF line endings for files that are compared byte for byte (`.gitattributes`). In a checkout from before
+  the rule, delete those files and check them out again.
+- `cmake` is not on the `PATH` with Visual Studio alone. It is in
+  `Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin` of the Visual Studio folder.
+
 ## 2. Automated checks
 
 ```powershell
@@ -75,10 +83,18 @@ The message `-10508 Project method not found` belongs to a test and is not an er
 
 Run one 4D at a time. Two of them on the same project fight over its `DerivedData`.
 
-`run_gui_tests.py` needs 4D in front: `POST CLICK` and `POST KEY` go to the front application. On macOS the
-runner brings 4D forward and says when another application was in front. **On Windows it does neither**:
-do not touch the computer during the tests, and repeat a test before looking for a bug. A test that does
+`run_gui_tests.py` needs 4D in front: `POST CLICK` and `POST KEY` go to the front application. The runner
+brings 4D forward and says when another application was in front, but Windows may refuse the first.
+Do not touch the computer during the tests, and repeat a test before looking for a bug. A test that does
 not end is usually showing a dialog.
+
+`GET WINDOW RECT` is relative to 4D's main window on Windows, and `POST CLICK(…; *)` wants screen
+coordinates: use `CONVERT COORDINATES`.
+
+`__COMPAT_LAYER=DpiUnaware` in the environment runs 4D at 100% without changing the display settings.
+
+`tools/run_pipeline_tests.py` is for macOS and Linux. On this Windows computer 9 of its 28 groups fail:
+symbolic links need a privilege, Git's object files are read-only, and some fixtures expect LF.
 
 `View/build/Release/view_fuzz.exe 60 7` feeds damaged files to every reader for 60 seconds, with seed 7.
 `view_bench` prints times; the values from macOS are in [STATUS.md](STATUS.md).
@@ -182,15 +198,15 @@ file. If `viewctl` works and the plugin does not, look in `View/src/plugin`.
 
 ## 6. Done means
 
-- [ ] The build has no errors, and `link_closure` lists only declared components.
-- [ ] `dumpbin /dependents` shows system DLLs only: no `VCRUNTIME`, `MSVCP` or `api-ms-win-crt`.
-- [ ] All automated checks of section 2 pass, interpreted and compiled.
-- [ ] `gui_form` looks right at 100%, 150% and 200%.
-- [ ] Japanese input checked by hand.
-- [ ] Clipboard with Excel, both ways.
-- [ ] Printing checked with Microsoft Print to PDF and with a real printer.
-- [ ] The other hand checks done, or listed as open with the reason.
+- [x] The build has no errors, and `link_closure` lists only declared components.
+- [x] `dumpbin /dependents` shows system DLLs only: no `VCRUNTIME`, `MSVCP` or `api-ms-win-crt`.
+- [x] All automated checks of section 2 pass, interpreted and compiled (4D 21.2).
+- [ ] `gui_form` looks right at 100%, 150% and 200%. Done at 100% and 200%; 150% needs the display setting changed.
+- [ ] Japanese input checked by hand. `gui_ime` passes; the Microsoft IME itself was not used.
+- [ ] Clipboard with Excel, both ways. Excel was not installed. The formats and byte offsets were checked, and pasting from a .NET program.
+- [ ] Printing checked with Microsoft Print to PDF and with a real printer. Done to PDF, as a form and with `PV PRINT`; no printer was available.
+- [x] The other hand checks done, or listed as open with the reason: none was done, because they need a person, Excel, 4D Server or another computer.
 - [ ] After the build and with everything committed: `python scripts/package.py stage --platform windows --output .package-inputs`.
-- [ ] The Windows lines of `docs/STATUS.md` updated with the Windows version, scaling and printer.
+- [x] The Windows lines of `docs/STATUS.md` updated with the Windows version, scaling and printer.
 
 Report anything you could not do. A build that succeeds is not a test that passed.

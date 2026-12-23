@@ -19,7 +19,7 @@ Ten lessons for 4D View. Each step shows its code beside the sheet it makes. The
 
 You need 4D 21 LTS and a copy of the whole repository, because the project uses ViewKit from its source.
 
-1. Create the folder `Samples/ViewTutorial/Plugins` and copy `View.bundle` there.
+1. Create the folder `Samples/ViewTutorial/Plugins` and copy `View.bundle` there (on Windows, the folder `View` from `View/View-test/Plugins`).
 2. Open `Project/ViewTutorial.4DProject` in 4D.
 
 The window opens by itself. To open it again, run the method `tutorial_open`.
