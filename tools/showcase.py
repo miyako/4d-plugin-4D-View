@@ -1,6 +1,5 @@
 """The showcase sheets for tools/render_images.py, as scripts for viewctl run. Nothing else draws them."""
 import json
-import math
 import re
 from pathlib import Path
 
@@ -97,10 +96,6 @@ def stock():
     return s.call("PV SET ROWS HEIGHT", 1, 1, 34).call("PV SET ROWS HEIGHT", 3, 9, 25).style(1, 3, 7, 9, valign=2).call("PV GOTO CELL", 5, 9)
 
 
-def mix(a, b, t):
-    return sum(round((a >> k & 255) * (1 - t) + (b >> k & 255) * t) << k for k in (16, 8, 0))
-
-
 def bare(headers=False):
     """An area without bars, as lines for viewctl."""
     names = ["menu bar", "standard toolbar", "numbers toolbar", "style toolbar", "borders toolbar", "formula toolbar", "hor scrollbar", "vert scrollbar"]
@@ -108,29 +103,10 @@ def bare(headers=False):
     return [json.dumps(["PV SET AREA PROPERTY", K[f"pv show {n}"], 0]) for n in names]
 
 
-def art(columns, rows, size, formula):
-    """A heat map without bars or grid: each cell a number, each number a color."""
-    s = Sheet()
-    s.lines += [json.loads(l) for l in bare()]
-    s.call("PV SET COLUMNS WIDTH", 1, columns, size[0]).call("PV SET ROWS HEIGHT", 1, rows, size[1])
-    stops = (0x14203A, NAVY, 0x1F5F8B, 0x0EA5A4, 0xF2B84B, 0xEF6F51)
-    for y in range(1, rows + 1):
-        for x in range(1, columns + 1):
-            v = max(0.0, min(0.999, formula(x / columns, y / rows)))
-            k = v * (len(stops) - 1)
-            c = mix(stops[int(k)], stops[int(k) + 1], k - int(k))
-            s.call("PV SET CELL NUM VALUE", x, y, round(v * 100, 1)).style(x, y, x, y, fill=c, color=mix(c, WHITE, 0.32))
-    return s.style(1, 1, columns, rows, align=2, valign=2, size=10).call("PV GOTO CELL", columns + 5, rows + 5).call("PV SELECT ALL", 1)
-
-
 def scripts(formats):
     """{name: lines}. formats are those of a new document, with their numbers."""
     full = {"width": 1000, "height": 520}
-    wave = lambda x, y: 0.10 + 0.95 * math.exp(-((x - 0.80 - 0.10 * math.sin(6 * y)) ** 2) / 0.05) * (0.55 + 0.45 * math.sin(5.5 * y + 2.2 * x + 0.6))
-    hill = lambda x, y: 0.12 + 0.85 * x ** 1.4 * (0.5 + 0.5 * math.sin(7 * x + 3.2 * y))
-    ripple = lambda x, y: 0.1 + 0.8 * x * (0.5 + 0.5 * math.cos(16 * math.hypot(x - 0.85, (y - 0.4) * 0.5)))
-    out = {"cover": art(17, 44, (50, 27), wave).script("cover", formats, width=842, height=1184), "hills": art(24, 14, (50, 27), hill).script("hills", formats, width=1190, height=374),
-           "ripples": art(24, 14, (50, 27), ripple).script("ripples", formats, width=1190, height=374)}
+    out = {}
     for l in ("en", "ja"):
         b = lambda: budget(l == "ja")
         out[f"{l}-editor"] = b().script(f"{l}-editor", formats, language=l, **full)

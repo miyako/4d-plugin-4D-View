@@ -267,10 +267,12 @@ An old template is a document too. Export it, build it in 4D 21, and save it wit
 ### You may notice
 
 - The event for a changed value follows only the user, not your code. When many cells change at once, it comes **once**, with column 0 and row 0.
+- **Fill down** and **Fill right** send that event too.
 - `True` from that event takes back the whole operation, not one cell.
 - Arrays, fields and reports that do not fit the sheet give error 5, and nothing is written.
 - A number too wide for its column shows `###` when it has a format.
 - Offscreen areas belong to the database, not to the process. One that you forget stays in memory.
+- Undo also writes the old value back to a linked variable, array or field. If it was changed elsewhere since, or the table has no primary key, nothing is undone: error 1015. Old converted tables often have no primary key, so add one.
 - An error in an area on screen shows an alert, unless you installed a method with `PV ON ERROR`.
 - An area smaller than 110 × 56 points shows a button.
 - Plug-in areas on printed forms need `SET PRINT OPTION(Legacy printing layer option; 1)` on Windows.
@@ -368,7 +370,8 @@ See [The ViewKit classes](../manual/07-viewkit.md).
 - **PDF, PNG, SVG, CSV and HTML**, from code, without a window.
 - **A million rows**, and dynamic columns that read only what is on screen.
 - **Offscreen areas** in tool4d and on a server.
-- **Undo** of the user's work and of your code's.
+- **Undo** of the user's work and of your code's, in linked records too.
+- **`PV Get document report`**, which tells what an Excel workbook held that the sheet does not. Ask it before you save over somebody's file.
 - **Any script**, input methods, dark appearance, high contrast, English and Japanese menus.
 
 ## Checklist
@@ -379,6 +382,7 @@ See [The ViewKit classes](../manual/07-viewkit.md).
 - [ ] No code that expects a dialog to be finished after `PV EXECUTE COMMAND`
 - [ ] Documents from disk that call your methods: trust decided for each
 - [ ] Offscreen areas deleted
+- [ ] A primary key in each table that cells or columns show
 - [ ] `Legacy printing layer option` set before printing forms, on Windows
 - [ ] Compiled without errors
 - [ ] One print and one save tested on each system you use

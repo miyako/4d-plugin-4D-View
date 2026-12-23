@@ -11,4 +11,5 @@ cd site && npm ci && npm run build
 - `src/content/docs/`: the pages written for the site
 - `scripts/sync-content.mjs`: copies the manual, the migration guide, the compatibility page, the tutorial's README and the brochure from the repository before each build
 - `scripts/check-links.mjs`: stops the build on a broken link or a missing picture
-- `public/gallery/` and `src/assets/`: pictures drawn by `python3 tools/render_images.py`
+- `public/gallery/`: pictures of the product, drawn by `python3 tools/render_images.py`
+- `src/assets/cover-wide.jpg`: the illustration behind the title, generated. `docs/brochure/images/art/manifest.json` has its model and prompt

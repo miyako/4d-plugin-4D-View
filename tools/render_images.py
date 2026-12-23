@@ -4,7 +4,8 @@
   python3 tools/render_images.py [--viewctl View/build/viewctl]
 
 Needs the workbooks that tutorial_check writes (Samples/ViewTutorial/README.md) and pdftoppm (Poppler).
-Writes docs/manual/images, docs/brochure/images and site/public/gallery, and the site's cover. The lessons are the tutorial's;
+Writes docs/manual/images, docs/brochure/images/product, docs/brochure/images/art/printed.png and site/public/gallery.
+The illustrations in docs/brochure/images/art and site/src/assets are generated, not drawn here, and are left alone. The lessons are the tutorial's;
 the other sheets are made by tools/showcase.py."""
 import argparse
 import concurrent.futures
@@ -54,7 +55,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--viewctl", type=Path, default=ROOT / "View/build/viewctl")
     viewctl = parser.parse_args().viewctl.resolve()
-    for d in (MANUAL, BROCHURE, GALLERY):
+    for d in (MANUAL, BROCHURE / "product", GALLERY):
         shutil.rmtree(d, ignore_errors=True)
         d.mkdir(parents=True)
     jobs = {}
@@ -88,10 +89,9 @@ def main():
         for p in t.glob("*.png"):
             lang, _, rest = p.stem.partition("-")
             to = BROCHURE / "product" / lang / f"{rest}.png" if rest else BROCHURE / "art" / p.name
-            if rest or p.stem in ("cover", "hills", "ripples", "printed"):
+            if rest or p.stem == "printed":
                 to.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(p, to)
-        shutil.copy(t / "hills.png", ROOT / "site/src/assets/cover-wide.png")
         index = []
         for name, (title, caption, *_) in {**SCREENS, **LESSONS}.items():
             shutil.copy(t / f"{name}.png", GALLERY)

@@ -9,7 +9,8 @@
 
 Each edition is template.html with its {{key}} placeholders filled from strings/<lang>.json.
 
---shots runs tools/render_images.py, which draws every picture with the plug-in's own code.
+--shots runs tools/render_images.py, which draws every picture of the product with the plug-in's own code.
+The illustrations in images/art are generated (see manifest.json there) and stay as they are.
 
 The PDF is printed by headless Chrome or Chromium (--chrome, or $CHROME, or the usual
 install locations). --preview needs pdftoppm (Poppler).

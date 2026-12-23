@@ -22,7 +22,15 @@ $area.range("B2").value:=$customer.name
 $area.save(File("/DATA/offer.pdf"))
 ```
 
-4D View reads **one sheet** of a workbook. Charts, comments, conditional formats and data validation are left out, and a message tells the user.
+4D View reads **one sheet** of a workbook. Charts, comments, conditional formats, data validation, filters and macros are left out. A message tells the user, and your code can ask before it saves:
+
+```4d
+If ($area.report.lost.length>0)
+	ALERT($area.report.lost.extract("text").join("\r"))
+End if
+```
+
+A formula that needs another sheet keeps its last value.
 
 ## Safe with files from others
 

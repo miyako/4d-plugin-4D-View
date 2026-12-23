@@ -183,7 +183,7 @@ method that called the plugin. Try a French or German region: `12,5` typed in a 
 |:--|:--|
 | Windows: drawing, printing, clipboard, input method, formats | `View/src/plugin/HostWin.cpp` (macOS: `HostMac.mm`; interface: `Adapter.h`) |
 | Area events, record field, templates, full window, drag and drop | `View/src/plugin/PluginArea.cpp` |
-| Arguments of the 170 commands | `View/src/plugin/Marshal.cpp`, generated table `View/src/core/Tables.inc` |
+| Arguments of the commands | `View/src/plugin/Marshal.cpp`, generated table `View/src/core/Tables.inc` |
 | Calls to 4D | `View/src/plugin/SdkHost.cpp` |
 | Commands, without 4D | `View/src/commands` |
 | Cells, styles, undo, recalculation | `View/src/core` |

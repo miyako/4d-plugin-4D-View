@@ -37,7 +37,7 @@ A frame takes about 1.5 ms at any of these sizes. These numbers are from an earl
 
 Built and tested on 23 December 2026 with Windows 11 (10.0.26300), Visual Studio 2022 (ClangCL 19.1.5) and 4D 21.2, on an ARM computer that runs the x64 code in emulation. Display at 200%, Japanese system, dark appearance.
 
-These results are from **before** the last fixes: undo in variables and records, undo of New and Open, warnings for workbooks, and `PV Get document report`. The changed plug-in code passes a syntax check with MinGW, but the plug-in has not been built or run on Windows since. The tests in the table have to run again there.
+The table was made **before** the last fixes: undo in variables and records, undo of New and Open, warnings for workbooks, and `PV Get document report`. With them, GitHub's Windows computer builds the plug-in and passes `ctest` and the 4D tests in tool4d, interpreted (commit `d16a10e`). For the window tests, the compiled tests and the tutorial with these fixes, no results are recorded here yet.
 
 | Check | Result |
 |:--|:--|
@@ -57,7 +57,7 @@ The [handover](WINDOWS-HANDOVER.md#6-done-means) lists what is open.
 ## Not done
 
 - **Windows, by hand**: 150% scaling and a display of another scale, Fluent UI, a contrast theme, the Microsoft IME, another region, Excel, paper, menus by keyboard, drag and drop, a computer without Visual Studio, 4D 21.3 and a real x64 processor.
-- **Release**: notarization and the Build workflow have not been run.
+- **Release**: the workflows and the Apple secrets are in place, and the read-only check before a release passes for `v1.0.0`. Windows signing waits for [the policy entry](https://github.com/miyako/4d-windows-signing/pull/147). Notarization and the Build workflow have not been run.
 - **Translations**: the Japanese menus and brochure have not been read by a native speaker.
 - **`view_export`**, in the migration guide, has not been run in 4D 2004.
 
