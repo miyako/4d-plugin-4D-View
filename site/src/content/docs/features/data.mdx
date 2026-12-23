@@ -1,0 +1,42 @@
+---
+title: Records and events
+description: "Fill a sheet from records in one call, show millions of cells without holding them, put controls in cells, and react to what people do."
+---
+
+import Figure from '../../../components/Figure.astro';
+
+## A table in one call
+
+```4d
+$area.fill("A3"; ds.Sales.all(); [ \
+	{path: "region"; title: "Region"}; \
+	{path: "amount"; title: "Amount"; format: "###,##0.00"; total: "sum"}])
+```
+
+<Figure name="lesson4_fill" />
+
+## Columns that read as you scroll
+
+Dynamic columns show a selection or arrays without holding them. Only the rows on screen are read. A method can calculate a column.
+
+## Reports
+
+One command groups records and writes sums, averages, minimums, maximums and counts.
+
+<Figure name="lesson4_report" />
+
+## Links and controls
+
+A cell can show a field or a variable, and carry a check box, a menu or a button.
+
+<Figure name="stock" />
+
+## Events
+
+Your method runs when someone types, clicks, selects or drops. It can refuse a value.
+
+## A sheet in each record
+
+Name an area after a field, and the sheet loads and saves with the record, without code.
+
+[Working with data](../../docs/manual/05-database/) · [Events and menus](../../docs/manual/04-events/)

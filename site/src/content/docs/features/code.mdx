@@ -1,0 +1,41 @@
+---
+title: Sheets by code
+description: "ViewKit classes with chained calls, or the PV commands of 4D View 2004. In forms, in tool4d and on the server."
+---
+
+import Figure from '../../../components/Figure.astro';
+
+ViewKit is a component that comes with the plug-in. Its classes are in `cs.ViewKit`.
+
+```4d
+var $area : cs.ViewKit.Area
+$area:=cs.ViewKit.Area.new()
+$area.range("A1").value:="Budget"
+$area.range("A3:D3").values:=[["Item"; "Plan"; "Spent"; "Left"]]
+$area.range("A3:D3").bold().fill("#1F6FB4").color("#FFFFFF")
+$area.range("D4:D6").formula:="=B4-C4"
+$area.save(File("/DATA/budget.xlsx"))
+$area.close()
+```
+
+<Figure name="lesson1_cells" />
+
+## Errors that wait
+
+A mistake does not stop your code. ViewKit collects errors, and you look once at the end.
+
+```4d
+If (Not($area.ok))
+	ALERT($area.errors[0].message)
+End if
+```
+
+## Without a form
+
+Offscreen areas need no window. They calculate, print and write files, in tool4d too.
+
+## The commands of 2004
+
+All 170 are here, with the same names and codes. Commands and classes work on the same area.
+
+[The classes in the manual](../../docs/manual/07-viewkit/) · [All commands](../../docs/manual/reference/)

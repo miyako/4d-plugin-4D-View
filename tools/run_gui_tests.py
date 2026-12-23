@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Run View-test's tests that need forms, in the 4D application (tool4d has no forms).
+
+    tools/run_gui_tests.py [--engine <4D executable>] [--keep <folder>] [test …]
+
+Each test opens 4D with a fresh data file, leaves its result in the Logs folder and quits 4D. Keep
+4D in front and do not touch the computer meanwhile: clicks and keys go to the front application."""
+import argparse
+import glob
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT = ROOT / "View/View-test/Project/View.4DProject"
+PLACES = ["/Applications/4D*/4D.app/Contents/MacOS/4D", r"C:\Program Files\4D\*\4D\4D.exe", r"C:\Program Files\4D\*\4D.exe"]
+events = lambda r: {(a, e) for a, e, *_ in r["events"]}
+
+
+def form(typed, formula, first):
+    return lambda r: {
+        "two areas": len(set(r["areas"])) == 2 and r["error1"] == 0 and r["error2"] == 0,
+        "a click moves the current cell": r["current"] == [2, 2], "typing": r["typed"] == typed and r["first"] == first, "Return goes down": r["after"] == [2, 3],
+        "a formula, entered with Tab": not formula or (r["tabbed"] == [3, 3] and r["formula"] == ["=B2*2", 24]),
+        "undo": not formula or r["undone"] == 0, "a row header selects the row": r["row"] == 1, "Backspace empties the cell": r["deleted"] == 0,
+        "a button in a cell": ["button", 4, 2] in r["events"], "events": {(r["areas"][1], e) for e in (0, 2, 6, 7, 8)} <= events(r)}
+
+
+TESTS = {
+    "gui_form": ({}, form([12, ""], True, "Budget 予算")),
+    "gui_ime": ({"PV_IME_TEST": "1"}, form([0, ""], False, "ab日本")),
+    "gui_template": ({}, lambda r: {"loaded": r["loaded"] == ["From the template", ""], "saved": r["error"] == 0 and r["saved"] == "Added"}),
+    "gui_record": ({}, lambda r: {"documents follow the record": r["values"] == [0, 0, 10], "one record": r["records"] == 1, "document": r["size"] > 1000}),
+    "gui_full": ({}, lambda r: {"no error": r["error"] == 0, "same document": [r["before"], r["after"]] == [1, 2]}),
+    "gui_window": ({}, lambda r: {"opened": r["ref"] > 0 and r["errors"] == [] and r["title"] == "Plan", "titles": r["title2"] == ["Plan 2", "Plan 2"],
+                                  "a click moves the current cell": r["current"] == [2, 2]}),
+    "gui_print": ({}, lambda r: {"height": r["height"] == 700, "no error": r["error"] == 0, "PDF": r["exists"] and r["size"] > 5000}),
+}
+
+
+def front(pid=None):
+    """The process id of the application in front, macOS only; with pid, brings that one there first."""
+    script = 'tell application "System Events"\n'
+    if pid:
+        script += f"set frontmost of (first process whose unix id is {pid}) to true\n"
+    r = subprocess.run(["osascript", "-e", script + "get unix id of first process whose frontmost is true\nend tell"], capture_output=True, text=True, timeout=20)
+    return int(r.stdout) if r.stdout.strip().isdigit() else None
+
+
+def run(engine, name, keep, seconds, away):
+    environment, expect = TESTS[name]
+    folder = Path(tempfile.mkdtemp(prefix="view-gui-"))
+    try:
+        with open(folder / "trace.txt", "w+", encoding="utf-8", errors="replace") as trace:
+            p = subprocess.Popen([engine, "--project", str(PROJECT), "--opening-mode", "interpreted", "--create-data", "--data", str(folder / "data.4DD"),
+                                  "--user-param", name], env={**os.environ, "PV_TRACE": "1", **environment}, stdin=subprocess.DEVNULL, stdout=trace, stderr=trace)
+            if sys.platform == "darwin":
+                for _ in range(8):                         # until 4D is there
+                    time.sleep(0.4)
+                    if p.poll() is not None or front(p.pid) == p.pid:
+                        break
+            limit = time.time() + seconds
+            while p.poll() is None and time.time() < limit:
+                time.sleep(0.7)
+                if sys.platform == "darwin" and front() not in (p.pid, None) and p.poll() is None:
+                    away.append(True)
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+                print(f"  no end after {seconds} s: 4D may be showing a dialog")
+            trace.seek(0)
+            print("".join(line for line in trace if line.startswith("FAIL")), end="")
+        file = folder / "Logs" / f"{name}.json"
+        if not file.exists():
+            return ["no result"]
+        result = json.loads(file.read_text(encoding="utf-8"))
+        wrong = [what for what, ok in expect(result).items() if not ok]
+        if wrong:
+            print("  " + json.dumps(result, ensure_ascii=False))
+        return wrong
+    finally:
+        if keep:
+            shutil.copytree(folder / "Logs", Path(keep) / name, dirs_exist_ok=True) if (folder / "Logs").exists() else None
+            shutil.copy(folder / "trace.txt", Path(keep) / f"{name}.trace.txt")
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--engine", default=os.environ.get("FOURD"))
+    parser.add_argument("--keep", help="copy results, screenshots and traces here")
+    parser.add_argument("--timeout", type=int, default=45)
+    parser.add_argument("tests", nargs="*", metavar="test", help=", ".join(TESTS))
+    a = parser.parse_args()
+    engine = a.engine or next((p for place in PLACES for p in sorted(glob.glob(place), reverse=True)), None)
+    if not engine:
+        sys.exit("4D not found: pass --engine or set FOURD")
+    if a.keep:
+        Path(a.keep).mkdir(parents=True, exist_ok=True)
+    failed = 0
+    for name in a.tests or TESTS:
+        for attempt in range(3):
+            away = []
+            wrong = run(engine, name, a.keep, a.timeout, away)
+            if not wrong or not away:
+                break
+            print(f"  {name}: another application was in front, so the clicks and keys did not reach 4D" + ("; once more" if attempt < 2 else ""), flush=True)
+        print(("FAIL " if wrong else "ok ") + name + (": " + ", ".join(wrong) if wrong else ""), flush=True)
+        failed += bool(wrong)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

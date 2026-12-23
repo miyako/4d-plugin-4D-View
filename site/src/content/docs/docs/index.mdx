@@ -1,0 +1,16 @@
+---
+title: Documentation
+description: "The 4D View manual, command reference, migration guide and tutorial."
+---
+
+import Icon from '../../../components/Icon.astro';
+import { href } from '../../../components/url';
+
+<div class="ct-grid">
+  <a class="ct-card" href={href('docs/manual/')}><span class="ct-icon"><Icon name="book" /></span><h3>Manual</h3><p>From the first sheet to files and events.</p></a>
+  <a class="ct-card" href={href('docs/manual/reference/')}><span class="ct-icon"><Icon name="code" /></span><h3>Commands</h3><p>All 170, with parameters and errors.</p></a>
+  <a class="ct-card" href={href('docs/manual/07-viewkit/')}><span class="ct-icon"><Icon name="layers" /></span><h3>ViewKit classes</h3><p>Every function of <code>cs.ViewKit</code>.</p></a>
+  <a class="ct-card" href={href('docs/migration/')}><span class="ct-icon"><Icon name="compass" /></span><h3>Migration guide</h3><p>For projects with 4D View 2004.</p></a>
+  <a class="ct-card" href={href('docs/reference/compatibility/')}><span class="ct-icon"><Icon name="shield" /></span><h3>Compatibility</h3><p>What each 2004 command does now.</p></a>
+  <a class="ct-card" href={href('tutorial/')}><span class="ct-icon"><Icon name="cursor" /></span><h3>Tutorial</h3><p>Ten lessons to run and change.</p></a>
+</div>

@@ -1,0 +1,192 @@
+[
+ {
+  "title": "1. A first sheet",
+  "text": "A range holds one cell or many. The ViewKit classes (cs.ViewKit) and the PV commands work on the same area: use whichever reads better.",
+  "steps": [
+   {
+    "label": "With ViewKit",
+    "method": "lesson1_cells"
+   },
+   {
+    "label": "With commands",
+    "method": "lesson1_commands",
+    "expect": "339.5"
+   },
+   {
+    "label": "Types",
+    "method": "lesson1_types"
+   }
+  ]
+ },
+ {
+  "title": "2. Formulas",
+  "text": "Formulas use the functions and the dialect of 4D View: parameters are separated by a semicolon. A cell can call your own methods.",
+  "steps": [
+   {
+    "label": "Calculate",
+    "method": "lesson2_formulas",
+    "expect": "345"
+   },
+   {
+    "label": "$ and names",
+    "method": "lesson2_references",
+    "expect": "1320"
+   },
+   {
+    "label": "Your methods",
+    "method": "lesson2_methods",
+    "expect": "2 hundred"
+   }
+  ]
+ },
+ {
+  "title": "3. Appearance",
+  "text": "Fonts, colors, borders, display formats and style sheets.",
+  "steps": [
+   {
+    "label": "Styles",
+    "method": "lesson3_styles"
+   },
+   {
+    "label": "Borders",
+    "method": "lesson3_borders"
+   },
+   {
+    "label": "Formats",
+    "method": "lesson3_formats"
+   },
+   {
+    "label": "Style sheets",
+    "method": "lesson3_sheets"
+   }
+  ]
+ },
+ {
+  "title": "4. Sheets from data",
+  "text": "Records, collections and arrays become cells in one call.",
+  "steps": [
+   {
+    "label": "A table",
+    "method": "lesson4_fill",
+    "expect": "A3:E15"
+   },
+   {
+    "label": "Sort",
+    "method": "lesson4_sort"
+   },
+   {
+    "label": "Arrays",
+    "method": "lesson4_arrays",
+    "expect": "12 amounts"
+   },
+   {
+    "label": "A report",
+    "method": "lesson4_report"
+   }
+  ]
+ },
+ {
+  "title": "5. Dynamic columns",
+  "text": "The sheet shows records or arrays without holding them. Pages are read as the user scrolls.",
+  "steps": [
+   {
+    "label": "Fields",
+    "method": "lesson5_fields",
+    "expect": "12 records"
+   },
+   {
+    "label": "Calculated",
+    "method": "lesson5_calculated",
+    "expect": "1,396.00"
+   }
+  ]
+ },
+ {
+  "title": "6. Links and controls",
+  "text": "A cell can show a variable or a field, and carry a button, a check box or a menu.",
+  "steps": [
+   {
+    "label": "Variables",
+    "method": "lesson6_variables",
+    "expect": "160"
+   },
+   {
+    "label": "Controls",
+    "method": "lesson6_controls"
+   }
+  ]
+ },
+ {
+  "title": "7. The editor",
+  "text": "The same area is an editor. Decide what people see and may do.",
+  "steps": [
+   {
+    "label": "Everything on",
+    "method": "lesson7_editor"
+   },
+   {
+    "label": "A viewer",
+    "method": "lesson7_viewer"
+   },
+   {
+    "label": "Panes",
+    "method": "lesson7_panes",
+    "expect": "2 panes"
+   }
+  ]
+ },
+ {
+  "title": "8. Events",
+  "text": "Methods that run when someone types, clicks or chooses a menu.",
+  "steps": [
+   {
+    "label": "Check entries",
+    "method": "lesson8_events"
+   },
+   {
+    "label": "Menus",
+    "method": "lesson8_commands",
+    "expect": "is off"
+   }
+  ]
+ },
+ {
+  "title": "9. Files and printing",
+  "text": "Documents are Excel workbooks. Printing makes vectors.",
+  "steps": [
+   {
+    "label": "Save, open",
+    "method": "lesson9_save",
+    "expect": "Sales"
+   },
+   {
+    "label": "Export",
+    "method": "lesson9_export"
+   },
+   {
+    "label": "In a field",
+    "method": "lesson9_field"
+   },
+   {
+    "label": "Print",
+    "method": "lesson9_print"
+   }
+  ]
+ },
+ {
+  "title": "10. Errors and speed",
+  "text": "Check once at the end, and move many cells at a time.",
+  "steps": [
+   {
+    "label": "Errors",
+    "method": "lesson10_errors",
+    "expect": "Nowhere"
+   },
+   {
+    "label": "Many cells",
+    "method": "lesson10_fast",
+    "expect": "100,000 cells"
+   }
+  ]
+ }
+]

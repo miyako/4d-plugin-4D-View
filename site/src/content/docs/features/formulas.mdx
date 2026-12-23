@@ -1,0 +1,43 @@
+---
+title: Formulas and formats
+description: "Functions for sums, dates, texts, statistics and finance, your own methods in a cell, and the display formats of 4D and Excel."
+---
+
+import Figure from '../../../components/Figure.astro';
+
+Formulas are written as in 4D View 2004, with semicolons between parameters.
+
+```4d
+$area.range("C2:C5").formula:="=A2*B2"
+$area.range("C7").formula:="=Sum(C2:C5)"
+$area.range("C9").formula:="=If(C7>200;\"yes\";\"no\")"
+```
+
+<Figure name="lesson2_formulas" />
+
+- **Names** for cells: `=A7*(1+tax)`
+- **Your methods** in a formula, and 4D's own commands
+- Only the cells that depend on a change are calculated again
+- When the workbook goes to Excel, its formulas become Excel formulas where Excel has the function
+
+## Display formats
+
+The formats of 4D work as in 4D. Excel's work too, after `[x]`.
+
+<Figure name="lesson3_formats" />
+
+## Dates and times
+
+Times add up past 24 hours, as a time sheet needs.
+
+<Figure name="timesheet" />
+
+## Styles
+
+Fonts, colors, alignment, wrapping and rotation, for a cell, a range or through style sheets.
+
+<Figure name="lesson3_styles" />
+
+<Figure name="lesson3_borders" />
+
+[Concepts, with the list of functions](../../docs/manual/02-concepts/)

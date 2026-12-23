@@ -1,0 +1,121 @@
+---
+title: 4D View — a spreadsheet that knows your data
+description: "A spreadsheet in your 4D forms. Type and calculate, fill it from records, print it, save it for Excel."
+template: splash
+editUrl: false
+prev: false
+next: false
+hero:
+  title: 4D View
+---
+
+import Gallery from '../../components/Gallery.astro';
+import Downloads from '../../components/Downloads.astro';
+import Icon from '../../components/Icon.astro';
+import { href } from '../../components/url';
+
+<section class="ct-bleed" aria-labelledby="what">
+<div class="ct-inner">
+<span class="ct-eyebrow">What it does</span>
+<h2 id="what" class="ct-section-title">Type, calculate, print, hand on</h2>
+<p class="ct-lead">Put an area on a form and people have a spreadsheet. Run a few lines of code and your records become a table with totals. Save it, and it opens in Excel.</p>
+
+<div class="ct-grid">
+  <a class="ct-card" href={href('features/editor/')}>
+    <span class="ct-icon"><Icon name="cursor" /></span>
+    <h3>An editor in your form</h3>
+    <p>Menus, tools, a formula bar, panes, sorting and undo.</p>
+  </a>
+  <a class="ct-card" href={href('features/formulas/')}>
+    <span class="ct-icon"><Icon name="palette" /></span>
+    <h3>Formulas and formats</h3>
+    <p>Functions, cell names, your own methods, and the display formats of 4D.</p>
+  </a>
+  <a class="ct-card" href={href('features/data/')}>
+    <span class="ct-icon"><Icon name="database" /></span>
+    <h3>Tied to your records</h3>
+    <p>Tables, reports and live columns from records. Events for what people do.</p>
+  </a>
+  <a class="ct-card" href={href('features/code/')}>
+    <span class="ct-icon"><Icon name="code" /></span>
+    <h3>Sheets by code</h3>
+    <p>Classes for new code, and all 170 commands of the 2004 plug-in for the code you have.</p>
+  </a>
+  <a class="ct-card" href={href('features/export/')}>
+    <span class="ct-icon"><Icon name="export" /></span>
+    <h3>Files and printing</h3>
+    <p>Excel workbooks in and out, PDF, pictures, and print with repeated titles.</p>
+  </a>
+</div>
+</div>
+</section>
+
+<section class="ct-bleed ct-alt" aria-labelledby="gallery">
+<div class="ct-inner">
+<span class="ct-eyebrow">Gallery</span>
+<h2 id="gallery" class="ct-section-title">Made with a few lines of code each</h2>
+<Gallery limit={6} />
+<div class="ct-actions"><a class="ct-btn ct-btn-secondary" href={href('features/gallery/')}>See all sheets <Icon name="arrow" /></a></div>
+</div>
+</section>
+
+<section class="ct-bleed" aria-labelledby="code">
+<div class="ct-inner">
+<span class="ct-eyebrow">Two ways to write it</span>
+<h2 id="code" class="ct-section-title">Classes, or the commands you know</h2>
+<p class="ct-lead">Both work on the same cells in the same area, so you can move old code one method at a time.</p>
+
+<div class="ct-compare">
+<div>
+<p class="ct-label">ViewKit classes</p>
+
+```4d
+$area:=cs.ViewKit.Area.new()
+$area.range("A1:A2").values:=[[12]; [30]]
+$area.range("A3").formula:="=Sum(A1:A2)"
+$area.range("A3").bold()
+$area.save(File("/DATA/sum.xlsx"))
+$area.close()
+```
+
+</div>
+<div>
+<p class="ct-label">PV commands</p>
+
+```4d
+$area:=PV New offscreen area
+PV SET CELL NUM VALUE($area; 1; 1; 12)
+PV SET CELL NUM VALUE($area; 1; 2; 30)
+PV SET CELL FORMULA($area; 1; 3; "=Sum(A1:A2)")
+PV SET CELL PROPERTY($area; 1; 3; pv style text bold; 1)
+PV SAVE DOCUMENT($area; "sum.xlsx"; 0; 1; 0)
+PV DELETE OFFSCREEN AREA($area)
+```
+
+</div>
+</div>
+</div>
+</section>
+
+<section class="ct-bleed ct-alt" aria-labelledby="old">
+<div class="ct-inner ct-split">
+<div>
+<span class="ct-eyebrow">From 4D 2004</span>
+<h2 id="old" class="ct-section-title">Do you have 4D View code?</h2>
+<p class="ct-lead">It runs again, in 4D 21. Old documents need one step first: the migration guide has the methods for it.</p>
+<div class="ct-actions"><a class="ct-btn ct-btn-secondary" href={href('docs/migration/')}><Icon name="compass" /> Read the migration guide</a></div>
+</div>
+<div>
+<img class="ct-shot" src={href('gallery/en-dark.png')} width="1000" height="520" loading="lazy" decoding="async" alt="The editor in dark appearance with a budget." />
+</div>
+</div>
+</section>
+
+<section class="ct-bleed" aria-labelledby="start">
+<div class="ct-inner">
+<span class="ct-eyebrow">Get started</span>
+<h2 id="start" class="ct-section-title">Copy one folder</h2>
+<p class="ct-lead">Put <code>View.bundle</code> in your project's <code>Plugins</code> folder and restart 4D. The tutorial shows the rest.</p>
+<Downloads />
+</div>
+</section>

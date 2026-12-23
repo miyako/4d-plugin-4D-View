@@ -1,0 +1,399 @@
+{
+ "errors": [
+  {
+   "code": 1,
+   "text": "Unknown error"
+  },
+  {
+   "code": 2,
+   "text": "Invalid command"
+  },
+  {
+   "code": 3,
+   "text": "Obsolete command"
+  },
+  {
+   "code": 4,
+   "text": "Obsolete parameter"
+  },
+  {
+   "code": 5,
+   "text": "Parameter is out of range"
+  },
+  {
+   "code": 6,
+   "text": "Invalid array name"
+  },
+  {
+   "code": 7,
+   "text": "Invalid array type"
+  },
+  {
+   "code": 8,
+   "text": "Numeric array expected"
+  },
+  {
+   "code": 9,
+   "text": "Text array expected"
+  },
+  {
+   "code": 10,
+   "text": "Invalid array count"
+  },
+  {
+   "code": 11,
+   "text": "Array counts are not the same"
+  },
+  {
+   "code": 12,
+   "text": "Invalid variable type"
+  },
+  {
+   "code": 13,
+   "text": "Empty picture"
+  },
+  {
+   "code": 14,
+   "text": "External area expected"
+  },
+  {
+   "code": 15,
+   "text": "4D View plug-in area expected"
+  },
+  {
+   "code": 16,
+   "text": "4D Calc plug-in area expected"
+  },
+  {
+   "code": 17,
+   "text": "ALP plug-in area expected"
+  },
+  {
+   "code": 18,
+   "text": "Out of memory"
+  },
+  {
+   "code": 19,
+   "text": "Error while reading or writing document"
+  },
+  {
+   "code": 20,
+   "text": "Not a 4D View document"
+  },
+  {
+   "code": 21,
+   "text": "Not a 4D Calc document"
+  },
+  {
+   "code": 22,
+   "text": "Not a SYLK document"
+  },
+  {
+   "code": 23,
+   "text": "Invalid document format"
+  },
+  {
+   "code": 24,
+   "text": "Document version is too recent"
+  },
+  {
+   "code": 25,
+   "text": "Document seems to be damaged"
+  },
+  {
+   "code": 26,
+   "text": "Document already exists"
+  },
+  {
+   "code": 27,
+   "text": "Document does not exist"
+  },
+  {
+   "code": 28,
+   "text": "Invalid property"
+  },
+  {
+   "code": 29,
+   "text": "This property is \"read-only\""
+  },
+  {
+   "code": 30,
+   "text": "Select mode value is invalid"
+  },
+  {
+   "code": 31,
+   "text": "Select action value is invalid"
+  },
+  {
+   "code": 32,
+   "text": "Carriage return value is invalid"
+  },
+  {
+   "code": 33,
+   "text": "Arrow keys value is invalid"
+  },
+  {
+   "code": 34,
+   "text": "Enter key value is invalid"
+  },
+  {
+   "code": 35,
+   "text": "Sort value is invalid"
+  },
+  {
+   "code": 36,
+   "text": "Invalid border edge value"
+  },
+  {
+   "code": 37,
+   "text": "Invalid border style value"
+  },
+  {
+   "code": 38,
+   "text": "Invalid style target"
+  },
+  {
+   "code": 39,
+   "text": "Invalid direction"
+  },
+  {
+   "code": 40,
+   "text": "Invalid alignment"
+  },
+  {
+   "code": 41,
+   "text": "Invalid rotation"
+  },
+  {
+   "code": 42,
+   "text": "Obsolete border style"
+  },
+  {
+   "code": 43,
+   "text": "Invalid header type"
+  },
+  {
+   "code": 44,
+   "text": "Invalid date & time format"
+  },
+  {
+   "code": 45,
+   "text": "Invalid picture format"
+  },
+  {
+   "code": 46,
+   "text": "Invalid color"
+  },
+  {
+   "code": 47,
+   "text": "Invalid style value"
+  },
+  {
+   "code": 48,
+   "text": "Invalid drag&drop behavior"
+  },
+  {
+   "code": 49,
+   "text": "Invalid style sheet reference"
+  },
+  {
+   "code": 50,
+   "text": "Invalid format reference"
+  },
+  {
+   "code": 52,
+   "text": "Invalid font reference"
+  },
+  {
+   "code": 53,
+   "text": "Invalid picture number"
+  },
+  {
+   "code": 54,
+   "text": "Invalid selected range number"
+  },
+  {
+   "code": 55,
+   "text": "Invalid vertical splitter number"
+  },
+  {
+   "code": 56,
+   "text": "Invalid horizontal splitter number"
+  },
+  {
+   "code": 57,
+   "text": "Last pane cannot be removed"
+  },
+  {
+   "code": 58,
+   "text": "Invalid pane width"
+  },
+  {
+   "code": 59,
+   "text": "Invalid pane height"
+  },
+  {
+   "code": 60,
+   "text": "Invalid column number"
+  },
+  {
+   "code": 61,
+   "text": "Invalid row number"
+  },
+  {
+   "code": 62,
+   "text": "Cell is linked"
+  },
+  {
+   "code": 63,
+   "text": "Invalid cell range"
+  },
+  {
+   "code": 64,
+   "text": "Invalid number of columns/rows to insert"
+  },
+  {
+   "code": 65,
+   "text": "Invalid number of columns/rows to delete"
+  },
+  {
+   "code": 66,
+   "text": "Invalid formula"
+  },
+  {
+   "code": 67,
+   "text": "Invalid column width"
+  },
+  {
+   "code": 68,
+   "text": "Invalid row height"
+  },
+  {
+   "code": 69,
+   "text": "Invalid cell name"
+  },
+  {
+   "code": 70,
+   "text": "Name already used"
+  },
+  {
+   "code": 71,
+   "text": "No linked column"
+  },
+  {
+   "code": 72,
+   "text": "Linked columns do not have the same row count"
+  },
+  {
+   "code": 73,
+   "text": "Linked fields do not have the same master table"
+  },
+  {
+   "code": 74,
+   "text": "Invalid calculated value type"
+  },
+  {
+   "code": 75,
+   "text": "Invalid table or field"
+  },
+  {
+   "code": 76,
+   "text": "Invalid table"
+  },
+  {
+   "code": 77,
+   "text": "Invalid field"
+  },
+  {
+   "code": 78,
+   "text": "Invalid field type"
+  },
+  {
+   "code": 79,
+   "text": "No current selection"
+  },
+  {
+   "code": 80,
+   "text": "No current record"
+  },
+  {
+   "code": 81,
+   "text": "No valued cells to print"
+  },
+  {
+   "code": 82,
+   "text": "Invalid statistics"
+  },
+  {
+   "code": 83,
+   "text": "Invalid condition"
+  },
+  {
+   "code": 84,
+   "text": "Invalid table"
+  },
+  {
+   "code": 85,
+   "text": "Stylesheet already exists"
+  },
+  {
+   "code": 86,
+   "text": "Invalid operation in a linked area."
+  },
+  {
+   "code": 1001,
+   "text": "The CSV text has a misplaced quotation mark",
+   "extension": true
+  },
+  {
+   "code": 1002,
+   "text": "This workbook cannot be read",
+   "extension": true
+  },
+  {
+   "code": 1003,
+   "text": "4D View 2004 documents cannot be read. Convert the document to an Excel workbook first",
+   "extension": true
+  },
+  {
+   "code": 1004,
+   "text": "Formulas of this document may not call 4D",
+   "extension": true
+  },
+  {
+   "code": 1005,
+   "text": "Cancelled by the user",
+   "extension": true
+  },
+  {
+   "code": 1006,
+   "text": "This format can only be written",
+   "extension": true
+  },
+  {
+   "code": 1007,
+   "text": "Too many cells",
+   "extension": true
+  },
+  {
+   "code": 1008,
+   "text": "Not available here",
+   "extension": true
+  },
+  {
+   "code": 1009,
+   "text": "The cell is locked",
+   "extension": true
+  },
+  {
+   "code": 1010,
+   "text": "Method not found",
+   "extension": true
+  },
+  {
+   "code": 1011,
+   "text": "The workbook is encrypted",
+   "extension": true
+  }
+ ]
+}

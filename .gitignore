@@ -10,3 +10,33 @@ example/cmake-build/
 example/.vs/*
 example/example/x64/*
 **/__pycache__/
+View/View-test/Data/
+View/View-test/Libraries/
+View/View-test/Project/DerivedData/
+View/View-test/userPreferences.*/
+View/View-test/Logs/
+View/cmake-build*/
+/.pipeline-test-*/
+docs/brochure/.build/
+# BEGIN 4D PLUGIN PIPELINE (managed)
+/View/build/
+/View/View-test/Plugins/
+/.local-tools/
+/.package-inputs/
+/.package-validation/
+/.release-package/
+/.signed-distribution/
+/.signed-extracted/
+/.central-signing/
+/.publish-extracted/
+/.draft-upload-check/
+/.draft-extracted/
+/.release-notes
+__pycache__/
+/Component/ViewKit/Plugins/
+/Component/ViewKit/Libraries/
+/Component/ViewKit/Project/DerivedData/
+/Component/ViewKit/Resources/en.lproj/syntaxEN.json
+/Component/ViewKit/userPreferences.*/
+/Component/ViewKit/Logs/
+# END 4D PLUGIN PIPELINE (managed)

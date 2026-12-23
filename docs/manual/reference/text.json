@@ -1,0 +1,982 @@
+{
+ "_": "Texts of the command reference, by hand. parameters: by name; a command's own params override them. status: exact (default) or adapted, explained in contracts/compatibility-decisions.md.",
+ "parameters": {
+  "area": "Area reference: the variable of the area on the form, or what `PV New offscreen area` returned",
+  "column": "Column number, from 1",
+  "row": "Row number, from 1",
+  "line": "Row number, from 1",
+  "left": "First column",
+  "top": "First row",
+  "right": "Last column",
+  "bottom": "Last row",
+  "first": "First column",
+  "last": "Last column",
+  "direction": "0 to the right, 1 down, 2 to the left, 3 up ([pv directions](codes.md#pv-directions))",
+  "action": "0 selects only this, 1 adds it to the selection, 2 takes it out ([pv selection action](codes.md#pv-selection-action))",
+  "value": "New value",
+  "property": "Which property",
+  "name": "Name",
+  "title": "Text of the header",
+  "method": "Name of a project method; an empty text removes it",
+  "command": "Menu command ([pv commands](codes.md#pv-commands))",
+  "start": "First one, from 1",
+  "number": "How many",
+  "formula": "Formula, with or without the leading `=`",
+  "edge": "Sum of edges ([pv border edge](codes.md#pv-border-edge)); 63 is all",
+  "style": "Style sheet number",
+  "stylesheet": "Style sheet number",
+  "font": "Font number",
+  "format": "Format number",
+  "string": "Format, as in 4D: `###,##0.00`",
+  "table": "Table number",
+  "field": "Field number",
+  "master": "Number of the table whose current selection is read",
+  "tables": "Table numbers",
+  "fields": "Field numbers",
+  "conversion": "0 writes everything as text, 1 keeps the type",
+  "criteria": "Text to find; an empty text finds empty cells",
+  "where": "0 searches the formulas, 1 the values",
+  "contains": "0 the cell contains the text, 1 the whole cell is the text",
+  "replace": "Replacement",
+  "keys": "Columns or rows to sort on, the most important first",
+  "order": "0 ascending, 1 descending",
+  "blob": "BLOB",
+  "document": "Path of the file; an empty text asks the user",
+  "template": "0 a document, 1 a template",
+  "picNum": "Picture number, from 1",
+  "splitter": "Splitter number, from 1",
+  "pane": "Pane number, from 1",
+  "position": "Position in pixels from the edge of the area, headers included",
+  "locked": "1 the user cannot move it, 0 the user can",
+  "option": "Which one",
+  "header": "1 left, 2 center, 3 right header; 4 left, 5 center, 6 right footer",
+  "color": "Color, 0x00RRGGBB",
+  "signatures": "Signatures, 32 characters at most each",
+  "insert": "1 inserts new rows, 0 writes over the cells",
+  "detail": "0 only the totals, 1 every record, 2 every record and the break value once"
+ },
+ "commands": {
+  "PV GET CURRENT CELL": {
+   "about": "Gives the column and row of the active cell."
+  },
+  "PV VALIDATE CURRENT CELL": {
+   "about": "Ends the entry in progress as if the user had pressed Enter. The event method may refuse it. Nothing happens without an entry."
+  },
+  "PV GET NEXT FREE CELL": {
+   "about": "Looks for the next empty cell from the active cell in one direction. Gives 0, 0 when there is none. The active cell does not move."
+  },
+  "PV GOTO CELL": {
+   "about": "Ends the entry in progress, makes the cell active, selects it and scrolls to it.",
+   "status": "adapted"
+  },
+  "PV GOTO NEXT CELL": {
+   "about": "Moves the active cell by one in a direction, over hidden rows and columns. At the edge of the sheet it stays.",
+   "status": "adapted"
+  },
+  "PV GET PREVIOUS ACTIVE CELL": {
+   "about": "Gives the cell that was active before the current one."
+  },
+  "PV New offscreen area": {
+   "about": "Creates an area without a window, to calculate, print or write documents. It belongs to the database, not to the process: delete it with `PV DELETE OFFSCREEN AREA`."
+  },
+  "PV DELETE OFFSCREEN AREA": {
+   "about": "Deletes an area made by `PV New offscreen area`. Any other area gives error 15."
+  },
+  "PV SET AREA PROPERTY": {
+   "about": "Changes how the area looks and works: bars, headers, grid, scroll bars, entry, selection, zoom. The two pane counts are read-only. Allowing or refusing undo also empties the undo list when you refuse it.",
+   "params": {
+    "property": "Property ([pv area properties](codes.md#pv-area-properties))"
+   }
+  },
+  "PV Get area property": {
+   "about": "Reads one of these properties.",
+   "params": {
+    "property": "Property ([pv area properties](codes.md#pv-area-properties))"
+   }
+  },
+  "PV BLOB TO AREA": {
+   "about": "Replaces the document by one kept in a BLOB. Formulas may call the project's methods, because a BLOB comes from your own data. A BLOB of the 2004 plug-in gives error 1003.",
+   "status": "adapted",
+   "params": {
+    "blob": "BLOB written by `PV Area to blob`, or the content of a workbook"
+   }
+  },
+  "PV Area to blob": {
+   "about": "Returns the document as the content of an Excel workbook, with a part that keeps what Excel does not know.",
+   "status": "adapted"
+  },
+  "PV ON EVENT": {
+   "about": "Calls a method when the event happens in the area. See [Events](../04-events.md).",
+   "status": "adapted",
+   "params": {
+    "event": "Event ([pv event](codes.md#pv-event))"
+   }
+  },
+  "PV Get on event method": {
+   "about": "Returns the method installed for an event, or an empty text.",
+   "params": {
+    "event": "Event ([pv event](codes.md#pv-event))"
+   }
+  },
+  "PV ON COMMAND": {
+   "about": "Calls a method instead of a menu command. The method gets the area and the command. `PV EXECUTE COMMAND` still runs the built-in one, so your method can call it."
+  },
+  "PV Get on command method": {
+   "about": "Returns the method installed for a command, or an empty text."
+  },
+  "PV ON ERROR": {
+   "about": "Calls a method after an error in a `PV` command, for all areas. It gets the area, the error code and the message. Without a method, an error in an area on screen shows an alert.",
+   "status": "adapted"
+  },
+  "PV Get on error method": {
+   "about": "Returns the method installed by `PV ON ERROR`, or an empty text."
+  },
+  "PV GET LAST ERROR": {
+   "about": "Gives the error of the last `PV` command on this area, 0 when it worked. It does not change it.",
+   "params": {
+    "errorCode": "Error number ([Error codes](errors.md))",
+    "errorText": "Message in the user's language"
+   }
+  },
+  "PV EXECUTE COMMAND": {
+   "about": "Runs a menu command. A command with a dialog opens it."
+  },
+  "PV SET COMMAND STATUS": {
+   "about": "Enables or disables a menu command and its button. A disabled command does nothing, also through `PV EXECUTE COMMAND`.",
+   "params": {
+    "command": "Menu command ([pv commands](codes.md#pv-commands)); 0 for all of them",
+    "status": "1 enabled, 0 disabled"
+   }
+  },
+  "PV GET COMMAND STATUS": {
+   "about": "Gives the state of a menu command and its name in the user's language.",
+   "params": {
+    "checkbox": "1 the item is checked",
+    "name": "Name of the item",
+    "status": "1 enabled, 0 disabled"
+   }
+  },
+  "PV REDRAW": {
+   "about": "Reads the linked variables and fields again, recalculates and draws the area."
+  },
+  "PV SCROLL AREA": {
+   "about": "Scrolls the active pane.",
+   "params": {
+    "horizontal": "Pixels, or a column with mode 2",
+    "vertical": "Pixels, or a row with mode 2",
+    "mode": "0 the values are a position, 1 a distance, 2 a cell"
+   }
+  },
+  "PV SET RANGE BORDER": {
+   "about": "Draws the borders prepared with `PV SET BORDER STYLE` around and inside a range."
+  },
+  "PV SET BORDER STYLE": {
+   "about": "Prepares the borders for the next `PV SET RANGE BORDER`. The setting stays with the area: set all edges to 0 first.",
+   "params": {
+    "style": "Border style ([pv border style](codes.md#pv-border-style)), 0 for none"
+   }
+  },
+  "PV GET BORDER STYLE": {
+   "about": "Gives what `PV SET BORDER STYLE` prepared for one edge.",
+   "params": {
+    "edge": "One edge ([pv border edge](codes.md#pv-border-edge))",
+    "style": "Border style"
+   }
+  },
+  "PV SET CELL PROPERTY": {
+   "about": "Changes one format property of a cell. The “ignore” value gives the property back to the style sheet.",
+   "params": {
+    "property": "Property ([pv style properties](codes.md#pv-style-properties))",
+    "value": "Value of the property ([pv style values](codes.md#pv-style-values))"
+   }
+  },
+  "PV SET RANGE PROPERTY": {
+   "about": "Changes one format property of all cells of a range.",
+   "params": {
+    "property": "Property ([pv style properties](codes.md#pv-style-properties))",
+    "value": "Value of the property ([pv style values](codes.md#pv-style-values))"
+   }
+  },
+  "PV Get cell property": {
+   "about": "Returns the property as it applies, from the cell or from its style sheet. `pv cell width` and `pv cell height` return the size in pixels.",
+   "params": {
+    "property": "Property ([pv style properties](codes.md#pv-style-properties))"
+   }
+  },
+  "PV Get range property": {
+   "about": "Returns the property when all cells of the range share it, else the “mixed” value.",
+   "params": {
+    "property": "Property ([pv style properties](codes.md#pv-style-properties))"
+   }
+  },
+  "PV SET CELL NAME": {
+   "about": "Names a cell. Formulas can use the name. An empty name removes it.",
+   "params": {
+    "name": "Letters, digits and _, no cell reference such as A1",
+    "mode": "0 the name must be new, 1 it moves here from another cell ([pv cell properties](codes.md#pv-cell-properties))"
+   }
+  },
+  "PV Get cell name": {
+   "about": "Returns the name of a cell, or an empty text."
+  },
+  "PV GET CELL NAME LIST": {
+   "about": "Gives all named cells.",
+   "params": {
+    "columns": "Their columns",
+    "rows": "Their rows",
+    "names": "Their names"
+   }
+  },
+  "PV Get cell value type": {
+   "about": "Returns what the cell holds, or what its formula gives: 0 nothing, 1 number, 2 text, 3 time, 4 date, 5 date and time, 6 boolean, 7 picture."
+  },
+  "PV SET CELL STRING VALUE": {
+   "about": "Writes a text. A text that starts with `=` becomes a formula; `12.5` stays text.",
+   "params": {
+    "value": "Text or formula"
+   }
+  },
+  "PV Get cell string value": {
+   "about": "Returns the text of a cell, or its error such as `#DIV/0!`. A number, date or time returns an empty text: read those with their own command."
+  },
+  "PV SET CELL TEXT VALUE": {
+   "about": "Writes a text as it is. It never becomes a formula, so use it for text that comes from users or files."
+  },
+  "PV Get cell text value": {
+   "about": "Works like `PV Get cell string value`."
+  },
+  "PV SET CELL NUM VALUE": {
+   "about": "Writes a number."
+  },
+  "PV Get cell num value": {
+   "about": "Returns the number of a cell, 0 when it holds something else."
+  },
+  "PV SET CELL DATE VALUE": {
+   "about": "Writes a date. `!00-00-00!` empties the cell."
+  },
+  "PV Get cell date value": {
+   "about": "Returns the date of a cell, `!00-00-00!` when it holds something else."
+  },
+  "PV SET CELL TIME VALUE": {
+   "about": "Writes a time."
+  },
+  "PV Get cell time value": {
+   "about": "Returns the time of a cell, or the time part of a date and time."
+  },
+  "PV SET CELL DATE TIME VALUE": {
+   "about": "Writes a date and a time in one cell. With `!00-00-00!` only the time is written.",
+   "params": {
+    "date": "Date",
+    "time": "Time"
+   }
+  },
+  "PV GET CELL DATE TIME VALUE": {
+   "about": "Gives both parts of a cell.",
+   "params": {
+    "dateValue": "Date, or `!00-00-00!`",
+    "timeValue": "Time, or `?00:00:00?`"
+   }
+  },
+  "PV SET CELL BOOLEAN VALUE": {
+   "about": "Writes true or false.",
+   "params": {
+    "value": "1 true, 0 false"
+   }
+  },
+  "PV Get cell boolean value": {
+   "about": "Returns 1 when the cell is true, or when its check box or radio button is on."
+  },
+  "PV SET CELL PICTURE VALUE": {
+   "about": "Writes a picture in a cell. An empty picture gives error 13.",
+   "params": {
+    "value": "Picture; its original data is kept"
+   }
+  },
+  "PV Get cell picture value": {
+   "about": "Returns the picture of a cell, empty when it holds something else."
+  },
+  "PV SET CELL VARIABLE": {
+   "about": "Links a cell with a process or interprocess variable. The cell shows it, and typing in the cell changes it. `PV REDRAW` reads it again.",
+   "status": "adapted",
+   "params": {
+    "variable": "Name of the variable; `name{3}` for an array element"
+   }
+  },
+  "PV Get cell variable": {
+   "about": "Returns the name of the linked variable, or an empty text."
+  },
+  "PV SET CELL FIELD": {
+   "about": "Links a cell with a field of the current record. Typing in the cell changes the field; your code saves the record."
+  },
+  "PV GET CELL FIELD": {
+   "about": "Gives the linked field, 0 and 0 when there is none."
+  },
+  "PV SET CELL FORMULA": {
+   "about": "Writes a formula. An empty text empties the cell. A formula with a mistake gives error 66 and leaves the cell as it was."
+  },
+  "PV Get cell formula": {
+   "about": "Returns the formula with its `=`, or an empty text."
+  },
+  "PV SET CELL CONTROL": {
+   "about": "Puts a control in a cell, linked with a variable. A click changes the variable, then calls the method with the area, the column, the row and a pointer to the variable. Type 0 takes the control away.",
+   "status": "adapted",
+   "params": {
+    "type": "0 none, 1 button, 2 radio button, 3 check box, 4 drop-down, 5 combo box ([pv control](codes.md#pv-control))",
+    "varName": "Variable: a number for a check box or radio button, a text array for a drop-down or combo box",
+    "title": "Text beside or on the control"
+   }
+  },
+  "PV GET CELL CONTROL": {
+   "about": "Gives the control of a cell.",
+   "params": {
+    "type": "0 none, 1 button, 2 radio button, 3 check box, 4 drop-down, 5 combo box ([pv control](codes.md#pv-control))",
+    "varName": "Name of its variable",
+    "title": "Its text"
+   }
+  },
+  "PV ARRAY TO CELLS": {
+   "about": "Copies an array into cells, right or down. An array that does not fit gives error 5 and nothing is written.",
+   "status": "adapted",
+   "params": {
+    "direction": "0 to the right, 1 down",
+    "column": "First cell's column",
+    "row": "First cell's row",
+    "array": "Array to copy"
+   }
+  },
+  "PV CELLS TO ARRAY": {
+   "about": "Copies cells into an array. The values are converted to the type of the array.",
+   "params": {
+    "direction": "0 to the right, 1 down",
+    "column": "First cell's column",
+    "row": "First cell's row",
+    "array": "Declared array; it is replaced",
+    "number": "Number of cells to read"
+   }
+  },
+  "PV FIELD TO CELLS": {
+   "about": "Copies a field of all records in the current selection. A related field is read through its relation.",
+   "status": "adapted",
+   "params": {
+    "direction": "0 to the right, 1 down",
+    "conversion": "0 keeps the type, 1 writes everything as text"
+   }
+  },
+  "PV FIELDS LIST TO CELLS": {
+   "about": "Copies several fields at once, each to its own place. All arrays have the same size.",
+   "status": "adapted",
+   "params": {
+    "direction": "0 to the right, 1 down",
+    "columns": "First column of each field",
+    "rows": "First row of each field",
+    "conversions": "For each field, 0 keeps the type, 1 writes text"
+   }
+  },
+  "PV REPORT MANY": {
+   "about": "Writes a report of the current selection with a total line for each group. Order the selection by the break field first. All arrays of fields have the same size.",
+   "status": "adapted",
+   "params": {
+    "fieldBreak": "Array with the number of the break field",
+    "tableBreak": "Table of the field that makes the groups",
+    "operator": "0 sum, 1 average, 2 smallest, 3 largest, 4 count, -1 none ([pv report functions](codes.md#pv-report-functions))",
+    "title": "Text of the total line; `#` is replaced by the group's value"
+   }
+  },
+  "PV REPORT ONE": {
+   "about": "Works like `PV REPORT MANY`, for one field.",
+   "status": "adapted",
+   "params": {
+    "fieldBreak": "Number of the break field",
+    "tables": "Table of the field",
+    "fields": "Field to total",
+    "tableBreak": "Table of the field that makes the groups",
+    "operator": "0 sum, 1 average, 2 smallest, 3 largest, 4 count, -1 none ([pv report functions](codes.md#pv-report-functions))",
+    "title": "Text of the total line; `#` is replaced by the group's value"
+   }
+  },
+  "PV ADD DYNAMIC ARRAYS": {
+   "about": "Shows arrays as columns, from column 1 on, without copying them. An edit in the sheet changes the array.",
+   "params": {
+    "array": "Text array with the names of the arrays, all of the same size"
+   }
+  },
+  "PV ADD DYNAMIC FIELDS": {
+   "about": "Shows fields of the current selection, or columns that a method calculates, without copying them. Records are read as the user scrolls. See [Dynamic columns](../05-database.md#dynamic-columns).",
+   "params": {
+    "tables": "Table numbers, 0 for a calculated column",
+    "fields": "Field numbers; the type of the values for a calculated column",
+    "methods": "Method for each calculated column, else an empty text"
+   }
+  },
+  "PV CLEAR DYNAMIC COLUMNS": {
+   "about": "Takes dynamic columns out of the sheet. The arrays and records stay as they are."
+  },
+  "PV UPDATE DYNAMIC AREA": {
+   "about": "Reads the arrays and the current selection again, after your code changed them."
+  },
+  "PV FIND ONE": {
+   "about": "Finds the next cell and makes it active.",
+   "status": "adapted",
+   "params": {
+    "column": "Where to start; 0 for the first cell. Gives the cell found, 0 for none",
+    "row": "Where to start; 0 for the first cell. Gives the cell found, 0 for none"
+   }
+  },
+  "PV FIND ALL": {
+   "about": "Finds all cells and selects them. The first one becomes active.",
+   "status": "adapted"
+  },
+  "PV REPLACE ONE": {
+   "about": "Finds the next cell and replaces the text in it. Locked cells are passed over.",
+   "status": "adapted",
+   "params": {
+    "string": "Text to find",
+    "column": "Where to start; 0 for the first cell. Gives the cell found, 0 for none",
+    "row": "Where to start; 0 for the first cell. Gives the cell found, 0 for none"
+   }
+  },
+  "PV REPLACE ALL": {
+   "about": "Replaces the text in all cells that are not locked, and selects them.",
+   "status": "adapted",
+   "params": {
+    "string": "Text to find"
+   }
+  },
+  "PV SORT ONE": {
+   "about": "Sorts a range on one column or row. Empty cells go last. Relative references in formulas move with their row.",
+   "params": {
+    "direction": "0 sorts the columns, 1 sorts the rows",
+    "key": "Column to sort on, or row when the columns are sorted"
+   }
+  },
+  "PV SORT MANY": {
+   "about": "Sorts a range on several columns or rows.",
+   "params": {
+    "direction": "0 sorts the columns, 1 sorts the rows",
+    "order": "Array: 0 ascending, 1 descending, for each key"
+   }
+  },
+  "PV SORT COLUMN": {
+   "about": "Sorts as a click on a column header does; dynamic columns sort their arrays or their selection. `pv headers sort` must allow it, else error 35.",
+   "params": {
+    "order": "2 ascending, 3 descending ([pv header sort](codes.md#pv-header-sort))"
+   }
+  },
+  "PV SPECIAL CLEAR": {
+   "about": "Empties the chosen parts of the selected cells.",
+   "params": {
+    "value": "1 the values",
+    "formula": "1 the formulas",
+    "format": "1 the formats",
+    "borders": "1 the borders"
+   }
+  },
+  "PV SPECIAL PASTE": {
+   "about": "Pastes the chosen parts at the active cell. Cells of another program come in as values.",
+   "params": {
+    "value": "1 the values",
+    "formula": "1 the formulas",
+    "format": "1 the formats",
+    "borders": "1 the borders"
+   }
+  },
+  "PV SPECIAL CUT": {
+   "about": "Copies the selection to the clipboard, then empties the chosen parts.",
+   "params": {
+    "value": "1 the values",
+    "formula": "1 the formulas",
+    "format": "1 the formats",
+    "borders": "1 the borders"
+   }
+  },
+  "PV Copy to blob": {
+   "about": "Returns the selected cells for `PV PASTE FROM BLOB`. The clipboard is not used.",
+   "status": "adapted"
+  },
+  "PV PASTE FROM BLOB": {
+   "about": "Pastes cells from `PV Copy to blob` at the active cell.",
+   "status": "adapted",
+   "params": {
+    "blob": "BLOB from `PV Copy to blob`",
+    "value": "1 the values",
+    "formula": "1 the formulas",
+    "format": "1 the formats",
+    "borders": "1 the borders"
+   }
+  },
+  "PV INSERT COLUMNS": {
+   "about": "Inserts empty columns. References in formulas follow. Error 5 when used cells would leave the sheet."
+  },
+  "PV INSERT ROWS": {
+   "about": "Inserts empty rows. References in formulas follow."
+  },
+  "PV INSERT CELLS": {
+   "about": "Inserts cells and moves the others.",
+   "params": {
+    "direction": "0 moves cells to the right, 1 down"
+   }
+  },
+  "PV DELETE COLUMNS": {
+   "about": "Deletes columns. A formula that used one shows `#REF!`."
+  },
+  "PV DELETE ROWS": {
+   "about": "Deletes rows. A formula that used one shows `#REF!`."
+  },
+  "PV DELETE CELLS": {
+   "about": "Deletes cells and closes the gap.",
+   "params": {
+    "direction": "2 moves cells to the left, 3 up"
+   }
+  },
+  "PV SET COLUMNS WIDTH": {
+   "about": "Sets a width in pixels. With 0 and 0 it sets the default and gives it to all columns. Width 0 hides columns.",
+   "params": {
+    "width": "Pixels, 0 to 32,767"
+   }
+  },
+  "PV SET ROWS HEIGHT": {
+   "about": "Sets a height in pixels. With 0 and 0 it sets the default and gives it to all rows. Height 0 hides rows.",
+   "params": {
+    "first": "First row",
+    "last": "Last row",
+    "height": "Pixels, 0 to 32,767"
+   }
+  },
+  "PV Get column width": {
+   "about": "Returns the width in pixels, 0 for a hidden column."
+  },
+  "PV Get row height": {
+   "about": "Returns the height in pixels, 0 for a hidden row."
+  },
+  "PV SET COLUMN HEADER": {
+   "about": "Changes the text above a column. An empty text brings the letter back."
+  },
+  "PV GET COLUMN HEADER": {
+   "about": "Gives the text above a column."
+  },
+  "PV SET ROW HEADER": {
+   "about": "Changes the text beside a row. An empty text brings the number back."
+  },
+  "PV Get row header": {
+   "about": "Returns the text beside a row."
+  },
+  "PV OPEN DOCUMENT": {
+   "about": "Opens a workbook (.xlsx), CSV, text or SYLK file. Formulas of a file cannot call the project's methods or read its variables until you [trust the document](../06-files-and-printing.md#trust). Sets the 4D variables `OK` and `Document`; `OK` is 0 when the user cancels.",
+   "status": "adapted",
+   "params": {
+    "template": "1 opens a copy without a name, 0 opens the file itself"
+   }
+  },
+  "PV SAVE DOCUMENT": {
+   "about": "Saves the document. The file is written completely before it replaces an old one. Sets `OK` and `Document`.",
+   "status": "adapted",
+   "params": {
+    "template": "1 saves it as a template",
+    "replace": "1 replaces a file of that name, 0 gives error 26",
+    "format": "Format ([pv document format](codes.md#pv-document-format))"
+   }
+  },
+  "PV EXPORT": {
+   "about": "Writes the export area, or all used cells, in another format. The document keeps its name and its state.",
+   "status": "adapted",
+   "params": {
+    "replace": "1 replaces a file of that name, 0 gives error 26",
+    "format": "Format ([pv document format](codes.md#pv-document-format)); not 0"
+   }
+  },
+  "PV SET DOCUMENT PROPERTY": {
+   "about": "Changes the number of columns or rows, the modified mark, or whether formulas may call 4D. The picture count is read-only.",
+   "params": {
+    "option": "Property ([pv document properties](codes.md#pv-document-properties))"
+   }
+  },
+  "PV Get document property": {
+   "about": "Reads one of these properties.",
+   "params": {
+    "option": "Property ([pv document properties](codes.md#pv-document-properties))"
+   }
+  },
+  "PV SET DOCUMENT INFO": {
+   "about": "Changes the information that Excel and the Finder show for the document.",
+   "params": {
+    "title": "Title",
+    "subject": "Subject",
+    "author": "Author",
+    "company": "Company",
+    "comment": "Comment"
+   }
+  },
+  "PV GET DOCUMENT INFO": {
+   "about": "Gives this information, and when the document was made and last saved.",
+   "params": {
+    "creationDate": "Date it was made",
+    "creationTime": "Time it was made",
+    "modificationDate": "Date of the last save",
+    "modificationTime": "Time of the last save",
+    "title": "Title",
+    "subject": "Subject",
+    "author": "Author",
+    "company": "Company",
+    "comment": "Comment"
+   }
+  },
+  "PV ADD VERT SPLITTER": {
+   "about": "Divides the area into columns of panes.",
+   "params": {
+    "splitter": "Number of the new splitter: 1 divides the first pane"
+   }
+  },
+  "PV ADD HOR SPLITTER": {
+   "about": "Divides the area into rows of panes.",
+   "params": {
+    "splitter": "Number of the new splitter: 1 divides the first pane"
+   }
+  },
+  "PV REMOVE VERT SPLITTER": {
+   "about": "Joins the two panes beside a splitter."
+  },
+  "PV REMOVE HOR SPLITTER": {
+   "about": "Joins the two panes above and below a splitter."
+  },
+  "PV SET VERT PANE PROPERTY": {
+   "about": "Scrolls a pane to a column or a position, changes its size, or locks it. The column count is read-only, and so is the size of the last pane.",
+   "params": {
+    "property": "Property ([pv pane properties](codes.md#pv-pane-properties))"
+   }
+  },
+  "PV Get vert pane property": {
+   "about": "Reads one of these properties.",
+   "params": {
+    "property": "Property ([pv pane properties](codes.md#pv-pane-properties))"
+   }
+  },
+  "PV SET HOR PANE PROPERTY": {
+   "about": "Scrolls a pane to a row or a position, changes its size, or locks it. The row count is read-only, and so is the size of the last pane.",
+   "params": {
+    "property": "Property ([pv pane properties](codes.md#pv-pane-properties))"
+   }
+  },
+  "PV Get hor pane property": {
+   "about": "Reads one of these properties.",
+   "params": {
+    "property": "Property ([pv pane properties](codes.md#pv-pane-properties))"
+   }
+  },
+  "PV Add picture": {
+   "about": "Puts a picture over the cells, at the active cell, and returns its number. It can come from a picture, a 4D expression or a field.",
+   "params": {
+    "picture": "Picture; empty when an expression or field is given",
+    "expression": "4D expression that gives a picture",
+    "tableNum": "Table of a picture field",
+    "fieldNum": "Picture field"
+   }
+  },
+  "PV REMOVE PICTURE": {
+   "about": "Removes a picture. The numbers of the pictures after it go down by one."
+  },
+  "PV Get picture": {
+   "about": "Returns a picture that lies over the cells."
+  },
+  "PV Create picture": {
+   "about": "Returns a picture of a range of cells, at twice the screen's sharpness.",
+   "status": "adapted",
+   "params": {
+    "ignoreEmptyCells": "1 leaves out the empty cells at the right and bottom"
+   }
+  },
+  "PV SET PICTURE PROPERTY": {
+   "about": "Changes the place, size or display of a picture. The size of its data is read-only.",
+   "params": {
+    "property": "Property ([pv picture properties](codes.md#pv-picture-properties))"
+   }
+  },
+  "PV Get picture property": {
+   "about": "Reads one of these properties.",
+   "params": {
+    "property": "Property ([pv picture properties](codes.md#pv-picture-properties))"
+   }
+  },
+  "PV PRINT": {
+   "about": "Prints the document, or writes a PDF file when the destination is a file. No dialog appears. Sets `OK`.",
+   "status": "adapted"
+  },
+  "PV PRINT FORMULAS": {
+   "about": "Prints the formulas instead of their values.",
+   "status": "adapted"
+  },
+  "PV SET HEADER": {
+   "about": "Sets one of the six page headers and footers. `#p` is the page, `#P` the number of pages, `#d`, `#D` the date, `#h` the time, `#F` the name of the area. See [Headers](../06-files-and-printing.md#headers-and-footers).",
+   "params": {
+    "string": "Text with codes"
+   }
+  },
+  "PV Get header": {
+   "about": "Returns the text of a page header or footer, with its codes."
+  },
+  "PV SET PRINT PROPERTY": {
+   "about": "Changes the page setup kept in the document: margins in points, repeated rows and columns, orientation, scale, copies, destination. Paper size and dead margins are read-only.",
+   "status": "adapted",
+   "params": {
+    "property": "Property ([pv print properties](codes.md#pv-print-properties))",
+    "value": "Value ([pv print values](codes.md#pv-print-values))",
+    "value2": "File path for the destination, or the document name"
+   }
+  },
+  "PV Get print property": {
+   "about": "Reads one of these properties.",
+   "status": "adapted",
+   "params": {
+    "property": "Property ([pv print properties](codes.md#pv-print-properties))",
+    "value2": "File path or document name"
+   }
+  },
+  "PV Print settings to blob": {
+   "about": "Returns the page setup, to use it in other documents.",
+   "status": "adapted"
+  },
+  "PV BLOB TO PRINT SETTINGS": {
+   "about": "Applies a page setup from `PV Print settings to blob`.",
+   "status": "adapted",
+   "params": {
+    "printSettings": "BLOB from `PV Print settings to blob`"
+   }
+  },
+  "PV SELECT CELL": {
+   "about": "Changes the selection by one cell."
+  },
+  "PV Is cell selected": {
+   "about": "Returns 1 when the cell is selected."
+  },
+  "PV SELECT RANGE": {
+   "about": "Changes the selection by a range."
+  },
+  "PV Is range selected": {
+   "about": "Returns 1 when all cells of the range are selected."
+  },
+  "PV SELECT RANGES LIST": {
+   "about": "Changes the selection by several ranges. The four arrays have the same size.",
+   "params": {
+    "left": "First columns",
+    "top": "First rows",
+    "right": "Last columns",
+    "bottom": "Last rows"
+   }
+  },
+  "PV GET SELECTED RANGES LIST": {
+   "about": "Gives the selected ranges.",
+   "params": {
+    "left": "First columns",
+    "top": "First rows",
+    "right": "Last columns",
+    "bottom": "Last rows"
+   }
+  },
+  "PV SELECT COLUMNS": {
+   "about": "Changes the selection by whole columns."
+  },
+  "PV Is column selected": {
+   "about": "Returns 1 when the whole column is selected."
+  },
+  "PV SELECT ROWS": {
+   "about": "Changes the selection by whole rows.",
+   "params": {
+    "first": "First row",
+    "last": "Last row"
+   }
+  },
+  "PV Is row selected": {
+   "about": "Returns 1 when the whole row is selected."
+  },
+  "PV Is all selected": {
+   "about": "Returns 1 when the whole sheet is selected."
+  },
+  "PV SELECT ALL": {
+   "about": "Selects the whole sheet, or nothing.",
+   "params": {
+    "selection": "0 selects everything, 1 selects nothing"
+   }
+  },
+  "PV Add style": {
+   "about": "Makes a style sheet and returns its number, or the number of the one that has this name."
+  },
+  "PV REMOVE STYLE": {
+   "about": "Removes a style sheet. Its cells return to the style of all cells. The three built-in ones stay."
+  },
+  "PV SET STYLE NAME": {
+   "about": "Renames a style sheet.",
+   "params": {
+    "name": "New name; error 85 when another has it"
+   }
+  },
+  "PV GET STYLE LIST": {
+   "about": "Gives the style sheets.",
+   "params": {
+    "stylesheets": "Their numbers",
+    "names": "Their names"
+   }
+  },
+  "PV SET STYLE PROPERTY": {
+   "about": "Changes one property of a style sheet, and of every cell that uses it.",
+   "params": {
+    "style": "Style sheet number; -1 all cells, -2 headers, -3 page headers and footers ([pv style special values](codes.md#pv-style-special-values))",
+    "property": "Property ([pv style properties](codes.md#pv-style-properties))",
+    "value": "Value of the property ([pv style values](codes.md#pv-style-values))"
+   }
+  },
+  "PV Get style property": {
+   "about": "Returns one property of a style sheet.",
+   "params": {
+    "style": "Style sheet number; -1 all cells, -2 headers, -3 page headers and footers ([pv style special values](codes.md#pv-style-special-values))",
+    "property": "Property ([pv style properties](codes.md#pv-style-properties))"
+   }
+  },
+  "PV Add font": {
+   "about": "Returns the number of a font, for `pv style text font`.",
+   "params": {
+    "name": "Font family. One that is missing on a computer is replaced when the cell is drawn"
+   }
+  },
+  "PV REMOVE FONT": {
+   "about": "Takes a font out of the document's list. Its cells use the default font."
+  },
+  "PV GET FONT LIST": {
+   "about": "Gives the fonts of the document.",
+   "params": {
+    "fonts": "Their numbers",
+    "names": "Their names"
+   }
+  },
+  "PV Add format": {
+   "about": "Returns the number of a display format, for `pv style format num`.",
+   "params": {
+    "string": "Format, as in 4D: `###,##0.00`. After `[x]`, a format as in Excel"
+   }
+  },
+  "PV REMOVE FORMAT": {
+   "about": "Takes a format out of the document's list."
+  },
+  "PV SET FORMAT": {
+   "about": "Changes a format, and all cells that use it."
+  },
+  "PV GET FORMAT LIST": {
+   "about": "Gives the formats of the document.",
+   "params": {
+    "formats": "Their numbers",
+    "strings": "Their texts"
+   }
+  },
+  "PV SET DRAG SIGNATURES": {
+   "about": "Marks what this area sends when cells are dragged out. An area accepts it when it has one of the same signatures."
+  },
+  "PV GET DRAG SIGNATURES": {
+   "about": "Gives these signatures."
+  },
+  "PV SET DROP SIGNATURES": {
+   "about": "Sets which signatures this area accepts."
+  },
+  "PV GET DROP SIGNATURES": {
+   "about": "Gives these signatures."
+  },
+  "PV Get drop info": {
+   "about": "Returns a detail of the drag in progress or the last drop, in the method for `pv on drag` or `pv on drop`.",
+   "params": {
+    "option": "Detail ([pv drop info](codes.md#pv-drop-info))"
+   }
+  },
+  "PV GET DRAG SOURCE": {
+   "about": "Gives the area or 4D object where the drag started.",
+   "params": {
+    "source": "Pointer to it",
+    "signatures": "Its signatures"
+   }
+  },
+  "PV GET DROP TARGET": {
+   "about": "Gives the area where the drop happened.",
+   "params": {
+    "target": "Pointer to it"
+   }
+  },
+  "PV SET PLUGIN PROPERTY": {
+   "about": "Sets a preference for all areas until 4D quits, such as the size of new sheets.",
+   "params": {
+    "property": "Property ([pv plugin properties](codes.md#pv-plugin-properties))"
+   }
+  },
+  "PV Get plugin property": {
+   "about": "Reads one of these preferences.",
+   "params": {
+    "property": "Property ([pv plugin properties](codes.md#pv-plugin-properties))"
+   }
+  },
+  "PV RGB to color": {
+   "about": "Returns a color from its three parts.",
+   "status": "adapted",
+   "params": {
+    "red": "0 to 255",
+    "green": "0 to 255",
+    "blue": "0 to 255"
+   }
+  },
+  "PV COLOR TO RGB": {
+   "about": "Gives the three parts of a color.",
+   "params": {
+    "red": "0 to 255",
+    "green": "0 to 255",
+    "blue": "0 to 255"
+   }
+  },
+  "PV Color to index": {
+   "about": "Returns the closest of the 256 palette colors.",
+   "status": "adapted"
+  },
+  "PV Index to color": {
+   "about": "Returns a color of the palette.",
+   "status": "adapted",
+   "params": {
+    "index": "0 to 255"
+   }
+  },
+  "PV SET WINDOW TITLE": {
+   "about": "Changes the title of the window that a spreadsheet has for itself. An area on a form gives error 14."
+  },
+  "PV Get window title": {
+   "about": "Returns that title."
+  },
+  "PV SET ALLOWED VAR LIST": {
+   "about": "Sets which variables formulas may still read. Lists count only while formulas may not call 4D.",
+   "params": {
+    "arrayVar": "Names"
+   }
+  },
+  "PV GET ALLOWED VAR LIST": {
+   "about": "Gives this list.",
+   "params": {
+    "arrayVar": "Names"
+   }
+  },
+  "PV SET ALLOWED MET LIST": {
+   "about": "Sets which project methods formulas may still call. Lists count only while formulas may not call 4D.",
+   "params": {
+    "arrayMet": "Names"
+   }
+  },
+  "PV GET ALLOWED MET LIST": {
+   "about": "Gives this list.",
+   "params": {
+    "arrayMet": "Names"
+   }
+  },
+  "PV SET ALLOWED COM LIST": {
+   "about": "Sets which 4D commands formulas may still call. Lists count only while formulas may not call 4D.",
+   "params": {
+    "arrayCom": "Names"
+   }
+  },
+  "PV GET ALLOWED COM LIST": {
+   "about": "Gives this list.",
+   "params": {
+    "arrayCom": "Names"
+   }
+  }
+ }
+}

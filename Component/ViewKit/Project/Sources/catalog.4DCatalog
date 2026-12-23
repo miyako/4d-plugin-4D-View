@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="ViewKit" uuid="D4A7C1105E2B4F4C9B3C6E0D28420001" collation_locale="en">
+	<schema name="DEFAULT_SCHEMA"/>
+</base>

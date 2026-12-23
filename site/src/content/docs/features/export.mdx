@@ -1,0 +1,38 @@
+---
+title: Files and printing
+description: "Documents are Excel workbooks. Open CSV and SYLK, save PDF, SVG, PNG, JPEG and HTML, and print with repeated titles."
+---
+
+import Figure from '../../../components/Figure.astro';
+
+| Format | Open | Save |
+|---|---|---|
+| Excel workbook, `.xlsx` | Yes | Yes |
+| Text, `.csv` and `.txt` | Yes | Yes |
+| SYLK, `.slk` | Yes | Yes |
+| HTML | No | Yes |
+| PDF, SVG | No | Yes, as vectors |
+| PNG, JPEG | No | Yes |
+
+A workbook goes to Excel and comes back. A private part of the file keeps what Excel does not know, such as links to your fields.
+
+```4d
+$area.open(File("/DATA/offer.xlsx"))
+$area.range("B2").value:=$customer.name
+$area.save(File("/DATA/offer.pdf"))
+```
+
+4D View reads **one sheet** of a workbook. Charts, comments, conditional formats and data validation are left out, and a message tells the user.
+
+## Safe with files from others
+
+A document from disk cannot call your methods or read your variables until you allow it.
+
+## Print
+
+- Title rows and columns repeat on each page
+- Headers and footers with page numbers and dates
+- Fit to the page, or a scale; page breaks where you want them
+- On macOS, text and lines print as vectors
+
+[Files and printing in the manual](../../docs/manual/06-files-and-printing/)
