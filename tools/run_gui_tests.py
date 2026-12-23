@@ -48,7 +48,7 @@ def front_windows(pid=None):
     user32 = windll.user32
     user32.GetForegroundWindow.restype = wintypes.HWND
     user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, wintypes.LPDWORD]
-    user32.IsWindowVisible.argtypes = user32.SetForegroundWindow.argtypes = [wintypes.HWND]
+    user32.IsWindowVisible.argtypes = user32.SetForegroundWindow.argtypes = user32.BringWindowToTop.argtypes = [wintypes.HWND]
 
     def owner(window):
         value = wintypes.DWORD()
@@ -61,7 +61,14 @@ def front_windows(pid=None):
         user32.EnumWindows.argtypes = [callback, wintypes.LPARAM]
         user32.EnumWindows(callback(lambda w, _: found.append(w) or True if owner(w) == pid and user32.IsWindowVisible(w) else True), 0)
         if found:
-            user32.SetForegroundWindow(found[0])           # Windows may refuse; the caller looks again
+            # Windows refuses this to a program that is not in front itself, unless both share their input state.
+            me = windll.kernel32.GetCurrentThreadId()
+            other = user32.GetWindowThreadProcessId(user32.GetForegroundWindow(), None)
+            shared = other and other != me and user32.AttachThreadInput(me, other, True)
+            user32.BringWindowToTop(found[0])
+            user32.SetForegroundWindow(found[0])           # the caller looks again
+            if shared:
+                user32.AttachThreadInput(me, other, False)
     return owner(user32.GetForegroundWindow())
 
 
@@ -84,10 +91,13 @@ def run(engine, name, keep, seconds, away):
             p = subprocess.Popen([engine, "--project", str(PROJECT), "--opening-mode", "interpreted", "--create-data", "--data", str(folder / "data.4DD"),
                                   "--user-param", name], env={**os.environ, "PV_TRACE": "1", **environment}, stdin=subprocess.DEVNULL, stdout=trace, stderr=trace)
             if sys.platform in ("darwin", "win32"):
-                for _ in range(8 if sys.platform == "darwin" else 40):                         # until 4D is there
-                    time.sleep(0.4)
+                pause, tries = (0.4, 8) if sys.platform == "darwin" else (0.1, 150)
+                for _ in range(tries):                     # until 4D is there
+                    time.sleep(pause)
                     if p.poll() is not None or front(p.pid) == p.pid:
                         break
+                if sys.platform == "win32" and p.poll() is not None:
+                    away.append(True)                      # it ended and was never in front
             limit = time.time() + seconds
             while p.poll() is None and time.time() < limit:
                 time.sleep(0.7)
