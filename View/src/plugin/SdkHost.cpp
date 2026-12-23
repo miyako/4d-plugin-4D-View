@@ -507,7 +507,7 @@ std::vector<Value> SdkHost::calculatedColumn(const std::string& method, AreaId a
     to = a[3].raw().uValue.fPointer ? *a[3].raw().uValue.fPointer : nullptr;
     if (to) {
         Var filled(PA_GetPointerValue(to));
-        if (isArray(filled.raw())) for (std::int32_t i = 1, n = std::min(count, PA_GetArrayNbElements(filled.raw())); i <= n; ++i) out.push_back(element(filled.raw(), i));
+        if (isArray(filled.raw())) for (std::int32_t i = 1, n = std::min(count, std::int32_t(PA_GetArrayNbElements(filled.raw()))); i <= n; ++i) out.push_back(element(filled.raw(), i));
     }
     out.resize(std::size_t(count));
     return out;
