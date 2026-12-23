@@ -9,6 +9,7 @@ var $h0; $h1; $h2; $h3; $h4; $h5; $h6; $h7; $h8; $h9; $h10; $h11; $h12 : Time
 var $p0; $p1; $p2; $p3; $p4; $p5; $p6; $p7; $p8; $p9; $p10; $p11; $p12 : Picture
 var $b0; $b1; $b2; $b3; $b4; $b5; $b6; $b7; $b8; $b9; $b10; $b11; $b12 : Blob
 var $z0; $z1; $z2; $z3; $z4; $z5; $z6; $z7; $z8; $z9; $z10; $z11; $z12 : Pointer
+var $o0; $o1; $o2; $o3; $o4; $o5; $o6; $o7; $o8; $o9; $o10; $o11; $o12 : Object
 var $area : Integer
 var $file : 4D.File
 $file:=Folder(Temporary folder; fk platform path).file(Generate UUID+".xlsx")
@@ -924,6 +925,9 @@ PV DELETE OFFSCREEN AREA($area)
 $area:=PV New offscreen area
 ARRAY TEXT($x2; 1)
 PV GET ALLOWED COM LIST($area; $x2)
+PV DELETE OFFSCREEN AREA($area)
+$area:=PV New offscreen area
+$o0:=PV Get document report($area)
 PV DELETE OFFSCREEN AREA($area)
 If ($file.exists)
 	$file.delete()

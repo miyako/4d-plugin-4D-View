@@ -43,6 +43,9 @@ The original plug-in was not available, so nothing here was compared with it. Th
 | Method for `pv on drop` | Replaces the built-in drop |
 | Error without a `PV ON ERROR` method | An alert for an area on screen, nothing for an offscreen area |
 | Undo of changes made by code | No step while the user has done nothing. After that, all changes of the code between two user actions are one step |
+| Undo of linked cells, dynamic columns and controls | Writes the variable, array or record back, if it still holds the value that the step wrote. Otherwise nothing is undone: error 1015. Records are found by primary key |
+| Undo of **New** and **Open** | Brings the document back. `PV OPEN DOCUMENT` and `PV BLOB TO AREA` empty the list. `PV EXECUTE COMMAND` follows the rule for code |
+| Fill down and right | Send the value event once, with column 0 and row 0 |
 
 ## Appearance
 
@@ -62,6 +65,8 @@ The original plug-in was not available, so nothing here was compared with it. Th
 | Question | Decision |
 |:--|:--|
 | Format 0 | An Excel workbook with a private part for what Excel does not know |
+| Formula that refers to another sheet, a table or a name defined elsewhere | Keeps its text and last value. The workbook gets the value, the private part the formula |
+| What a workbook holds and View does not | The user sees a message, code calls `PV Get document report` (new) |
 | Documents, templates and BLOBs of 2004 | Not read: error 1003 |
 | Cancel in a file dialog | `OK` is 0. Not an error |
 | Templates | `<Area>_.xlsx` in the database folder. In client/server, `pv write template on server` and `pv load template on server` choose the server |

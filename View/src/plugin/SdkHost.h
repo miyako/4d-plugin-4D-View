@@ -35,6 +35,7 @@ private:
 };
 Var run4D(PA_long32 command, std::vector<Var>& args);
 Var run4D(PA_long32 command);
+Var parseJson(const std::string&);
 
 Bytes pictureBytes(PA_Picture);                   // PNG or JPEG or SVG; others are converted. Empty: none
 PA_Picture makePicture4D(const Bytes&);
@@ -74,6 +75,7 @@ public:
     std::int32_t selectionSize(std::int32_t) override;
     Result<std::vector<std::vector<Value>>> readSelection(std::int32_t, const std::vector<FieldRef>&, std::int32_t, std::int32_t) override;
     Err writeSelection(std::int32_t, std::int32_t, FieldRef, const Value&) override;
+    FieldRef primaryKey(std::int32_t) override;
     Err sortSelection(std::int32_t, FieldRef, bool) override;
     Err sortArrays(const std::vector<std::string>&, std::size_t, bool) override;
     std::vector<Value> calculatedColumn(const std::string&, AreaId, std::int32_t, std::int32_t, std::int32_t, std::int32_t) override;
@@ -85,7 +87,7 @@ public:
     void setSystem(bool ok, const std::string* document) override;
     void alert(const std::string&) override;
     void beep() override;
-    bool confirm(const std::string& message, const std::string& ok, const std::string& cancel);
+    bool confirm(const std::string& message, const std::string& ok, const std::string& cancel) override;
 
     Clipboard readClipboard() override { return plugin::readClipboard(); }
     void writeClipboard(const Clipboard& c) override { plugin::writeClipboard(c); }

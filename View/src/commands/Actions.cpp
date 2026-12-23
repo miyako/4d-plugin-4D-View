@@ -16,20 +16,22 @@ template <class F> Err change(Host& host, const AreaPtr& area, const char* label
     host.redraw(*area);
     return Err::ok;
 }
+}  // namespace
 // Cell value changed. True takes the change back.
-Err changed(Host& host, const AreaPtr& area, std::int32_t column, std::int32_t row, std::int32_t code = event::cellValueChanged) {
+Err detail::changed(Host& host, const AreaPtr& area, std::int32_t column, std::int32_t row, std::int32_t code) {
     std::uint64_t version;
     { std::lock_guard g(area->mutex); version = area->document.version(); }
     if (fire(host, area, {code, 0, column, row, 0})) {
-        std::lock_guard g(area->mutex);
-        if (area->document.version() == version) area->document.rollback();
-        ++area->changes;
+        bool same;
+        { std::lock_guard g(area->mutex); same = area->document.version() == version; ++area->changes; }
+        if (same) takeBack(host, area);
         return Err::cancelled;
     }
     std::lock_guard g(area->mutex);
     if (!area->document.allowUndo) area->document.clearUndo();
     return Err::ok;
 }
+namespace {
 Pos only(const std::vector<Range>& v) { return v.size() == 1 && v[0].single() ? Pos{v[0].left, v[0].top} : Pos{}; }
 
 TextOptions textOptions(const Area& a) {
@@ -170,14 +172,17 @@ Err enterText(Host& host, const AreaPtr& area, Pos p, const std::string& text) {
     try {
         std::unique_lock lock(area->mutex);
         old = area->document.value(p);
+        area->document.begin("undo.entry");
         assign(host, area, lock, p, isText ? Value::ofText(text) : typed(text));
         ++area->changes;
-    } catch (const Fail& f) { return f.code; }
+    } catch (const Fail& f) { std::lock_guard g(area->mutex); area->document.abandon(); return f.code; }
     if (toLink && fire(host, area, {event::cellValueChanged, 0, p.col, p.row, 0})) {
-        try { std::unique_lock lock(area->mutex); assign(host, area, lock, p, old); } catch (const Fail&) {}
+        // the method has changed something: its step comes after ours
+        if (!takeBack(host, area)) try { std::unique_lock lock(area->mutex); assign(host, area, lock, p, old); } catch (const Fail&) {}
         host.redraw(*area);
         return Err::cancelled;
     }
+    { std::lock_guard g(area->mutex); if (!area->document.allowUndo) area->document.clearUndo(); }
     host.redraw(*area);
     return Err::ok;
 }
@@ -194,12 +199,25 @@ Err pressControl(Host& host, const AreaPtr& area, Pos p, std::int32_t item, cons
         id = area->id;
     }
     Err e = Err::ok;
+    // One step. The button makes none: its method decides.
+    auto write = [&](const Value& v) {
+        OutsideWrite w;
+        w.at = p;
+        w.kind = k.type == 5 ? OutsideWrite::Kind::item : OutsideWrite::Kind::variable;
+        w.name = k.variable;
+        e = writeNoted(host, w, v);
+        if (e != Err::ok || w.before == w.after) return;
+        std::lock_guard g(area->mutex);
+        area->document.begin("undo.control");
+        area->document.wrote(std::move(w));
+        if (!area->document.allowUndo) area->document.clearUndo();
+    };
     if (!k.variable.empty()) switch (k.type) {
         case 1: host.writeVariable(k.variable, Value::of(1)); break;                       // the button's variable is 1 during the method
-        case 2: e = host.writeVariable(k.variable, Value::of(1)); break;
-        case 3: { auto v = host.readVariable(k.variable); e = v ? host.writeVariable(k.variable, Value::of(v.value.number == 0)) : v.error; break; }
-        case 4: if (item > 0) e = host.writeVariable(k.variable, Value::of(item)); break;
-        case 5: if (text) e = host.writeArray(k.variable, 0, Value::ofText(*text)); break;
+        case 2: write(Value::of(1)); break;
+        case 3: { auto v = host.readVariable(k.variable); if (v) write(Value::of(v.value.number == 0)); else e = v.error; break; }
+        case 4: if (item > 0) write(Value::of(item)); break;
+        case 5: if (text) write(Value::ofText(*text)); break;
     }
     if (e != Err::ok) return e;
     if (!k.method.empty() && !host.callMethod(k.method, {{id}, {p.col}, {p.row}, {Pointer{k.variable, 0, 0}}})) e = Err::noMethod;
@@ -423,7 +441,7 @@ Err sortColumn(Host& host, const AreaPtr& area, std::int32_t column, std::int32_
         const DynamicColumn& c = d.columns[std::size_t(column - 1)];
         Err e = Err::sort;                                                               // calculated columns have no order of their own
         if (c.kind == DynamicColumn::Kind::field) e = host.sortSelection(d.master, {c.table, c.field}, order == 2);
-        else if (c.kind == DynamicColumn::Kind::array) { std::vector<std::string> n; for (const auto& x : d.columns) n.push_back(x.variable); e = host.sortArrays(n, std::size_t(column - 1), order == 2); }
+        else if (c.kind == DynamicColumn::Kind::array) { std::vector<std::string> n; for (const auto& x : d.columns) n.push_back(x.variable); e = host.sortArrays(n, std::size_t(column - 1), order == 2); if (e == Err::ok) { std::lock_guard g(area->mutex); area->document.arraysMoved(n); } }
         if (e != Err::ok) return e;
         refreshLinks(host, area);
         std::lock_guard g(area->mutex);

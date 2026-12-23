@@ -161,7 +161,7 @@ void setDocumentProperty(Ctx& c) {
         case 1: check(c.edit().resize(d.sheet().columns, v)); c.area->fitDocument(); break;
         case 2: fail(Err::readOnly);
         case 3: d.forbidden = c.on(2); if (!d.forbidden) d.foreign = false; d.recalculate(true); break;
-        case 4: d.modified = c.on(2); break;
+        case 4: if (c.on(2)) d.modified = true; else d.saved(); break;
         default: fail(Err::property);
     }
 }

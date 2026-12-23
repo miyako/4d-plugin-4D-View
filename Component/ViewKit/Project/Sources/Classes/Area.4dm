@@ -95,6 +95,11 @@ Function set trusted($yes : Boolean)
 Function get modified() : Boolean
 	return PV Get document property(This.ref; pv document modified)=1
 	
+	// What the opened file held and the document does not: {sheets; kept; lost; warnings}. Each item of lost
+	// has a kind for code and a text. Saving under the same name would lose it.
+Function get report() : Object
+	return PV Get document report(This.ref)
+	
 	// MARK: - Cells
 	
 	// range("B2"), range("A1:C10"), range("Total") (a cell name) or range(2; 2; 3; 10).

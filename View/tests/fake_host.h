@@ -49,6 +49,13 @@ struct FakeHost : pv::Host {
     }
     pv::Result<V> readField(pv::FieldRef f) override { if (current < 0) return {{}, pv::Err::noRecord}; return {records[std::size_t(current)][std::size_t(f.field - 1)], pv::Err::ok}; }
     pv::Err writeField(pv::FieldRef f, const V& v) override { if (current < 0) return pv::Err::noRecord; records[std::size_t(current)][std::size_t(f.field - 1)] = v; return pv::Err::ok; }
+    std::int32_t keyField = 1;                                          // the primary key of table 1
+    pv::FieldRef primaryKey(std::int32_t t) override { return t == 1 ? pv::FieldRef{1, keyField} : pv::FieldRef{}; }
+    int failWrites = -1;                                                 // this many writes work, then one fails
+    pv::Err writeSelection(std::int32_t, std::int32_t row, pv::FieldRef f, const V& v) override { if (row < 1 || row > selectionSize(1)) return pv::Err::noSelection; if (failWrites == 0) return pv::Err::locked; if (failWrites > 0) --failWrites; records[std::size_t(selection[std::size_t(row - 1)])][std::size_t(f.field - 1)] = v; return pv::Err::ok; }
+    bool answer = false;                                                 // to confirm
+    int asked = 0;
+    bool confirm(const std::string&, const std::string&, const std::string&) override { ++asked; return answer; }
     std::int32_t selectionSize(std::int32_t) override { return std::int32_t(selection.size()); }
     pv::Result<std::vector<std::vector<V>>> readSelection(std::int32_t, const std::vector<pv::FieldRef>& f, std::int32_t first, std::int32_t count) override {
         log.push_back("read " + std::to_string(first) + "+" + std::to_string(count));
@@ -56,7 +63,6 @@ struct FakeHost : pv::Host {
         for (std::int32_t i = first; i < first + count && i <= std::int32_t(selection.size()); ++i) for (std::size_t k = 0; k < f.size(); ++k) r[k].push_back(records[std::size_t(selection[std::size_t(i - 1)])][std::size_t(f[k].field - 1)]);
         return {r, pv::Err::ok};
     }
-    pv::Err writeSelection(std::int32_t, std::int32_t row, pv::FieldRef f, const V& v) override { records[std::size_t(selection[std::size_t(row - 1)])][std::size_t(f.field - 1)] = v; return pv::Err::ok; }
     pv::Err sortSelection(std::int32_t, pv::FieldRef f, bool up) override {
         std::stable_sort(selection.begin(), selection.end(), [&](int a, int b) { auto k = [&](int i) { const V& v = records[std::size_t(i)][std::size_t(f.field - 1)]; return std::pair{v.number, v.text()}; }; return up ? k(a) < k(b) : k(b) < k(a); });
         return pv::Err::ok;

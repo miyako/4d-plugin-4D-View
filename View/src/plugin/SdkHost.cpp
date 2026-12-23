@@ -21,7 +21,7 @@ namespace cmd {                                   // 4D command numbers
 enum : PA_long32 {
     alert = 41, relateOne = 42, executeFormula = 63, printSettings = 106, beep = 151, confirm = 162, getPointer = 304, selectionRangeToArray = 368,
     get4DFolder = 485, printableArea = 703, printableMargin = 711, setPrintOption = 733, getPrintOption = 734, currentPrinter = 788, selectDocument = 905,
-    convertPicture = 1002, databaseLocalization = 1009, applicationInfo = 1599, formulaFromString = 1601, processInfo = 1843,
+    convertPicture = 1002, databaseLocalization = 1009, jsonParse = 1218, applicationInfo = 1599, formulaFromString = 1601, processInfo = 1843,
 };
 }
 std::thread::id gMain;
@@ -92,6 +92,7 @@ Var run4D(PA_long32 command, std::vector<Var>& args) {
     return Var(r);
 }
 Var run4D(PA_long32 command) { std::vector<Var> none; return run4D(command, none); }
+Var parseJson(const std::string& s) { std::vector<Var> a; a.push_back(Var::text(s)); return run4D(cmd::jsonParse, a); }
 
 static Bytes representation(PA_Picture p, PA_long32 index) {
     Bytes b;
@@ -637,6 +638,14 @@ Err SdkHost::writeSelection(std::int32_t master, std::int32_t row, FieldRef f, c
     if (e == Err::ok) { PA_SaveRecord(short(f.table)); if (failed()) e = Err::locked; }
     if (current >= 0 && current != row - 1) PA_GotoSelectedRecord(t, current + 1);
     return e;
+}
+FieldRef SdkHost::primaryKey(std::int32_t t) {
+    auto table = fieldInfo({t, 1});
+    if (!table) return {};
+    Value name = evaluate("ds[$1].getInfo().primaryKey", {Value::ofText(table.value.table)});       // an error for a table without one
+    if (name.kind != Value::Kind::text) return {};
+    for (std::int32_t f = 1, n = fieldCount(t); f <= n; ++f) if (auto i = fieldInfo({t, f}); i && sameName(i.value.field, name.text())) return {t, f};
+    return {};
 }
 Err SdkHost::sortSelection(std::int32_t master, FieldRef f, bool ascending) {
     if (master < 1 || master > PA_CountTables()) return Err::noSelection;

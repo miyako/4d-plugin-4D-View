@@ -5,7 +5,7 @@
 
 namespace pv {
 
-enum class Kind : std::uint8_t { none, integer, text, real, date, time, picture, blob, array, pointer };
+enum class Kind : std::uint8_t { none, integer, text, real, date, time, picture, blob, array, pointer, object };    // object: only as a result, as JSON
 enum class Dir : std::uint8_t { in, out, inout };
 
 // A 4D array. items hold cell values, or text with the name for arrays of pointers.
@@ -50,6 +50,7 @@ public:
     // Values of the master table's selection, related tables included. One vector for each field.
     virtual Result<std::vector<std::vector<Value>>> readSelection(std::int32_t master, const std::vector<FieldRef>&, std::int32_t first, std::int32_t count) { (void)master; (void)first; (void)count; return {{}, Err::noSelection}; }
     virtual Err writeSelection(std::int32_t master, std::int32_t row, FieldRef, const Value&) { (void)master; (void)row; return Err::noSelection; }
+    virtual FieldRef primaryKey(std::int32_t table) { (void)table; return {}; }                             // field 0: none
     virtual Err sortSelection(std::int32_t master, FieldRef, bool ascending) { (void)master; (void)ascending; return Err::noSelection; }
     virtual Err sortArrays(const std::vector<std::string>&, std::size_t key, bool ascending) { (void)key; (void)ascending; return Err::unavailable; }
     virtual std::vector<Value> calculatedColumn(const std::string& method, AreaId, std::int32_t column, std::int32_t type, std::int32_t first, std::int32_t count) { (void)method; (void)column; (void)type; (void)first; (void)count; return {}; }
@@ -60,6 +61,7 @@ public:
     virtual Result<std::string> chooseFile(bool save, const std::string& suggestion, std::int32_t& format) { (void)save; (void)suggestion; (void)format; return {{}, Err::unavailable}; }
     virtual void setSystem(bool ok, const std::string* document) { (void)ok; (void)document; }             // OK and Document
     virtual void alert(const std::string&) {}
+    virtual bool confirm(const std::string& message, const std::string& ok, const std::string& cancel) { (void)message; (void)ok; (void)cancel; return false; }
     virtual void beep() {}
 
     struct Clipboard { Bytes cells; std::string text, html; PicturePtr picture; };
@@ -112,7 +114,7 @@ void reportError(Host&, const AreaPtr&, Err, const std::string& text = {});
 
 // What the user does. Events are fired and undo steps made. Each returns an error to show.
 Err userCommand(Host&, const AreaPtr&, std::int32_t command, std::int32_t modifiers);         // a menu or a button; ON COMMAND first
-Err runCommand(Host&, const AreaPtr&, std::int32_t command);
+Err runCommand(Host&, const AreaPtr&, std::int32_t command, bool user = false);
 Err goTo(Host&, const AreaPtr&, Pos, std::int32_t modifiers = 0, bool select = true);         // validates an entry first
 Err changeSelection(Host&, const AreaPtr&, const Selection&, std::int32_t modifiers = 0);
 Err validateEntry(Host&, const AreaPtr&);
@@ -139,10 +141,12 @@ Err drop(Host&, const AreaPtr& from, const AreaPtr& to, const DropPlan&, bool co
 Err dropCells(Host&, const AreaPtr& from, const AreaPtr& to, const DropPlan&, bool copy);
 Pos findCell(Host&, const AreaPtr&, const Area::Find&, Pos from, bool after);                  // 0,0: none
 Err replaceCell(Host&, const AreaPtr&, const Area::Find&, Pos);
-Err openFile(Host&, const AreaPtr&, const std::string& path, bool asTemplate);
+bool takeBack(Host&, const AreaPtr&);              // the last step, in the sheet and outside it. False: a method has made another one
+Err undoStep(Host&, const AreaPtr&, bool redo);
+Err openFile(Host&, const AreaPtr&, const std::string& path, bool asTemplate, bool undoable = false);
 Err saveFile(Host&, const AreaPtr&, const std::string& path, bool replace, std::int32_t format, const Range* part = nullptr);
 std::vector<Range> clipped(const Area&, const std::vector<Range>&);                            // to the cells in use
-Err loadBytes(Host&, const AreaPtr&, const Bytes&, const std::string& name, bool trusted);
+Err loadBytes(Host&, const AreaPtr&, const Bytes&, const std::string& name, bool trusted, bool undoable = false);
 Result<Bytes> exportBytes(Host&, const AreaPtr&, std::int32_t format, const Range* part);
 Err printArea(Host&, const AreaPtr&, bool formulas);
 Err autoSize(Host&, const AreaPtr&, bool rows, std::int32_t first, std::int32_t last);

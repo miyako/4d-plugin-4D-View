@@ -11,6 +11,7 @@ Files, formats and document information.
 - [PV Get document property](#pv-get-document-property)
 - [PV SET DOCUMENT INFO](#pv-set-document-info)
 - [PV GET DOCUMENT INFO](#pv-get-document-info)
+- [PV Get document report](#pv-get-document-report)
 
 ### PV OPEN DOCUMENT
 
@@ -107,3 +108,13 @@ Gives this information, and when the document was made and last saved.
 | `creationTime` | Time | ← | Time it was made. |
 | `modificationDate` | Date | ← | Date of the last save. |
 | `modificationTime` | Time | ← | Time of the last save. |
+
+### PV Get document report
+
+`PV Get document report (area) → Object`
+
+Tells what the opened file held and the document does not: an object with `sheets`, `kept`, `lost` and `warnings`. New in this plug-in. See [Excel workbooks](../06-files-and-printing.md#excel-workbooks).
+
+| Parameter | Type | | Description |
+|:--|:--|:--|:--|
+| `area` | Longint | → | Area reference: the variable of the area on the form, or what `PV New offscreen area` returned. |

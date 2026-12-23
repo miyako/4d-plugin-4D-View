@@ -55,8 +55,20 @@ struct Dynamic {
     bool operator==(const Dynamic&) const = default;
 };
 
+// A value that a change wrote outside the sheet. Undo writes the old one back when nobody else changed it.
+struct OutsideWrite {
+    enum class Kind { variable, item, field, record } kind = Kind::variable;   // item: of an array; field: of the current record; record: of the selection
+    Pos at;                                       // the cell
+    std::string name;                             // variable or array
+    std::int32_t table = 0, field = 0, master = 0, row = 0;
+    std::string key;                              // of the record: its primary key. Empty: it cannot be found again
+    Value before, after;
+    bool lost = false;                            // the array was sorted: the row says nothing any more
+};
+
 struct Sheet {                                    // everything that undo restores
     std::int32_t columns = kDefaultColumns, rows = kDefaultRows;
+    std::string name = "Sheet1";                  // in a workbook
     std::int32_t defaultWidth = 108, defaultHeight = 19;
     Grid grid;
     Runs<Dimension> columnDims, rowDims;
@@ -203,7 +215,17 @@ public:
     void begin(const std::string& label);         // before a change by the user; also without allowUndo, for rollback
     void beginProgram();                          // before a change by a command: all of them make one step
     void abandon();                               // the change that begin announced did not happen
-    void rollback();                              // takes back what followed begin
+    std::vector<OutsideWrite> rollback();         // takes back what followed begin; the caller writes back what is returned
+    bool keepsSteps() const { return !undo_.empty() && !undo_.back().replaced; }
+    void wrote(OutsideWrite);                     // adds to the last step, if there is one
+    const std::vector<OutsideWrite>& undoWrites() const;
+    const std::vector<OutsideWrite>& redoWrites() const;
+    void arraysMoved(const std::vector<std::string>&);        // sorted: their rows cannot be found again
+    // New and Open: this document continues the list of the one it replaces, which old keeps with its area.
+    void replaces(Document& old, const std::string& label, std::shared_ptr<void> keeper);
+    std::shared_ptr<void> replacement(bool redo) const;       // what the next undo or redo brings back, if it is a document
+    void takeSteps(Document& from, bool redo, std::shared_ptr<void> keeper);      // makes that undo or redo, after the documents changed places
+    void saved();                                 // this state is the one in the file
     bool canUndo() const { return allowUndo && !undo_.empty(); }
     bool canRedo() const { return allowUndo && !redo_.empty(); }
     bool undo();
@@ -215,7 +237,13 @@ public:
     bool allowUndo = true;
 
 private:
-    struct Step { Sheet sheet; std::string label; bool program = false, modified = false; };
+    struct Step {
+        Sheet sheet;
+        std::string label;
+        bool program = false, modified = false;
+        std::vector<OutsideWrite> writes;
+        std::shared_ptr<void> replaced;           // the document before New or Open, kept by the area
+    };
     using Key = std::uint64_t;
     static Key key(Pos p) { return std::uint64_t(std::uint32_t(p.row)) << 32 | std::uint32_t(p.col); }
     static Pos pos(Key k) { return {std::int32_t(std::uint32_t(k)), std::int32_t(k >> 32)}; }

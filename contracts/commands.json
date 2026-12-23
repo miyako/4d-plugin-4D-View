@@ -4200,6 +4200,20 @@
      "dir": "out"
     }
    ]
+  },
+  {
+   "name": "PV Get document report",
+   "selector": 172,
+   "theme": "PV Document",
+   "extension": true,
+   "params": [
+    {
+     "name": "area",
+     "type": "integer",
+     "dir": "in"
+    }
+   ],
+   "returns": "object"
   }
  ]
 }

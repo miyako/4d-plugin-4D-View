@@ -28,7 +28,7 @@ enum class Err : std::int32_t {
     noLinkedColumn = 71, linkedCounts = 72, linkedMaster = 73, calculatedType = 74, tableOrField = 75, table = 76, field = 77, fieldType = 78,
     noSelection = 79, noRecord = 80, nothingToPrint = 81, styleExists = 85, linkedArea = 86,
     malformedCsv = 1001, unsupportedWorkbook = 1002, legacyDocument = 1003, untrusted = 1004, cancelled = 1005, writeOnlyFormat = 1006,
-    tooManyCells = 1007, unavailable = 1008, locked = 1009, noMethod = 1010, encrypted = 1011,
+    tooManyCells = 1007, unavailable = 1008, locked = 1009, noMethod = 1010, encrypted = 1011, changedElsewhere = 1015,
 };
 
 template <class T> struct Result {          // T is default-constructed on error

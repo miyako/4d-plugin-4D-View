@@ -59,7 +59,9 @@ std::span<const Command> dataHandlers();
 std::span<const Command> fileHandlers();
 
 void answer(Host&, const AreaPtr&, std::vector<Request>, const Dynamic&, AreaId);           // no lock held
+Err writeNoted(Host&, OutsideWrite&, const Value&);                                          // no lock held; fills key, before and after
 void assign(Host&, const AreaPtr&, std::unique_lock<std::mutex>&, Pos, Value);              // through links and dynamic columns
+Err changed(Host&, const AreaPtr&, std::int32_t column, std::int32_t row, std::int32_t code = event::cellValueChanged);    // fires it; True takes the step back
 std::string textOf(const Value&);                                                             // as typed, without quotes
 Value convert(const Value&, ArrayValue::Type);
 Value convert(const Value&, FieldInfo::Type);

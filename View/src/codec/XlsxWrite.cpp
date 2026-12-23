@@ -34,6 +34,34 @@ bool excelCanRun(const Document& d, const Node& n) {
     return true;
 }
 
+// Whether Excel finds everything that a formula kept as text refers to. Other sheets, tables and names defined
+// elsewhere are not in the file that we write: there the cell gets its value only.
+bool standsAlone(const Document& d, const std::string& s) {
+    auto letter = [](char c) { return std::isalpha(static_cast<unsigned char>(c)) || c == '_' || c == '\\' || static_cast<unsigned char>(c) >= 0x80; };
+    auto digit = [](char c) { return c >= '0' && c <= '9'; };
+    for (std::size_t i = 0; i < s.size();) {
+        char c = s[i];
+        if (c == '"') { i = s.find('"', i + 1); if (i == std::string::npos) return true; ++i; continue; }
+        if (c == '!' || c == '[' || c == '\'') return false;
+        if (c == '#') { while (++i < s.size() && (std::isupper(static_cast<unsigned char>(s[i])) || s[i] == '/' || digit(s[i]))) {} if (i < s.size() && (s[i] == '!' || s[i] == '?')) ++i; continue; }
+        if (digit(c)) { while (i < s.size() && (digit(s[i]) || s[i] == '.')) ++i; if (i + 1 < s.size() && (s[i] == 'E' || s[i] == 'e') && (digit(s[i + 1]) || s[i + 1] == '+' || s[i + 1] == '-')) for (i += 2; i < s.size() && digit(s[i]); ++i) {} continue; }
+        if (!letter(c)) { ++i; continue; }
+        std::size_t from = i;
+        while (i < s.size() && (letter(s[i]) || digit(s[i]) || s[i] == '.' || (s[i] == '$' && i + 1 < s.size() && digit(s[i + 1])))) ++i;
+        std::string w = s.substr(from, i - from), plain;
+        for (char k : w) if (k != '$') plain += k;
+        if (i < s.size() && (s[i] == '(' || s[i] == '!' || s[i] == '[')) continue;                       // a function; the others end the search
+        std::size_t n = 0;
+        while (n < plain.size() && std::isalpha(static_cast<unsigned char>(plain[n]))) ++n;
+        bool digits = n < plain.size() && std::all_of(plain.begin() + std::ptrdiff_t(n), plain.end(), digit);
+        if (n && n <= 3 && (digits || (n == plain.size() && ((i < s.size() && s[i] == ':') || (from && (s[from - 1] == ':' || s[from - 1] == '$')))))) continue;       // B2, B:C
+        if (lower(w) == "true" || lower(w) == "false" || w.rfind("_xl", 0) == 0 || d.name(w) != d.sheet().names.end()) continue;
+        return false;
+    }
+    return true;
+}
+std::string sheetReference(const std::string& name) { std::string q = "'"; for (char c : name) { if (c == '\'') q += c; q += c; } return name == "Sheet1" ? name : q + "'"; }
+
 struct Styles {
     const Document& d;
     std::vector<std::string> fonts, fills{"<fill><patternFill patternType=\"none\"/></fill>", "<fill><patternFill patternType=\"gray125\"/></fill>"}, borders, formats, xfs;
@@ -180,7 +208,7 @@ Bytes writeXlsx(Document& d, const json::Value& area, const Range* part) {
         std::size_t x = styles.index(look, b, {left.right, top.bottom}, p.row % 2 == 1, c && c->formula && v.kind == Value::Kind::text ? Value{} : v);   // a formula in a cell with the format Text would become a text when edited in Excel
         if (v.empty() && !(c && (c->formula || c->extra)) && !x && !force) return;
         std::string f;
-        if (c && c->formula) { if (!c->formula->supported) f = c->formula->source; else if (excelCanRun(d, c->formula->root)) f = d.formulaText(p, Dialect::excel); }
+        if (c && c->formula) { if (!c->formula->supported) { if (standsAlone(d, c->formula->source)) f = c->formula->source; } else if (excelCanRun(d, c->formula->root)) f = d.formulaText(p, Dialect::excel); }
         std::string text;
         line += "<c r=\"" + cellName(p) + "\"";
         if (x) line += " s=\"" + std::to_string(x) + "\"";
@@ -286,7 +314,7 @@ Bytes writeXlsx(Document& d, const json::Value& area, const Range* part) {
     if (!drawing.empty()) x += "<drawing r:id=\"rId1\"/>";
     x += "</worksheet>";
 
-    std::string stylesXml = styles.xml(base), sheet = "Sheet1";
+    std::string stylesXml = styles.xml(base), sheet = sheetReference(s.name);
     zip.add("xl/worksheets/sheet1.xml", x);
     zip.add("xl/styles.xml", stylesXml);
     if (!drawing.empty()) {
@@ -312,7 +340,7 @@ Bytes writeXlsx(Document& d, const json::Value& area, const Range* part) {
     if (pr[6] > 0 && pr[7] >= pr[6]) titles += (titles.empty() ? "" : ",") + sheet + "!$" + std::to_string(pr[6]) + ":$" + std::to_string(pr[7]);
     if (!titles.empty()) defined["_xlnm.Print_Titles"] = titles;
     for (const auto& [n, r] : defined) names += "<definedName name=\"" + xmlEscape(n) + "\"" + (n[0] == '_' && n.rfind("_xlnm", 0) == 0 ? " localSheetId=\"0\"" : "") + ">" + xmlEscape(r) + "</definedName>";
-    zip.add("xl/workbook.xml", std::string(kHead) + "<workbook xmlns=\"" + kMain + "\" xmlns:r=\"" + kRel + "\"><workbookPr/><bookViews><workbookView/></bookViews><sheets><sheet name=\"" + sheet + "\" sheetId=\"1\" r:id=\"rId1\"/></sheets>" + (names.empty() ? "" : "<definedNames>" + names + "</definedNames>") + "<calcPr calcId=\"191029\" fullCalcOnLoad=\"1\"" + (d.automatic ? "" : " calcMode=\"manual\"") + "/></workbook>");
+    zip.add("xl/workbook.xml", std::string(kHead) + "<workbook xmlns=\"" + kMain + "\" xmlns:r=\"" + kRel + "\"><workbookPr/><bookViews><workbookView/></bookViews><sheets><sheet name=\"" + xmlEscape(s.name) + "\" sheetId=\"1\" r:id=\"rId1\"/></sheets>" + (names.empty() ? "" : "<definedNames>" + names + "</definedNames>") + "<calcPr calcId=\"191029\" fullCalcOnLoad=\"1\"" + (d.automatic ? "" : " calcMode=\"manual\"") + "/></workbook>");
     zip.add("xl/_rels/workbook.xml.rels", std::string(kHead) + "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"" + kRel + "/worksheet\" Target=\"worksheets/sheet1.xml\"/><Relationship Id=\"rId2\" Type=\"" + kRel + "/styles\" Target=\"styles.xml\"/><Relationship Id=\"rId3\" Type=\"" + kRel + "/sharedStrings\" Target=\"sharedStrings.xml\"/><Relationship Id=\"rId4\" Type=\"" + kRel + "/theme\" Target=\"theme/theme1.xml\"/></Relationships>");
     zip.add("xl/theme/theme1.xml", themeXml());
 

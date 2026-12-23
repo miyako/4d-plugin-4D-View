@@ -61,6 +61,8 @@ check($other.range("B2").value="Item"; "opened")
 check($other.open($f; {trust: True}).trusted; "trusted")
 $blob:=$area.toBlob()
 check($other.clear().fromBlob($blob).range("Total").address="E1"; "blob")
+check($other.report.sheets[0].name="Sheet1"; "report "+JSON Stringify($other.report))
+check(($other.report.sheets.length=1) & ($other.report.lost.length=0); "nothing lost")
 $f.delete()
 $other.close()
 // Errors are collected and the rest applied

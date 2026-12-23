@@ -394,6 +394,11 @@
    "code": 1011,
    "text": "The workbook is encrypted",
    "extension": true
+  },
+  {
+   "code": 1015,
+   "text": "The value was changed elsewhere and cannot be undone",
+   "extension": true
   }
  ]
 }

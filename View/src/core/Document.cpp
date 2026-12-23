@@ -535,43 +535,75 @@ void Document::freezeReferences() {
 void Document::begin(const std::string& label) {
     redo_.clear();
     if (!allowUndo) undo_.clear();
-    undo_.push_back({s_, label, false, modified});
+    undo_.push_back({s_, label, false, modified, {}, {}});
     if (undo_.size() > undoLevels) undo_.erase(undo_.begin());
 }
 void Document::beginProgram() {
     if (!allowUndo || undo_.empty() || undo_.back().program) return;                   // a method that builds a sheet leaves nothing to undo
     redo_.clear();
-    undo_.push_back({s_, "", true, modified});
+    undo_.push_back({s_, "", true, modified, {}, {}});
     if (undo_.size() > undoLevels) undo_.erase(undo_.begin());
 }
 void Document::abandon() { if (!undo_.empty() && !undo_.back().program) undo_.pop_back(); }
-void Document::rollback() {
-    if (undo_.empty() || undo_.back().program) return;
+std::vector<OutsideWrite> Document::rollback() {
+    if (undo_.empty() || undo_.back().program || undo_.back().replaced) return {};
     Step k = std::move(undo_.back());
     undo_.pop_back();
     s_ = std::move(k.sheet);
     modified = k.modified;
     replaced();
+    return std::move(k.writes);
 }
 bool Document::undo() {
-    if (!canUndo()) return false;
+    if (!canUndo() || undo_.back().replaced) return false;
     Step k = std::move(undo_.back());
     undo_.pop_back();
-    redo_.push_back({std::move(s_), k.label, k.program, modified});
+    redo_.push_back({std::move(s_), k.label, k.program, modified, std::move(k.writes), {}});
     s_ = std::move(k.sheet);
     modified = k.modified;
     replaced();
     return true;
 }
 bool Document::redo() {
-    if (!canRedo()) return false;
+    if (!canRedo() || redo_.back().replaced) return false;
     Step k = std::move(redo_.back());
     redo_.pop_back();
-    undo_.push_back({std::move(s_), k.label, k.program, modified});
+    undo_.push_back({std::move(s_), k.label, k.program, modified, std::move(k.writes), {}});
     s_ = std::move(k.sheet);
     modified = k.modified;
     replaced();
     return true;
+}
+void Document::wrote(OutsideWrite w) { if (keepsSteps()) undo_.back().writes.push_back(std::move(w)); }
+static const std::vector<OutsideWrite> kNoWrites;
+const std::vector<OutsideWrite>& Document::undoWrites() const { return undo_.empty() ? kNoWrites : undo_.back().writes; }
+const std::vector<OutsideWrite>& Document::redoWrites() const { return redo_.empty() ? kNoWrites : redo_.back().writes; }
+void Document::arraysMoved(const std::vector<std::string>& names) {
+    for (auto* list : {&undo_, &redo_}) for (Step& k : *list) for (OutsideWrite& w : k.writes)
+        if (w.kind == OutsideWrite::Kind::item && std::any_of(names.begin(), names.end(), [&](const std::string& n) { return sameName(n, w.name); })) w.lost = true;
+}
+void Document::replaces(Document& old, const std::string& label, std::shared_ptr<void> keeper) {
+    undo_ = std::move(old.undo_);
+    old.clearUndo();
+    redo_.clear();
+    undo_.push_back({{}, label, false, false, {}, std::move(keeper)});
+    if (undo_.size() > undoLevels) undo_.erase(undo_.begin());
+}
+std::shared_ptr<void> Document::replacement(bool redo) const { const auto& list = redo ? redo_ : undo_; return !allowUndo || list.empty() ? nullptr : list.back().replaced; }
+void Document::takeSteps(Document& from, bool redo, std::shared_ptr<void> keeper) {
+    undo_ = std::move(from.undo_);
+    redo_ = std::move(from.redo_);
+    from.clearUndo();
+    auto& source = redo ? redo_ : undo_;
+    Step k = std::move(source.back());
+    source.pop_back();
+    k.replaced = std::move(keeper);
+    (redo ? undo_ : redo_).push_back(std::move(k));
+}
+void Document::saved() {
+    modified = false;
+    // Every other state of this document differs from the file now. Beyond New and Open is another document.
+    for (auto* list : {&undo_, &redo_}) for (auto i = list->rbegin(); i != list->rend() && !i->replaced; ++i) i->modified = true;
 }
 
 }  // namespace pv

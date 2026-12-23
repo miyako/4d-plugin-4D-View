@@ -94,6 +94,12 @@ void result(PA_PluginParameters p, Kind kind, const Arg& a) {
         case Kind::time: PA_ReturnTime(p, PA_long32(number(a))); break;
         case Kind::picture: { auto q = v ? v->picture() : nullptr; PA_ReturnPicture(p, q ? makePicture4D(q->bytes) : nullptr); break; }
         case Kind::blob: { auto* b = std::get_if<Bytes>(&a.v); PA_ReturnBlob(p, b ? const_cast<std::uint8_t*>(b->data()) : nullptr, b ? PA_long32(b->size()) : 0); break; }
+        case Kind::object: {                                                      // JSON; Null after an error
+            auto* s = std::get_if<std::string>(&a.v);
+            Var o = s ? parseJson(*s) : Var();
+            PA_ReturnObject(p, o.kind() == eVK_Object ? PA_GetObjectVariable(o.release()) : nullptr);
+            break;
+        }
         default: break;
     }
 }

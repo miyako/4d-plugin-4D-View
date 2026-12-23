@@ -4,14 +4,14 @@ Version 1.0.0, in preparation. Nothing has been released yet.
 
 ## Works on macOS
 
-All 170 commands, the editor, printing, ViewKit, the tutorial and the documentation. Checked on 23 December 2026 on Apple silicon:
+All 170 commands of 2004 and one new one, the editor, printing, ViewKit, the tutorial and the documentation. Checked on 23 December 2026 on Apple silicon:
 
 | Check | How to run it | Result |
 |:--|:--|:--|
 | Core, files, renderer, editor and command-line tests | `ctest --test-dir View/build` | 8 of 8 |
-| The same core tests with address and undefined-behavior sanitizers | build with `-fsanitize=address,undefined` | 62 of 62 |
+| The same core tests with address and undefined-behavior sanitizers | build with `-fsanitize=address,undefined` | 70 of 70 |
 | Commands and classes in tool4d, interpreted and compiled | `python3 tools/run_4d_tests.py`, then with `--compiled` | pass in 4D 21.3 LTS and 21 R5 |
-| Forms, input methods, templates, records, windows, print in 4D | `python3 tools/run_gui_tests.py` | 7 of 7 in 4D 21.3 LTS; `gui_form`, `gui_template` and `gui_print` in 21 R5 and 21.2 |
+| Forms, input methods, templates, records, windows, print in 4D | `python3 tools/run_gui_tests.py` | 7 of 7 in 4D 21.3 LTS. Earlier the same day, before the last fixes, `gui_form`, `gui_template` and `gui_print` in 21 R5 and 21.2 |
 | Tutorial | [tutorial](../Samples/ViewTutorial/README.md#check-it) | 29 steps in tool4d and in 4D |
 | Number formats against 4D's `String` | recorded in `View/tests/data` | 454 of 462 the same; in 8 cases 4D loses the sign or the number, and View does not |
 | Pipeline scripts | `python3 tools/run_pipeline_tests.py` | 240 pass |
@@ -36,6 +36,8 @@ A frame takes about 1.5 ms at any of these sizes. These numbers are from an earl
 ## Windows
 
 Built and tested on 23 December 2026 with Windows 11 (10.0.26300), Visual Studio 2022 (ClangCL 19.1.5) and 4D 21.2, on an ARM computer that runs the x64 code in emulation. Display at 200%, Japanese system, dark appearance.
+
+These results are from **before** the last fixes: undo in variables and records, undo of New and Open, warnings for workbooks, and `PV Get document report`. The changed plug-in code passes a syntax check with MinGW, but the plug-in has not been built or run on Windows since. The tests in the table have to run again there.
 
 | Check | Result |
 |:--|:--|

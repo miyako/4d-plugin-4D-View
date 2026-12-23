@@ -102,3 +102,4 @@
 | <a id="error-1009"></a>1009 | The cell is locked |
 | <a id="error-1010"></a>1010 | Method not found |
 | <a id="error-1011"></a>1011 | The workbook is encrypted |
+| <a id="error-1015"></a>1015 | The value was changed elsewhere and cannot be undone |

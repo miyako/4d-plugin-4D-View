@@ -44,38 +44,42 @@ struct Pane {
 };
 struct Entry { Pos at; std::u16string text; std::int32_t anchor = 0, caret = 0; bool bar = false; };          // a cell being edited; bar: in the formula bar
 
-struct Area {
-    enum class Kind { offscreen, form, window } kind = Kind::offscreen;
-    Area();
-    std::mutex mutex;
-    AreaId id = 0;
-    Document document;
-    std::string name;                             // the form object's
+// What a document brings along or changes in its area. Undo of New and Open puts it back.
+struct AreaView {
     std::array<std::int32_t, area::count> properties{};
     std::array<Edge, 6> edges;                    // PV SET BORDER STYLE
     Pos current{1, 1}, previous{1, 1};
     Selection selection;
     std::vector<Pane> columns{1}, rows{1};        // vertical and horizontal panes
     std::int32_t activeColumnPane = 0, activeRowPane = 0;
-    double viewWidth = 0, viewHeight = 0;         // of the cells without headers, screen pixels; 0 offscreen
-    std::map<std::int32_t, std::string> eventMethods, commandMethods;
     std::set<std::int32_t> disabled;              // commands
-    bool allDisabled = false;
     std::vector<std::string> dragSignatures, dropSignatures;
-    std::array<std::int32_t, 15> dropInfo{};
-    std::string dragSource, dropTarget;           // names of the objects
-    std::vector<std::string> sourceSignatures;
     std::string path;                             // the file behind Save
     std::int32_t format = 0;
     bool templated = false;                       // while saving or reading: opens as an untitled copy
-    std::string title;
     bool pageBreaks = false, references = false, pictures = true;
+    std::vector<std::string> warnings;            // of the last file read; empty after saving
+    std::vector<std::string> sheets;              // names in that workbook, in its order
+    std::int32_t sortedColumn = 0, sortOrder = 0; // the mark in the header
+};
+struct Area : AreaView {
+    enum class Kind { offscreen, form, window } kind = Kind::offscreen;
+    Area();
+    std::mutex mutex;
+    AreaId id = 0;
+    Document document;
+    std::string name;                             // the form object's
+    double viewWidth = 0, viewHeight = 0;         // of the cells without headers, screen pixels; 0 offscreen
+    std::map<std::int32_t, std::string> eventMethods, commandMethods;
+    bool allDisabled = false;
+    std::array<std::int32_t, 15> dropInfo{};
+    std::string dragSource, dropTarget;           // names of the objects
+    std::vector<std::string> sourceSignatures;
+    std::string title;
     std::optional<Entry> entry;
     std::int32_t dialog = 0;                      // command number of a dialog that the editor must open
-    std::vector<std::string> warnings;            // of the last file read
     Err lastError = Err::ok;
     std::string lastErrorText;
-    std::int32_t sortedColumn = 0, sortOrder = 0; // the mark in the header
     bool enterable = true;
     std::set<std::int32_t> inEvent;               // events whose method is running
     std::uint64_t changes = 0;                    // grows when something other than the document changes
@@ -94,6 +98,8 @@ struct Area {
     void scrollTo(bool rows, std::size_t pane, double to);                        // at the edge of a cell
     double paneSize(bool rows, std::size_t) const;                               // screen pixels
     void fitDocument();                           // after the number of rows or columns changed
+    void replaceDocument(Document, const char* undoLabel);    // with a label: undo brings the old document back
+    bool undo(bool redo);                         // the document, or the one before New or Open
     json::Value toJson() const;                   // saved with the document
     void fromJson(const json::Value&, bool trusted = true);     // not trusted: no methods
 };

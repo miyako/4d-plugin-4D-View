@@ -96,6 +96,13 @@ void ExtensionWriter::cell(Pos p, const Cell* c, const Value& v, const std::stri
             formulas_.push(o);
         }
     }
+    if (c->formula && !c->formula->supported && excel.empty()) {                    // refers to something that is not in this file
+        J o = J::object();
+        o.append("c", cellName(p));
+        o.append("k", c->formula->source);
+        o.append("v", valueText(v));
+        formulas_.push(o);
+    }
     if (c->extra) {
         J o = J::object();
         o.append("c", cellName(p));
@@ -344,8 +351,9 @@ void applyExtension(const J& ext, bool intact, const ExtensionInput& in, Documen
         auto now = in.formulas.find(p);
         bool same = o.has("x") ? now != in.formulas.end() && now->second == o["x"].string() : now == in.formulas.end() && valueText(d.value(p)) == o["v"].string();
         if (!intact && !same) { drop("The 4D View formula", cellName(p)); continue; }
-        auto f = parseFormula(o["f"].string(), Dialect::view, s.columns, s.rows);
+        auto f = o.has("k") ? parseFormula(o["k"].string(), Dialect::excel, s.columns, s.rows) : parseFormula(o["f"].string(), Dialect::view, s.columns, s.rows);
         if (!f) continue;
+        if (o.has("k")) f->supported = false;
         Cell& c = s.grid.at(p);
         c.formula = std::make_shared<const Formula>(std::move(*f));
     }

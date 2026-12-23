@@ -58,27 +58,26 @@ Result<Bytes> exportBytes(Host& host, const AreaPtr& area, std::int32_t format, 
     }
 }
 
-Err loadBytes(Host& host, const AreaPtr& area, const Bytes& bytes, const std::string& name, bool trusted) {
+Err loadBytes(Host& host, const AreaPtr& area, const Bytes& bytes, const std::string& name, bool trusted, bool undoable) {
     auto d = std::make_unique<Document>();
     Loaded l = readAny(bytes, name, *d);
     if (l.error != Err::ok) { std::lock_guard g(area->mutex); area->warnings = l.warnings; return l.error; }
     if (!trusted) d->foreign = d->forbidden = true;
     {
         std::lock_guard g(area->mutex);
-        d->allowUndo = area->document.allowUndo;
-        d->undoLevels = area->document.undoLevels;
-        d->clearUndo();
         d->modified = false;
-        area->document = std::move(*d);
+        area->replaceDocument(std::move(*d), undoable ? "undo.open" : nullptr);
         area->entry.reset();
         area->selection.clear();
         area->current = area->previous = {1, 1};
         area->columns = area->rows = {Pane{}};
         area->activeColumnPane = area->activeRowPane = 0;
         area->warnings = l.warnings;
+        area->sheets = l.sheets;
         area->sortedColumn = area->sortOrder = 0;
         if (l.area.isObject()) area->fromJson(l.area, trusted); else area->fitDocument();
         area->document.allowUndo = area->get(area::allowUndo) != 0;
+        if (!area->document.allowUndo && !undoable) area->document.clearUndo();
         ++area->changes;
     }
     if (trusted) refreshLinks(host, area);
@@ -96,13 +95,12 @@ static void tellLoss(Host& host, const AreaPtr& area) {
     for (std::size_t i = 0; i < list.size(); ++i) {
         if (i == 8 && list.size() > 9) { text += "\n... (" + std::to_string(list.size()) + ")"; break; }
         std::string line = list[i];
-        for (const char* k : {"loss.sheets", "loss.formulas", "loss.conditional", "loss.validation", "loss.picture", "loss.charts", "loss.comments", "loss.pivots", "loss.cell", "loss.columns", "loss.sylk", "loss.outside", "loss.later", "loss.damaged"})
-            if (std::string en = tr("en", k); line.rfind(en, 0) == 0) { line = tr(l, k) + line.substr(en.size()); break; }
+        for (const LossKind& k : lossKinds()) if (line.rfind(k.text, 0) == 0) { line = tr(l, (std::string("loss.") + k.kind).c_str()) + line.substr(std::string_view(k.text).size()); break; }
         text += "\n- " + line;
     }
     host.alert(text);
 }
-static Err fromFile(Host& host, const AreaPtr& area, std::string path, bool asTemplate) {
+static Err fromFile(Host& host, const AreaPtr& area, std::string path, bool asTemplate, bool undoable) {
     std::int32_t format = 0;
     bool asked = path.empty();
     if (asked) {
@@ -112,19 +110,20 @@ static Err fromFile(Host& host, const AreaPtr& area, std::string path, bool asTe
     }
     auto bytes = host.readFile(path);
     if (!bytes) return bytes.error;
-    if (Err e = loadBytes(host, area, bytes.value, path, false); e != Err::ok) return e;
+    if (Err e = loadBytes(host, area, bytes.value, path, false, undoable); e != Err::ok) return e;
     if (asked) tellLoss(host, area);
     std::lock_guard g(area->mutex);
     bool marked = area->templated;
     area->path = asTemplate || marked ? "" : path;
     area->templated = false;
     std::string low = lower(path);
+    for (const char* e : {".xlsm", ".xltx", ".xltm"}) if (low.ends_with(e)) area->path.clear();      // what we write is an .xlsx: Excel refuses it under those names
     area->format = low.size() > 5 && low.compare(low.size() - 5, 5, ".xlsx") == 0 ? fView : low.ends_with(".csv") ? fCsv : low.ends_with(".slk") ? fSylk : low.ends_with(".txt") ? fText : fView;
     host.setSystem(true, &path);
     return Err::ok;
 }
-Err openFile(Host& host, const AreaPtr& area, const std::string& path, bool asTemplate) {
-    Err e = fromFile(host, area, path, asTemplate);
+Err openFile(Host& host, const AreaPtr& area, const std::string& path, bool asTemplate, bool undoable) {
+    Err e = fromFile(host, area, path, asTemplate, undoable);
     if (e != Err::ok) host.setSystem(false, nullptr);
     return e == Err::cancelled ? Err::ok : e;                                                 // Cancel is not an error: OK is 0
 }
@@ -146,7 +145,9 @@ static Err toFile(Host& host, const AreaPtr& area, std::string path, bool replac
     if (!isExport) {
         std::lock_guard g(area->mutex);
         if (!asTemplate) { area->path = path; area->format = format; }
-        area->document.modified = false;
+        area->document.saved();
+        area->warnings.clear();                                                                 // the file has only what the document has
+        area->sheets.clear();
         ++area->changes;
     }
     host.setSystem(true, &path);
@@ -222,6 +223,27 @@ void exporting(Ctx& c) {
         return 0;
     });
 }
+// What a file held and the document does not. text is English; kind is for code.
+void report(Ctx& c) {
+    using J = json::Value;
+    c.open();
+    const Area& a = *c.area;
+    J o = J::object(), sheets = J::array(), lost = J::array(), warnings = J::array();
+    auto sheet = [&](const std::string& n, bool edited) { J k = J::object(); k.append("name", n); k.append("edited", edited); sheets.push(k); };
+    const std::string& name = a.document.sheet().name;
+    if (std::find(a.sheets.begin(), a.sheets.end(), name) == a.sheets.end()) sheet(name, true);
+    else for (const std::string& n : a.sheets) sheet(n, n == name);
+    for (const std::string& w : a.warnings) {
+        auto k = std::find_if(lossKinds().begin(), lossKinds().end(), [&](const LossKind& x) { return w.rfind(x.text, 0) == 0; });
+        if (k == lossKinds().end()) { warnings.push(w); continue; }
+        J l = J::object();
+        l.append("kind", k->kind);
+        l.append("text", w);
+        lost.push(l);
+    }
+    o.append("sheets", sheets); o.append("kept", J::array()); o.append("lost", lost); o.append("warnings", warnings);
+    c.result({o.dump()});
+}
 void picture(Ctx& c) {
     c.open();
     Range r = c.range(1);
@@ -290,7 +312,7 @@ void blobToPrint(Ctx& c) {
 
 std::span<const Command> fileHandlers() {
     static const Command t[] = {
-        {"PV BLOB TO AREA", fromBlob}, {"PV Area to blob", toBlob}, {"PV OPEN DOCUMENT", open}, {"PV SAVE DOCUMENT", save}, {"PV EXPORT", exporting}, {"PV Create picture", picture},
+        {"PV BLOB TO AREA", fromBlob}, {"PV Area to blob", toBlob}, {"PV OPEN DOCUMENT", open}, {"PV SAVE DOCUMENT", save}, {"PV EXPORT", exporting}, {"PV Get document report", report}, {"PV Create picture", picture},
         {"PV PRINT", print<false>}, {"PV PRINT FORMULAS", print<true>}, {"PV SET HEADER", setHeader}, {"PV Get header", getHeader}, {"PV SET PRINT PROPERTY", setPrint},
         {"PV Get print property", getPrint}, {"PV Print settings to blob", printToBlob}, {"PV BLOB TO PRINT SETTINGS", blobToPrint},
     };

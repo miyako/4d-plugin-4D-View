@@ -132,9 +132,13 @@ struct Reader {
     std::vector<Look> looks;
     std::vector<std::string> strings;
     std::map<Pos, std::string> formulas;
+    std::vector<std::string> unsupported;
+    std::set<std::string> elsewhere;                                                 // names in the workbook that are not cells of this sheet
+    std::set<std::size_t> rich;                                                      // shared strings with more than one format
 
+    void lose(const char* kind) { for (const LossKind& k : lossKinds()) if (std::string_view(k.kind) == kind && std::find(out.warnings.begin(), out.warnings.end(), k.text) == out.warnings.end()) out.warnings.push_back(k.text); }
     void sharedStrings(const std::string& xml) {
-        root(xml, [&](XmlReader& x) { children(x, [&](const std::string& n) { if (n != "si") return; std::string t; children(x, [&](const std::string& k) { if (k == "t") t += x.content(); else if (k == "r") children(x, [&](const std::string& q) { if (q == "t") t += x.content(); }); }); strings.push_back(t); }); });
+        root(xml, [&](XmlReader& x) { children(x, [&](const std::string& n) { if (n != "si") return; std::string t; bool mixed = false; children(x, [&](const std::string& k) { if (k == "t") t += x.content(); else if (k == "r") children(x, [&](const std::string& q) { if (q == "t") t += x.content(); else if (q == "rPr") mixed = true; }); }); if (mixed) rich.insert(strings.size()); strings.push_back(t); }); });
     }
     void styles(const std::string& xml) {
         std::vector<Style> fonts;
@@ -245,7 +249,7 @@ struct Reader {
                 json::Value v = json::Value::object();
                 if (x.attribute("showGridLines") == "0") { json::Value p = json::Value::object(); p.append("31", 0); p.append("32", 0); v.append("properties", p); }
                 if (x.has("zoomScale")) v.append("zoom", real(x.attribute("zoomScale"), 100));
-                children(x, [&](const std::string& n) { if (n == "selection" && x.has("activeCell")) v.set("active", x.attribute("activeCell")); });
+                children(x, [&](const std::string& n) { if (n == "selection" && x.has("activeCell")) v.set("active", x.attribute("activeCell")); else if (n == "pane" && x.attribute("state").rfind("frozen", 0) == 0) lose("frozen"); });
                 if (!intact) out.area = v;
             });
             else if (part == "sheetFormatPr" && !intact) {
@@ -254,6 +258,7 @@ struct Reader {
                 s.defaultWidth = std::clamp(int(std::lround((w * 7 + 5) * 3 / 4)), 1, 2000);
             }
             else if (part == "cols" && !intact) children(x, [&](const std::string&) {
+                if (integer(x.attribute("outlineLevel"))) lose("outline");
                 std::int32_t a = integer(x.attribute("min")), b = std::min(integer(x.attribute("max")), s.columns);
                 if (a < 1 || b < a) return;
                 int w = x.has("width") ? std::clamp(int(std::lround((real(x.attribute("width")) * 7 + 5) * 3 / 4)), 0, 2000) : -1;
@@ -267,6 +272,7 @@ struct Reader {
                 lastRow = r;
                 if (r < 1 || r > s.rows) { x.skip(); return; }
                 if (!intact) {
+                    if (integer(x.attribute("outlineLevel"))) lose("outline");
                     bool hidden = flag(x.attribute("hidden"));
                     int h = x.has("ht") ? std::clamp(int(std::lround(real(x.attribute("ht")))), 0, 409) : -1;
                     if (h == s.defaultHeight) h = -1;
@@ -282,11 +288,11 @@ struct Reader {
                     children(x, [&](const std::string& n) {
                         if (n == "v") { v = x.content(); hasValue = true; }
                         else if (n == "f") { hasFormula = true; array = x.attribute("t") == "array" || x.attribute("t") == "dataTable"; if (x.attribute("t") == "shared") si = integer(x.attribute("si"), -1); f = x.content(); }
-                        else if (n == "is") children(x, [&](const std::string& k) { if (k == "t") inline_ += x.content(); else if (k == "r") children(x, [&](const std::string& q) { if (q == "t") inline_ += x.content(); }); });
+                        else if (n == "is") children(x, [&](const std::string& k) { if (k == "t") inline_ += x.content(); else if (k == "r") children(x, [&](const std::string& q) { if (q == "t") inline_ += x.content(); else if (q == "rPr") lose("rich"); }); });
                     });
                     if (!d.valid(p)) return;
                     Value value;
-                    if (type == "s") { std::size_t i = std::size_t(integer(v, -1)); if (i < strings.size()) value = Value::ofText(strings[i]); }
+                    if (type == "s") { std::size_t i = std::size_t(integer(v, -1)); if (i < strings.size()) value = Value::ofText(strings[i]); if (rich.count(i)) lose("rich"); }
                     else if (type == "str") value = Value::ofText(v);
                     else if (type == "inlineStr") value = Value::ofText(inline_);
                     else if (type == "b") value = Value::ofBool(v == "1" || v == "true");
@@ -310,6 +316,7 @@ struct Reader {
                             if (!f.empty()) {
                                 auto g = parseFormula(f, Dialect::excel, s.columns, s.rows);
                                 if (array) g->supported = false;
+                                if (!elsewhere.empty()) visitRefs(g->root, [&](const Node& n) { if (n.op == Op::name && elsewhere.count(lower(n.text))) g->supported = false; });
                                 if (!g->supported) unsupported.push_back(cellName(p));
                                 c.formula = std::make_shared<const Formula>(std::move(*g));
                                 formulas[p] = f;
@@ -323,14 +330,17 @@ struct Reader {
             else if (part == "printOptions" && !intact) { s.print.v[9] = flag(x.attribute("horizontalCentered")); s.print.v[8] = flag(x.attribute("headings")); s.print.v[12] = flag(x.attribute("gridLines")); }
             else if (part == "pageMargins" && !intact) { const char* n[] = {"left", "top", "right", "bottom"}; for (std::size_t i = 0; i < 4; ++i) s.print.v[i] = std::clamp(int(std::lround(real(x.attribute(n[i]), 0.5) * 72)), 0, 2000); }
             else if (part == "pageSetup" && !intact) { s.print.v[20] = std::clamp(integer(x.attribute("scale"), 100), 10, 400); s.print.v[19] = x.attribute("orientation") == "landscape"; if (x.attribute("paperSize") == "9") { s.print.v[13] = 595; s.print.v[14] = 842; } }
-            else if (part == "sheetPr" && !intact) children(x, [&](const std::string& n) { if (n == "pageSetUpPr") s.print.v[10] = flag(x.attribute("fitToPage")); });
+            else if (part == "sheetPr" && !intact) children(x, [&](const std::string& n) { if (n == "pageSetUpPr") s.print.v[10] = flag(x.attribute("fitToPage")); else if (n == "tabColor") lose("tab"); });
             else if (part == "headerFooter" && !intact) children(x, [&](const std::string& n) { if (n == "oddHeader" || n == "oddFooter") header(x.content(), n == "oddHeader" ? 0 : 3); });
             else if ((part == "rowBreaks" || part == "colBreaks") && !intact) children(x, [&](const std::string&) { std::int32_t i = integer(x.attribute("id")) + 1; bool rows = part == "rowBreaks"; if (i > 1 && i <= (rows ? s.rows : s.columns)) (rows ? s.rowDims : s.columnDims).change(i, i, [](Dimension& k) { k.breakBefore = true; }); });
-            else if (part == "conditionalFormatting") out.warnings.push_back("Conditional formats were not read");
-            else if (part == "dataValidations") out.warnings.push_back("Data validation was not read");
+            else if (part == "conditionalFormatting") lose("conditional");
+            else if (part == "dataValidations") lose("validation");
+            else if (part == "autoFilter") lose("filter");
+            else if (part == "tableParts") { if (x.attribute("count") != "0") lose("tables"); }
+            else if (part == "hyperlinks") lose("links");
+            else if (part == "sheetProtection" && x.attribute("sheet") == "1") lose("protection");
         }); });
     }
-    std::vector<std::string> unsupported;
     void header(const std::string& t, std::size_t at) {
         std::size_t to = at + 1;
         for (std::size_t i = 0; i < t.size(); ++i) {
@@ -353,6 +363,7 @@ struct Reader {
             std::string id;
             std::string edit = x.attribute("editAs", "twoCell");
             int level = x.depth();
+            bool shape = false;
             Pos* at = &p.anchor;
             double *dx = &p.dx, *dy = &p.dy;
             for (E e = x.next(); e != E::end && e != E::error && x.depth() >= level; e = x.next()) {
@@ -362,8 +373,10 @@ struct Reader {
                 else if (n == "to") { at = &to; dx = &toX; dy = &toY; }
                 else if (n == "col" || n == "row" || n == "colOff" || n == "rowOff") { double v = real(x.content()); if (n == "col") at->col = std::int32_t(v) + 1; else if (n == "row") at->row = std::int32_t(v) + 1; else (n == "colOff" ? *dx : *dy) = v / 12700; }
                 else if (n == "ext" && x.has("cx")) { w = real(x.attribute("cx")) / 12700; h = real(x.attribute("cy")) / 12700; }
+                else if (n == "sp" || n == "cxnSp") shape = true;
                 else if (n == "blip" && id.empty()) id = x.attribute("r:embed");
             }
+            if (shape) lose("shapes");
             auto r = rels.find(id);
             if (r == rels.end() || !d.valid(p.anchor)) return;
             auto [m, isNew] = media.try_emplace(r->second.target, nullptr);
@@ -382,6 +395,36 @@ struct Reader {
 
 }  // namespace
 
+const std::vector<LossKind>& lossKinds() {
+    static const std::vector<LossKind> v{
+        {"sheets", "Only the active sheet was read"},
+        {"formulas", "Formulas kept with their last value"},
+        {"conditional", "Conditional formats were not read"},
+        {"validation", "Data validation was not read"},
+        {"picture", "A picture in a format that is not supported was left out"},
+        {"charts", "Charts were not read"},
+        {"comments", "Comments were not read"},
+        {"pivots", "Pivot tables were read as plain cells"},
+        {"frozen", "Frozen panes were not read"},
+        {"filter", "The filter was not read"},
+        {"tables", "Tables were read as plain cells"},
+        {"links", "Hyperlinks were not read"},
+        {"outline", "Outline levels were not read"},
+        {"protection", "The protection of the sheet is not saved again"},
+        {"tab", "The color of the sheet tab was not read"},
+        {"rich", "Mixed formats inside a cell were not read"},
+        {"shapes", "Shapes and text boxes were not read"},
+        {"sparklines", "Sparklines were not read"},
+        {"macros", "Macros were not read"},
+        {"cell", "Dropped, because the cell changed in another application"},
+        {"columns", "The linked columns were dropped, because their cells changed in another application"},
+        {"sylk", "SYLK formulas are read as values"},
+        {"outside", "Cells outside the sheet were left out"},
+        {"later", "The 4D View part of this workbook was written by a later version and was not read"},
+        {"damaged", "The 4D View part of this workbook is damaged and was not read"},
+    };
+    return v;
+}
 Loaded readXlsx(const Bytes& bytes, Document& d) {
     Loaded out;
     ZipReader z;
@@ -439,8 +482,10 @@ Loaded readXlsx(const Bytes& bytes, Document& d) {
     columns = std::clamp(needColumn, columns, kMaxColumns);
     rows = std::clamp(needRow, rows, kMaxRows);
     d.reset(columns, rows);
+    d.edit().name = sheets[active].name;
     d.automatic = !manual;
-    Reader r{z, d, out, {}, {}, {}, {}, {}};
+    for (const auto& k : sheets) out.sheets.push_back(k.name);
+    Reader r{z, d, out, {}, {}, {}, {}, {}, {}, {}};
     if (!themePart.empty()) r.colors.read(z.text(themePart));
     r.sharedStrings(sharedXml);
     r.styles(stylesXml);
@@ -450,14 +495,6 @@ Loaded readXlsx(const Bytes& bytes, Document& d) {
         base.clear(prop::hidden);
         for (StyleSheet& s : d.edit().sheets) if (s.id == -1) { s.style = base; if (!s.style.has(prop::vertical)) s.style.set(prop::vertical, 3); }
     }
-    r.sheet(sheetXml, intact, date1904);
-    if (!r.unsupported.empty()) out.warnings.push_back("Formulas kept with their last value: " + std::to_string(r.unsupported.size()) + " (" + r.unsupported[0] + (r.unsupported.size() > 1 ? "..." : "") + ")");
-    if (sheets.size() > 1) out.warnings.push_back("Only the active sheet was read: " + sheets[active].name + " (1/" + std::to_string(sheets.size()) + ")");
-    bool charts = false, comments = false, pivots = false;
-    for (const std::string& n : z.names()) { charts = charts || n.rfind("xl/charts/", 0) == 0; comments = comments || n.rfind("xl/comments", 0) == 0; pivots = pivots || n.rfind("xl/pivotTables/", 0) == 0; }
-    if (charts) out.warnings.push_back("Charts were not read");
-    if (comments) out.warnings.push_back("Comments were not read");
-    if (pivots) out.warnings.push_back("Pivot tables were read as plain cells");
     auto own = [&](std::string t, std::string& cells) {                             // Sheet!$A$1 of this sheet
         std::size_t i = t.rfind('!');
         if (i == std::string::npos) return false;
@@ -466,6 +503,17 @@ Loaded readXlsx(const Bytes& bytes, Document& d) {
         cells = t.substr(i + 1);
         return n == sheets[active].name;
     };
+    for (const auto& [n, value, local] : names) { std::string cells; if (n.rfind("_xlnm", 0) != 0 && !(own(value, cells) && d.valid(Reader::area(cells)))) r.elsewhere.insert(lower(n)); }
+    r.sheet(sheetXml, intact, date1904);
+    if (!r.unsupported.empty()) out.warnings.push_back("Formulas kept with their last value: " + std::to_string(r.unsupported.size()) + " (" + r.unsupported[0] + (r.unsupported.size() > 1 ? "..." : "") + ")");
+    if (sheets.size() > 1) out.warnings.push_back("Only the active sheet was read: " + sheets[active].name + " (1/" + std::to_string(sheets.size()) + ")");
+    bool charts = false, comments = false, pivots = false;
+    for (const std::string& n : z.names()) { charts = charts || n.rfind("xl/charts/", 0) == 0; comments = comments || n.rfind("xl/comments", 0) == 0; pivots = pivots || n.rfind("xl/pivotTables/", 0) == 0; }
+    if (charts) r.lose("charts");
+    if (comments) r.lose("comments");
+    if (pivots) r.lose("pivots");
+    if (z.has("xl/vbaProject.bin")) r.lose("macros");
+    if (sheetXml.find("sparklineGroup") != std::string::npos) r.lose("sparklines");
     for (const auto& [n, value, local] : names) {
         std::string cells;
         if (n == "_xlnm.Print_Area" && std::size_t(local) == active && own(value.substr(0, value.find(',')), cells)) { Range a = Reader::area(cells); if (d.valid(a) && !intact) d.edit().print.area = a; continue; }

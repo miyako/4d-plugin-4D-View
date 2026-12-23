@@ -134,6 +134,27 @@ void Area::fitDocument() {
     for (bool isRows : {false, true}) for (std::size_t i = 0; i < (isRows ? rows : columns).size(); ++i) scrollTo(isRows, i, (isRows ? rows : columns)[i].scroll);
     ++changes;
 }
+namespace { struct Kept { Document document; AreaView view; }; }
+void Area::replaceDocument(Document d, const char* undoLabel) {
+    d.allowUndo = document.allowUndo;
+    d.undoLevels = document.undoLevels;
+    d.clearUndo();
+    if (undoLabel && document.allowUndo) {
+        auto k = std::make_shared<Kept>(Kept{std::move(document), *this});
+        d.replaces(k->document, undoLabel, k);
+    }
+    document = std::move(d);
+}
+bool Area::undo(bool redo) {
+    auto k = std::static_pointer_cast<Kept>(document.replacement(redo));
+    if (!k) { bool done = redo ? document.redo() : document.undo(); fitDocument(); return done; }
+    auto now = std::make_shared<Kept>(Kept{std::move(document), *this});
+    document = std::move(k->document);
+    static_cast<AreaView&>(*this) = std::move(k->view);
+    document.takeSteps(now->document, redo, now);
+    fitDocument();
+    return true;
+}
 static json::Value list(const std::vector<std::string>& v) { json::Value a = json::Value::array(); for (const auto& s : v) a.push(s); return a; }
 static std::vector<std::string> strings(const json::Value& j) { std::vector<std::string> v; for (const auto& s : j.items()) v.push_back(s.string()); return v; }
 static json::Value methods(const std::map<std::int32_t, std::string>& m) { json::Value o = json::Value::object(); for (const auto& [k, v] : m) o.append(std::to_string(k), v); return o; }

@@ -151,30 +151,167 @@ Value controlValue(Host& host, const Control& k) {
     return item.items.empty() ? Value{} : Value::ofText(textOf(item.items[0]));
 }
 
-// Writes a value where the cell gets it from: a variable, a field, an element of an array.
+}  // namespace detail
+using namespace detail;
+
+// ---- values outside the sheet: variables, arrays, fields, records --------------------------------------------------------
+
+namespace {
+using W = OutsideWrite;
+// The primary key as a text that tells records apart. Empty: the table has none.
+std::string keyText(const Value& v) { return v.empty() ? "" : std::to_string(int(v.kind)) + ":" + textOf(v); }
+std::string currentKey(Host& host, std::int32_t table) {
+    FieldRef k = host.primaryKey(table);
+    if (!k.field) return "";
+    auto v = host.readField(k);
+    return v ? keyText(v.value) : "";
+}
+// The record in a row of the selection and, for a column of another table, the record related to it.
+std::string rowKey(Host& host, const W& w, std::int32_t row) {
+    std::vector<FieldRef> k{host.primaryKey(w.master)};
+    if (w.table != w.master) k.push_back(host.primaryKey(w.table));
+    for (const FieldRef& f : k) if (!f.field) return "";
+    auto v = host.readSelection(w.master, k, row, 1);
+    std::string s;
+    if (v) for (const auto& c : v.value) { std::string t = c.empty() ? "" : keyText(c[0]); if (t.empty()) return ""; s += t + "\x1f"; }
+    return s;
+}
+std::int32_t findRow(Host& host, const W& w) {
+    std::int32_t n = host.selectionSize(w.master);
+    if (w.row <= n && rowKey(host, w, w.row) == w.key) return w.row;
+    FieldRef k = host.primaryKey(w.master);
+    for (std::int32_t first = 1; k.field && first <= n; first += 10000) {
+        auto v = host.readSelection(w.master, {k}, first, 10000);
+        if (!v || v.value.empty()) return 0;
+        for (std::size_t i = 0; i < v.value[0].size(); ++i) if (w.key.rfind(keyText(v.value[0][i]) + "\x1f", 0) == 0 && rowKey(host, w, first + std::int32_t(i)) == w.key) return first + std::int32_t(i);
+    }
+    return 0;
+}
+Result<Value> readOutside(Host& host, const W& w) {
+    switch (w.kind) {
+        case W::Kind::variable: return host.readVariable(w.name);
+        case W::Kind::field: return host.readField({w.table, w.field});
+        case W::Kind::item: { auto a = host.readArray(w.name, w.row, 1); if (a.items.empty()) return {{}, Err::arrayName}; return {a.items[0], Err::ok}; }
+        case W::Kind::record: { auto v = host.readSelection(w.master, {{w.table, w.field}}, w.row, 1); if (!v) return {{}, v.error}; if (v.value.empty() || v.value[0].empty()) return {{}, Err::noSelection}; return {v.value[0][0], Err::ok}; }
+    }
+    return {{}, Err::unknown};
+}
+Err writeOutside(Host& host, const W& w, const Value& v) {
+    switch (w.kind) {
+        case W::Kind::variable: return host.writeVariable(w.name, v);
+        case W::Kind::field: return host.writeField({w.table, w.field}, v);
+        case W::Kind::item: return host.writeArray(w.name, w.row, v);
+        case W::Kind::record: return host.writeSelection(w.master, w.row, {w.table, w.field}, v);
+    }
+    return Err::unknown;
+}
+// One write for each target, from the first value to the last.
+std::vector<W> merged(const std::vector<W>& list) {
+    std::vector<W> out;
+    std::map<std::string, std::size_t> seen;
+    for (const W& w : list) {
+        bool isRecord = w.kind == W::Kind::field || w.kind == W::Kind::record;
+        std::string id = std::to_string(int(w.kind)) + "/" + lower(w.name) + "/" + std::to_string(w.table) + "/" + std::to_string(w.field) + "/" + (isRecord && !w.key.empty() ? w.key : std::to_string(w.row) + "?");
+        auto [i, isNew] = seen.try_emplace(id, out.size());
+        if (isNew) out.push_back(w); else { out[i->second].after = w.after; out[i->second].lost |= w.lost; }
+    }
+    return out;
+}
+}  // namespace
+
+Err detail::writeNoted(Host& host, OutsideWrite& w, const Value& v) {
+    if (w.kind == W::Kind::field) w.key = currentKey(host, w.table);
+    if (w.kind == W::Kind::record) w.key = rowKey(host, w, w.row);
+    if (auto r = readOutside(host, w)) w.before = r.value;
+    if (Err e = writeOutside(host, w, v); e != Err::ok) return e;
+    auto r = readOutside(host, w);                                                      // 4D converts: what it holds now is what undo expects
+    w.after = r ? r.value : v;
+    return Err::ok;
+}
+bool takeBack(Host& host, const AreaPtr& area) {
+    std::vector<W> list;
+    {
+        std::lock_guard g(area->mutex);
+        std::uint64_t version = area->document.version();
+        list = area->document.rollback();
+        ++area->changes;
+        if (area->document.version() == version) return false;
+    }
+    for (const W& w : merged(list)) writeOutside(host, w, w.before);
+    if (!list.empty()) refreshLinks(host, area);
+    host.redraw(*area);
+    return true;
+}
+// All of a step or nothing: first every value is checked, then written.
+Err undoStep(Host& host, const AreaPtr& area, bool redo) {
+    std::vector<W> list;
+    bool linked;
+    {
+        std::lock_guard g(area->mutex);
+        Document& d = area->document;
+        if (!(redo ? d.canRedo() : d.canUndo())) return Err::ok;
+        list = merged(redo ? d.redoWrites() : d.undoWrites());
+        if (!list.empty() && d.blocked()) return Err::untrusted;
+    }
+    auto refuse = [&](const W& w, Err e) { std::lock_guard g(area->mutex); area->lastError = e; area->lastErrorText = "(" + cellName(w.at) + ")"; return e; };
+    for (W& w : list) {
+        if (redo) std::swap(w.before, w.after);
+        bool isRecord = w.kind == W::Kind::field || w.kind == W::Kind::record;
+        if (w.lost || (isRecord && w.key.empty())) return refuse(w, Err::changedElsewhere);
+        if (w.kind == W::Kind::field && currentKey(host, w.table) != w.key) return refuse(w, Err::changedElsewhere);
+        if (w.kind == W::Kind::record && !(w.row = findRow(host, w))) return refuse(w, Err::changedElsewhere);
+        auto now = readOutside(host, w);
+        if (!now || !(now.value == w.after)) return refuse(w, Err::changedElsewhere);
+    }
+    for (std::size_t i = 0; i < list.size(); ++i) if (Err e = writeOutside(host, list[i], list[i].before); e != Err::ok) {
+        for (std::size_t k = i; k--;) writeOutside(host, list[k], list[k].after);
+        return refuse(list[i], e);
+    }
+    {
+        std::lock_guard g(area->mutex);
+        area->undo(redo);
+        ++area->changes;
+        const Sheet& s = area->document.sheet();
+        linked = s.dynamic.active();
+        if (!linked) s.grid.each(area->document.all(), [&](Pos, const Cell& c) { linked |= c.extra && (c.extra->link.kind != Link::Kind::none || c.extra->control.type); });
+    }
+    if (linked) refreshLinks(host, area);                                               // the copy of the sheet holds what they were then
+    host.redraw(*area);
+    return Err::ok;
+}
+
+namespace detail {
+// Writes a value where the cell gets it from: a variable, a field, an element of an array. The step that was begun remembers it.
 void assign(Host& host, const AreaPtr& area, std::unique_lock<std::mutex>& lock, Pos p, Value v) {
     Document& doc = area->document;
     if (!doc.valid(p)) fail(p.col < 1 || p.col > doc.sheet().columns ? Err::column : Err::row);
-    auto outside = [&](auto fn) { lock.unlock(); Err e; try { e = fn(); } catch (...) { lock.lock(); throw; } lock.lock(); return e; };
+    auto outside = [&](W& w) {
+        bool noted = doc.keepsSteps();
+        lock.unlock();
+        Err e;
+        try { e = noted ? writeNoted(host, w, v) : writeOutside(host, w, v); if (e == Err::ok && !noted) { auto r = w.kind == W::Kind::variable || w.kind == W::Kind::field ? readOutside(host, w) : Result<Value>{v, Err::ok}; w.after = r ? r.value : v; } } catch (...) { lock.lock(); throw; }
+        lock.lock();
+        check(e);
+        if (noted) doc.wrote(w);
+    };
+    W w;
+    w.at = p;
     if (doc.sheet().dynamic.contains(p)) {
-        DynamicColumn c = doc.sheet().dynamic.columns[std::size_t(p.col - 1)];
-        std::int32_t master = doc.sheet().dynamic.master;
+        const DynamicColumn& c = doc.sheet().dynamic.columns[std::size_t(p.col - 1)];
         if (c.kind == DynamicColumn::Kind::calculated) fail(Err::linkedArea);
-        check(outside([&] { return c.kind == DynamicColumn::Kind::array ? host.writeArray(c.variable, p.row, v) : host.writeSelection(master, p.row, {c.table, c.field}, v); }));
-        doc.setDynamicValue(p, std::move(v));
+        w.kind = c.kind == DynamicColumn::Kind::array ? W::Kind::item : W::Kind::record;
+        w.name = c.variable; w.table = c.table; w.field = c.field; w.master = doc.sheet().dynamic.master; w.row = p.row;
+        outside(w);
+        doc.setDynamicValue(p, std::move(w.after));
         return;
     }
     const Cell* c = doc.cell(p);
     if (c && c->extra && c->extra->link.kind != Link::Kind::none) {
-        Link l = c->extra->link;
-        Value back = v;
-        check(outside([&] {
-            if (l.kind == Link::Kind::variable) { Err e = host.writeVariable(l.variable, v); if (e == Err::ok) if (auto r = host.readVariable(l.variable)) back = r.value; return e; }
-            Err e = host.writeField({l.table, l.field}, v);
-            if (e == Err::ok) if (auto r = host.readField({l.table, l.field})) back = r.value;
-            return e;
-        }));
-        doc.setLinkedValue(p, std::move(back));
+        const Link& l = c->extra->link;
+        w.kind = l.kind == Link::Kind::variable ? W::Kind::variable : W::Kind::field;
+        w.name = l.variable; w.table = l.table; w.field = l.field;
+        outside(w);
+        doc.setLinkedValue(p, std::move(w.after));
         return;
     }
     check(doc.setValue(p, std::move(v)));

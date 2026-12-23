@@ -170,6 +170,7 @@
 {169, "PV GET ALLOWED MET LIST", Kind::none, {{"area", Kind::integer, Dir::in, false}, {"arrayMet", Kind::array, Dir::out, false}}},
 {170, "PV SET ALLOWED COM LIST", Kind::none, {{"area", Kind::integer, Dir::in, false}, {"arrayCom", Kind::array, Dir::in, false}}},
 {171, "PV GET ALLOWED COM LIST", Kind::none, {{"area", Kind::integer, Dir::in, false}, {"arrayCom", Kind::array, Dir::out, false}}},
+{172, "PV Get document report", Kind::object, {{"area", Kind::integer, Dir::in, false}}},
 #endif
 #ifdef PV_ERRORS
 {1, "Unknown error"},
@@ -268,6 +269,7 @@
 {1009, "The cell is locked"},
 {1010, "Method not found"},
 {1011, "The workbook is encrypted"},
+{1015, "The value was changed elsewhere and cannot be undone"},
 #endif
 #ifdef PV_CONSTANTS
 {"pv allow undo redo", "pv_area_properties", 39},

@@ -14,7 +14,10 @@ using Rasterizer = std::function<Bytes(const Picture&, double scale)>;
 void setRasterizer(Rasterizer);
 const Rasterizer& rasterizer();
 
-struct Loaded { Err error = Err::ok; std::vector<std::string> warnings; json::Value area; bool ours = false; };
+struct Loaded { Err error = Err::ok; std::vector<std::string> warnings, sheets; json::Value area; bool ours = false; };      // sheets: names, in order
+// The sorts of warnings, with the English text that such a warning starts with: "loss." + kind in the strings.
+struct LossKind { const char* kind; const char* text; };
+const std::vector<LossKind>& lossKinds();
 
 // Excel workbook. What Excel has no place for goes to customXml/4dview/document.xml, with a fingerprint
 // for each record: a record whose cell changed in another application is dropped, with a warning.

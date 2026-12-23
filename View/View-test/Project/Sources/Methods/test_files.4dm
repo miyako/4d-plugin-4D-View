@@ -53,3 +53,15 @@ check(OK=1; "formulas")
 $f.delete(Delete with contents)
 PV DELETE OFFSCREEN AREA($a)
 PV DELETE OFFSCREEN AREA($b)
+// A workbook of another application: the formula stays, and code learns what was lost
+var $r : Object
+$a:=PV New offscreen area
+PV OPEN DOCUMENT($a; test_folder.folder("tests/data").file("other-application.xlsx").platformPath; 0)
+check(PV Get cell formula($a; 2; 4)="=SUM(B2:B3)*Rate"; PV Get cell formula($a; 2; 4))
+check(PV Get cell num value($a; 2; 4)=24; "last value")
+$r:=PV Get document report($a)
+check(($r.sheets.length=2) & ($r.sheets[0].name="Sales"); JSON Stringify($r))
+check($r.lost.query("kind = :1"; "charts").length=1; JSON Stringify($r.lost))
+PV DELETE OFFSCREEN AREA($a)
+$r:=PV Get document report($a)
+check($r=Null; "no area, no report")

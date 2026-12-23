@@ -116,9 +116,9 @@ void saveRecord(View& v) {
         if (b) PA_SetBlobField(short(v.table), short(v.field), b.value.data(), PA_long32(b.value.size()));
         if (!b || PA_GetLastError() != eER_NoErr) { reportError(host(), v.area, b ? Err::field : b.error); return; }
         std::lock_guard g(v.area->mutex);
-        v.area->document.modified = false;
+        v.area->document.saved();
     } else if (modified && ask) {
-        { std::lock_guard g(v.area->mutex); v.area->document.modified = false; }        // asked once
+        { std::lock_guard g(v.area->mutex); v.area->document.saved(); }        // asked once
         if (!host().interactive()) return;
         std::string l = host().language();
         if (host().confirm(tr(l, "app.saveChanges"), tr(l, "app.save"), tr(l, "app.dontSave")))

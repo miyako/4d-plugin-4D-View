@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "View/View-test/Project/Sources/Methods/test_commands.4dm"
 TYPES = {"integer": ("l", "Integer"), "real": ("r", "Real"), "text": ("t", "Text"), "date": ("d", "Date"), "time": ("h", "Time"),
-         "picture": ("p", "Picture"), "blob": ("b", "Blob"), "pointer": ("z", "Pointer")}
+         "picture": ("p", "Picture"), "blob": ("b", "Blob"), "pointer": ("z", "Pointer"), "object": ("o", "Object")}
 TEXT_ARRAYS = {"names", "array", "methods", "signatures", "arrayVar", "arrayMet", "arrayCom", "strings"}
 # Needs a printer; tested elsewhere.
 SKIPPED = {"PV PRINT", "PV PRINT FORMULAS"}

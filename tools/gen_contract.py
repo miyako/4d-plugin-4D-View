@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = ROOT / "contracts"
-LETTER = {"integer": "L", "text": "T", "real": "R", "date": "D", "time": "H", "picture": "P", "blob": "O", "array": "Y", "pointer": "Z"}
-KIND = {"integer": "integer", "text": "text", "real": "real", "date": "date", "time": "time", "picture": "picture", "blob": "blob", "array": "array", "pointer": "pointer"}
+LETTER = {"integer": "L", "text": "T", "real": "R", "date": "D", "time": "H", "picture": "P", "blob": "O", "array": "Y", "pointer": "Z", "object": "J"}
+KIND = {"integer": "integer", "text": "text", "real": "real", "date": "date", "time": "time", "picture": "picture", "blob": "blob", "array": "array", "pointer": "pointer", "object": "object"}
 
 
 def load(name):
@@ -32,7 +32,12 @@ def constants():
 
 def manifest():
     legacy, commands = load("legacy-manifest.json"), load("commands.json")
-    assert [c["name"] for c in commands["commands"]] == [re.match(r"[^(:]+", c["syntax"]).group(0) for c in legacy["commands"][1:]]
+    names = [re.match(r"[^(:]+", c["syntax"]).group(0) for c in legacy["commands"][1:]]
+    assert [c["name"] for c in commands["commands"][:len(names)]] == names
+    for c in commands["commands"][len(names):]:                        # commands that the original plug-in did not have
+        assert c.get("extension")
+        params = ";".join("&" + LETTER[p["type"]] for p in c["params"])
+        legacy["commands"].append({"theme": c["theme"], "syntax": c["name"] + (f"({params})" if params else "") + (f":{LETTER[c['returns']]}" if c.get("returns") else ""), "threadSafe": False})
     legacy["id"] = commands["pluginId"]
     return json.dumps(legacy, indent=2, ensure_ascii=False) + "\n"
 

@@ -977,6 +977,9 @@
    "params": {
     "arrayCom": "Names"
    }
+  },
+  "PV Get document report": {
+   "about": "Tells what the opened file held and the document does not: an object with `sheets`, `kept`, `lost` and `warnings`. New in this plug-in. See [Excel workbooks](../06-files-and-printing.md#excel-workbooks)."
   }
  }
 }

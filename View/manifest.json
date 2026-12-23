@@ -856,6 +856,11 @@
       "theme": "PV Allowed Input",
       "syntax": "PV GET ALLOWED COM LIST(&L;&Y)",
       "threadSafe": false
+    },
+    {
+      "theme": "PV Document",
+      "syntax": "PV Get document report(&L):J",
+      "threadSafe": false
     }
   ]
 }

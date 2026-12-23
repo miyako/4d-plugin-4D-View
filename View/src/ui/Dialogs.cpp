@@ -577,11 +577,11 @@ static Err replaceAll(Host& host, const AreaPtr& a, const Area::Find& f, int& co
     for (Pos p : found) {
         Err e = replaceCell(host, a, f, p);
         if (e == Err::ok) { ++count; last = p; continue; }
-        if (e != Err::readOnly && e != Err::locked) { std::lock_guard g(a->mutex); a->document.rollback(); return e; }
+        if (e != Err::readOnly && e != Err::locked) { takeBack(host, a); return e; }
     }
-    if (!count) { std::lock_guard g(a->mutex); a->document.rollback(); host.beep(); return Err::ok; }
+    if (!count) { takeBack(host, a); host.beep(); return Err::ok; }
     if (count > 1) last = {};
-    if (fire(host, a, {event::cellValueChanged, 0, last.col, last.row, 0})) { std::lock_guard g(a->mutex); a->document.rollback(); ++a->changes; }
+    if (fire(host, a, {event::cellValueChanged, 0, last.col, last.row, 0})) takeBack(host, a);
     return Err::ok;
 }
 

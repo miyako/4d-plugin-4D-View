@@ -14,6 +14,7 @@
 | `.fromBlob($blob)` → cs.ViewKit.Area | Replaces the document by one from `.toBlob()`. |
 | `.trusted` → Boolean | Whether formulas and links may use the project's methods and variables. False after open(). |
 | `.modified` → Boolean | Whether the user or the program changed the document since it was opened or saved. |
+| `.report` → Object | What the opened file held and the document does not: `{sheets; kept; lost; warnings}`. Each item of lost has a kind for code and a text. Saving under the same name would lose it. |
 | `.range($left; $top; $right; $bottom)` → cs.ViewKit.Range | range(`"B2"`), range(`"A1:C10"`), range(`"Total"`) (a cell name) or range(2; 2; 3; 10). |
 | `.names()` → Object | `{Total: {left; top; right; bottom}`; …} for the named cells. |
 | `.selection` → Collection | The selected ranges. |

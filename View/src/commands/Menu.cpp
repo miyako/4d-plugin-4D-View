@@ -37,7 +37,7 @@ Err clearCells(Host& host, const AreaPtr& area, int parts) {
         ++area->changes;
     }
     host.redraw(*area);
-    if (parts & (partValues | partFormulas)) if (fire(host, area, {event::cellValueChanged, 0, one.col, one.row, 0})) { std::lock_guard g(area->mutex); area->document.rollback(); ++area->changes; }
+    if (parts & (partValues | partFormulas)) if (fire(host, area, {event::cellValueChanged, 0, one.col, one.row, 0})) takeBack(host, area);
     return Err::ok;
 }
 
@@ -102,10 +102,10 @@ Err userCommand(Host& host, const AreaPtr& area, std::int32_t c, std::int32_t mo
         if (auto i = area->commandMethods.find(c); i != area->commandMethods.end()) method = i->second;
     }
     if (!method.empty() && host.callMethod(method, {{area->id}, {c}, {modifiers}})) return Err::ok;       // the method replaces the command
-    return runCommand(host, area, c);
+    return runCommand(host, area, c, true);
 }
 
-Err runCommand(Host& host, const AreaPtr& area, std::int32_t c) {
+Err runCommand(Host& host, const AreaPtr& area, std::int32_t c, bool user) {
     CommandState state;
     {
         std::lock_guard g(area->mutex);
@@ -130,12 +130,12 @@ Err runCommand(Host& host, const AreaPtr& area, std::int32_t c) {
         return Err::ok;
     }
     auto locked = [&](auto fn) { { std::lock_guard g(area->mutex); fn(*area); ++area->changes; } host.redraw(*area); return Err::ok; };
-    auto step = [&](const char* label, auto fn) {
+    auto step = [&](const char* label, auto fn, bool asks = false) {                    // asks: changed() follows, and needs the step
         {
             std::lock_guard g(area->mutex);
             area->document.begin(label);
             if (Err e = fn(*area); e != Err::ok) { area->document.rollback(); return e; }
-            if (!area->document.allowUndo) area->document.clearUndo();
+            if (!area->document.allowUndo && !asks) area->document.clearUndo();
             area->repeatCommand = c;
             area->repeatProperties.clear();
             ++area->changes;
@@ -154,18 +154,57 @@ Err runCommand(Host& host, const AreaPtr& area, std::int32_t c) {
         for (int i : edges) f.e[std::size_t(i)] = {area->borderKind, area->borderColor};
         return f;
     };
+    // New and Open can be undone. Where undo is off, the changes would be gone: ask, as when the area closes.
+    auto offerSave = [&] {
+        std::string path;
+        std::int32_t format;
+        {
+            std::lock_guard g(area->mutex);
+            if (area->document.allowUndo || !area->document.modified || !area->get(area::savingDialog) || !host.interactive()) return Err::ok;
+            path = area->path;
+            format = area->format;
+        }
+        std::string l = host.language();
+        if (!host.confirm(tr(l, "app.saveChanges"), tr(l, "app.save"), tr(l, "app.dontSave"))) return Err::ok;
+        if (Err e = saveFile(host, area, path, true, format); e != Err::ok) return e;
+        std::lock_guard g(area->mutex);
+        return area->document.modified ? Err::cancelled : Err::ok;                      // the dialog for the file was cancelled
+    };
     switch (c) {
         case 1: case 2: {
             cancelEntry(area);
-            return locked([&](Area& a) { if (c == 1) a.document.undo(); else a.document.redo(); a.fitDocument(); });
+            return undoStep(host, area, c == 2);
         }
         case 3: return copyCells(host, area, true);
         case 4: return copyCells(host, area, false);
         case 5: return pasteSpecial(host, area, partAll);
         case 7: { Selection s; { std::lock_guard g(area->mutex); s.set(area->document.all()); } return changeSelection(host, area, s); }
         case 20: return host.fullScreen(area);
-        case 100: return locked([&](Area& a) { bool undo = a.document.allowUndo; applyDefaultSize(a); a.document.reset(a.document.sheet().columns, a.document.sheet().rows); a.document.allowUndo = undo; a.document.foreign = a.document.forbidden = false; a.path.clear(); a.selection.clear(); a.current = a.previous = {1, 1}; a.columns = a.rows = {Pane{}}; a.fitDocument(); });
-        case 101: return openFile(host, area, "", false);
+        case 100: {
+            if (Err e = offerSave(); e != Err::ok) return e;
+            return locked([&](Area& a) {
+                Document d;
+                d.automatic = a.document.automatic;
+                d.allowedVariables = a.document.allowedVariables;
+                d.allowedMethods = a.document.allowedMethods;
+                d.allowedCommands = a.document.allowedCommands;
+                std::int32_t columns, rows;
+                { std::lock_guard k(globalMutex()); columns = pluginSettings().v[2]; rows = pluginSettings().v[3]; }
+                d.reset(columns, rows);
+                a.replaceDocument(std::move(d), user || a.document.canUndo() ? "undo.new" : nullptr);        // as for other changes by code
+                a.document.modified = false;
+                a.path.clear();
+                a.warnings.clear();
+                a.sheets.clear();
+                a.selection.clear();
+                a.current = a.previous = {1, 1};
+                a.columns = a.rows = {Pane{}};
+                a.activeColumnPane = a.activeRowPane = 0;
+                a.sortedColumn = a.sortOrder = 0;
+                a.fitDocument();
+            });
+        }
+        case 101: if (Err e = offerSave(); e != Err::ok) return e; { std::lock_guard g(area->mutex); user |= area->document.canUndo(); } return openFile(host, area, "", false, user);
         case 102: { std::string p; std::int32_t f; { std::lock_guard g(area->mutex); p = area->path; f = area->format; } return saveFile(host, area, p, true, f); }
         case 103: return saveFile(host, area, "", true, 0);
         case 104: { auto b = exportBytes(host, area, 0, nullptr); return b ? host.saveTemplate(area, b.value) : b.error; }
@@ -198,8 +237,8 @@ Err runCommand(Host& host, const AreaPtr& area, std::int32_t c) {
             if (c == 128) {                                                              // the current cell when it matches, then on to the next one
                 if (findCell(host, area, f, at, false) == at) {
                     { std::lock_guard g(area->mutex); area->document.begin("undo.replace"); }
-                    if (Err e = replaceCell(host, area, f, at); e != Err::ok) { std::lock_guard g(area->mutex); area->document.rollback(); if (e != Err::readOnly && e != Err::locked) return e; }
-                    else if (fire(host, area, {event::cellValueChanged, 0, at.col, at.row, 0})) { std::lock_guard g(area->mutex); area->document.rollback(); }
+                    if (Err e = replaceCell(host, area, f, at); e != Err::ok) { takeBack(host, area); if (e != Err::readOnly && e != Err::locked) return e; }
+                    else changed(host, area, at.col, at.row);
                 }
             }
             Pos p = findCell(host, area, f, at, true);
@@ -216,7 +255,10 @@ Err runCommand(Host& host, const AreaPtr& area, std::int32_t c) {
             if (isDynamic || r.top == r.bottom) return sortColumn(host, area, key, c - 130);
             return step("undo.sort", [&](Area& a) { return a.document.sort(r, true, {{key, c == 132}}); });
         }
-        case 134: case 135: return step("undo.fill", [&](Area& a) { for (const Range& r : a.targets()) if (Err e = a.document.fill(r, c == 134); e != Err::ok) return e; return Err::ok; });
+        case 134: case 135: {
+            if (Err e = step("undo.fill", [&](Area& a) { for (const Range& r : a.targets()) if (Err x = a.document.fill(r, c == 134); x != Err::ok) return x; return Err::ok; }, true); e != Err::ok) return e;
+            return changed(host, area, 0, 0);
+        }
         case 144: return locked([&](Area& a) { a.properties[area::horGrid] = a.properties[area::vertGrid] = !state.checked; });
         case 147: return locked([&](Area& a) { a.pageBreaks = !a.pageBreaks; });
         case 148: return locked([&](Area& a) { a.references = !a.references; });

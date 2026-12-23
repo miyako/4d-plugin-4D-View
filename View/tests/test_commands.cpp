@@ -3,14 +3,15 @@
 #include "core/Strings.h"
 #include "fake_host.h"
 #include "test.h"
+#include <fstream>
 
 using namespace pv;
 
 TEST(every_command_is_there) {
-    CHECK_EQ(commandTable().size(), std::size_t(170));
+    CHECK_EQ(commandTable().size(), std::size_t(171));
     std::set<std::string> done;
     for (auto l : {detail::areaHandlers(), detail::cellHandlers(), detail::dataHandlers(), detail::fileHandlers()}) for (const auto& c : l) { CHECK(findCommand(c.name)); CHECK(done.insert(c.name).second); }
-    CHECK_EQ(done.size(), std::size_t(170));
+    CHECK_EQ(done.size(), std::size_t(171));
     for (std::size_t i = 0; i < commandTable().size(); ++i) CHECK_EQ(commandTable()[i].selector, int(i) + 2);
     for (std::int32_t c : allCommands()) for (const char* l : {"en", "ja"}) CHECK(commandName(l, c).rfind("cmd.", 0) != 0);
 }
@@ -435,4 +436,257 @@ TEST(user_drag_and_resize) {
     CHECK(a->current == Pos({3, 3}) && a->selection.ranges()[0] == Range({3, 3, 3, 3}));      // the selection goes with the cells
     CHECK_EQ(int(clearCells(s.host, a, partAll)), 0);
     CHECK(!a->document.contentAt({3, 3}));
+}
+// Undo writes back what a change wrote outside the sheet, and nothing else.
+TEST(undo_of_linked_values) {
+    Session s;
+    int a = s.area;
+    auto undo = [&] { return s.run("PV EXECUTE COMMAND", a, 1); };
+    auto redo = [&] { return s.run("PV EXECUTE COMMAND", a, 2); };
+    s.host.variables["v"] = Value::of(5);
+    s.run("PV SET CELL VARIABLE", a, 2, 1, "v");
+    CHECK_EQ(enterText(s.host, s.ptr(), {1, 1}, "1"), Err::ok);
+    CHECK_EQ(enterText(s.host, s.ptr(), {2, 1}, "99"), Err::ok);
+    CHECK_NEAR(s.host.variables["v"].number, 99, 0);
+    undo();
+    CHECK_NEAR(s.host.variables["v"].number, 5, 0);
+    CHECK_NEAR(s.real("PV Get cell num value", a, 2, 1), 5, 0);
+    CHECK_NEAR(s.real("PV Get cell num value", a, 1, 1), 1, 0);                 // the entry before stays
+    redo();
+    CHECK_NEAR(s.host.variables["v"].number, 99, 0);
+    CHECK_NEAR(s.real("PV Get cell num value", a, 2, 1), 99, 0);
+    s.host.variables["v"] = Value::of(7);                                       // somebody else
+    CHECK_EQ(undo(), Err::changedElsewhere);
+    CHECK_NEAR(s.host.variables["v"].number, 7, 0);
+    CHECK_NEAR(s.real("PV Get cell num value", a, 1, 1), 1, 0);
+    s.host.variables["v"] = Value::of(99);
+    CHECK_EQ(undo(), Err::ok);                                                  // the step was kept
+    CHECK_NEAR(s.host.variables["v"].number, 5, 0);
+    undo();
+    CHECK_EQ(s.number("PV Get cell value type", a, 1, 1), 0);
+
+    s.host.methods["No"] = [&](const std::vector<Arg>&) { return Value::ofBool(true); };
+    s.run("PV ON EVENT", a, 9, "No");
+    CHECK_EQ(enterText(s.host, s.ptr(), {2, 1}, "42"), Err::cancelled);
+    CHECK_NEAR(s.host.variables["v"].number, 5, 0);
+    s.host.methods["No"] = [&](const std::vector<Arg>&) { s.run("PV SET CELL NUM VALUE", a, 3, 3, 1.0); return Value::ofBool(true); };
+    CHECK_EQ(enterText(s.host, s.ptr(), {2, 1}, "42"), Err::cancelled);
+    CHECK_NEAR(s.host.variables["v"].number, 5, 0);
+    s.run("PV ON EVENT", a, 9, "");
+}
+TEST(undo_of_controls) {
+    Session s;
+    int a = s.area;
+    s.host.variables["check"] = Value::of(0);
+    s.host.variables["button"] = Value::of(0);
+    s.run("PV SET CELL CONTROL", a, 1, 1, 3, "check", "", "Paid");
+    s.run("PV SET CELL CONTROL", a, 1, 2, 1, "button", "", "Go");
+    enterText(s.host, s.ptr(), {3, 1}, "1");
+    pressControl(s.host, s.ptr(), {1, 1});
+    CHECK_NEAR(s.host.variables["check"].number, 1, 0);
+    pressControl(s.host, s.ptr(), {1, 2});                                      // a button makes no step
+    s.run("PV EXECUTE COMMAND", a, 1);
+    CHECK_NEAR(s.host.variables["check"].number, 0, 0);
+    CHECK_NEAR(s.real("PV Get cell num value", a, 3, 1), 1, 0);
+    CHECK_EQ(s.number("PV Get cell boolean value", a, 1, 1), 0);
+}
+TEST(undo_of_records_and_arrays) {
+    Session s;
+    int a = s.area;
+    auto T = [](const char* t) { return Value::ofText(t); };
+    s.host.records = {{T("Ann"), T("Paris"), Value::of(1), {}}, {T("Bob"), T("Rome"), Value::of(1), {}}, {T("Eve"), T("Oslo"), Value::of(3), {}}};
+    s.host.selection = {0, 1, 2};
+    CHECK_EQ(s.run("PV ADD DYNAMIC FIELDS", a, 1, ints({1, 1}), ints({1, 3}), strings({"", ""})), Err::ok);
+    CHECK_EQ(enterText(s.host, s.ptr(), {2, 1}, "10"), Err::ok);
+    CHECK_NEAR(s.host.records[0][2].number, 10, 0);
+    s.host.selection = {2, 1, 0};                                               // the same record in another row
+    CHECK_EQ(s.run("PV EXECUTE COMMAND", a, 1), Err::ok);
+    CHECK_NEAR(s.host.records[0][2].number, 1, 0);
+    CHECK_NEAR(s.host.records[2][2].number, 3, 0);
+    CHECK_EQ(s.run("PV EXECUTE COMMAND", a, 2), Err::ok);
+    CHECK_NEAR(s.host.records[0][2].number, 10, 0);
+    s.host.selection = {2, 1};                                                  // not in the selection any more
+    CHECK_EQ(s.run("PV EXECUTE COMMAND", a, 1), Err::changedElsewhere);
+    CHECK_NEAR(s.host.records[0][2].number, 10, 0);
+    s.host.selection = {0, 1, 2};
+    s.host.failWrites = 0;
+    CHECK_EQ(s.run("PV EXECUTE COMMAND", a, 1), Err::locked);
+    s.host.failWrites = -1;
+    CHECK_EQ(s.run("PV EXECUTE COMMAND", a, 1), Err::ok);
+    s.host.keyField = 0;                                                        // no primary key: the record is not found again
+    CHECK_EQ(enterText(s.host, s.ptr(), {2, 1}, "20"), Err::ok);
+    CHECK_EQ(s.run("PV EXECUTE COMMAND", a, 1), Err::changedElsewhere);
+    CHECK_NEAR(s.host.records[0][2].number, 20, 0);
+    s.host.keyField = 1;
+
+    // Two records in one step: both or none.
+    Session r;
+    a = r.area;
+    r.host.records = {{T("Ann"), T("Paris"), Value::of(1), {}}, {T("Bob"), T("Rome"), Value::of(1), {}}};
+    r.host.selection = {0, 1};
+    r.run("PV ADD DYNAMIC FIELDS", a, 1, ints({1, 1}), ints({1, 3}), strings({"", ""}));
+    enterText(r.host, r.ptr(), {5, 5}, "x");
+    r.run("PV SET CELL NUM VALUE", a, 2, 1, 8.0);
+    r.run("PV SET CELL NUM VALUE", a, 2, 2, 8.0);
+    r.run("PV SET CELL NUM VALUE", a, 2, 2, 9.0);
+    r.host.records[1][2] = Value::of(0);
+    CHECK_EQ(r.run("PV EXECUTE COMMAND", a, 1), Err::changedElsewhere);
+    CHECK_NEAR(r.host.records[0][2].number, 8, 0);
+    r.host.records[1][2] = Value::of(9);
+    CHECK_EQ(r.run("PV EXECUTE COMMAND", a, 1), Err::ok);
+    CHECK(r.host.records[0][2].number == 1 && r.host.records[1][2].number == 1);
+    r.run("PV EXECUTE COMMAND", a, 2);
+    r.host.failWrites = 1;                                                      // the second write fails: the first is put back
+    CHECK_EQ(r.run("PV EXECUTE COMMAND", a, 1), Err::locked);
+    r.host.failWrites = -1;
+
+    Session q;
+    a = q.area;
+    q.host.arrays["n"] = {ArrayValue::Type::real, {Value::of(5), Value::of(5), Value::of(1)}};
+    q.run("PV ADD DYNAMIC ARRAYS", a, strings({"n"}));
+    CHECK_EQ(enterText(q.host, q.ptr(), {1, 1}, "6"), Err::ok);
+    q.run("PV EXECUTE COMMAND", a, 1);
+    CHECK_NEAR(q.host.arrays["n"].items[0].number, 5, 0);
+    q.run("PV EXECUTE COMMAND", a, 2);
+    CHECK_NEAR(q.host.arrays["n"].items[0].number, 6, 0);
+    sortColumn(q.host, q.ptr(), 1, 2);
+    CHECK_EQ(q.run("PV EXECUTE COMMAND", a, 1), Err::changedElsewhere);
+}
+TEST(undo_of_new_and_open) {
+    Session s;
+    int a = s.area;
+    auto cell = [&] { return s.real("PV Get cell num value", a, 1, 1); };
+    auto modified = [&] { return s.number("PV Get document property", a, 4); };
+    enterText(s.host, s.ptr(), {1, 1}, "1");
+    s.run("PV SAVE DOCUMENT", a, "one.xlsx", 0, 1, 0);
+    enterText(s.host, s.ptr(), {1, 1}, "2");
+    s.run("PV EXECUTE COMMAND", a, 100);
+    CHECK(cell() == 0 && modified() == 0 && s.ptr()->path.empty());
+    enterText(s.host, s.ptr(), {1, 1}, "3");
+    s.run("PV EXECUTE COMMAND", a, 1);
+    CHECK_EQ(cell(), 0.0);
+    s.run("PV EXECUTE COMMAND", a, 1);                                          // New itself
+    CHECK(cell() == 2 && modified() == 1 && s.ptr()->path == "one.xlsx");
+    s.run("PV EXECUTE COMMAND", a, 1);
+    CHECK(cell() == 1 && modified() == 0);
+    for (int i = 0; i < 3; ++i) s.run("PV EXECUTE COMMAND", a, 2);
+    CHECK(cell() == 3 && modified() == 1 && s.ptr()->path.empty());
+    s.run("PV SAVE DOCUMENT", a, "two.xlsx", 0, 1, 0);                          // says nothing about the document before it
+    for (int i = 0; i < 3; ++i) s.run("PV EXECUTE COMMAND", a, 1);
+    CHECK(cell() == 1 && modified() == 0);
+
+    s.host.chosen = "two.xlsx";
+    enterText(s.host, s.ptr(), {1, 1}, "4");
+    s.run("PV EXECUTE COMMAND", a, 101);
+    CHECK(cell() == 3 && s.ptr()->path == "two.xlsx");
+    s.run("PV EXECUTE COMMAND", a, 1);
+    CHECK(cell() == 4 && s.ptr()->path == "one.xlsx");
+    s.run("PV EXECUTE COMMAND", a, 2);
+    CHECK_EQ(cell(), 3.0);
+    s.run("PV OPEN DOCUMENT", a, "one.xlsx", 0);                                // by code: nothing to undo
+    CHECK(!s.ptr()->document.canUndo() && cell() == 1);
+
+    s.run("PV SET AREA PROPERTY", a, area::allowUndo, 0);                       // without undo it asks
+    s.host.dialogs = true;
+    enterText(s.host, s.ptr(), {1, 1}, "5");
+    s.host.answer = true;
+    s.host.asked = 0;
+    s.run("PV EXECUTE COMMAND", a, 100);
+    CHECK(s.host.asked == 1 && cell() == 0);
+    s.run("PV OPEN DOCUMENT", a, "one.xlsx", 0);
+    CHECK_EQ(cell(), 5.0);
+}
+TEST(modified_means_differs_from_the_file) {
+    Session s;
+    int a = s.area;
+    auto modified = [&] { return s.number("PV Get document property", a, 4); };
+    enterText(s.host, s.ptr(), {1, 1}, "1");
+    enterText(s.host, s.ptr(), {1, 1}, "2");
+    s.run("PV SAVE DOCUMENT", a, "m.xlsx", 0, 1, 0);
+    CHECK_EQ(modified(), 0);
+    s.run("PV EXECUTE COMMAND", a, 1);
+    CHECK_EQ(modified(), 1);
+    s.run("PV EXECUTE COMMAND", a, 1);
+    CHECK_EQ(modified(), 1);
+    s.run("PV EXECUTE COMMAND", a, 2);
+    s.run("PV EXECUTE COMMAND", a, 2);
+    CHECK_EQ(modified(), 0);
+}
+TEST(fill_tells_the_event_method) {
+    Session s;
+    int a = s.area, calls = 0;
+    bool cancel = false;
+    std::vector<std::int32_t> seen;
+    s.host.methods["Event"] = [&](const std::vector<Arg>& v) { ++calls; seen.clear(); for (const Arg& x : v) seen.push_back(std::get<std::int32_t>(x.v)); return Value::ofBool(cancel); };
+    s.run("PV SET CELL NUM VALUE", a, 1, 1, 5.0);
+    s.run("PV ON EVENT", a, 9, "Event");
+    { Selection x; x.set({1, 1, 1, 3}); std::lock_guard g(s.ptr()->mutex); s.ptr()->selection = x; }
+    s.run("PV EXECUTE COMMAND", a, 134);
+    CHECK_EQ(calls, 1);
+    CHECK((seen == std::vector<std::int32_t>{a, 9, 0, 0, 0, 0}));
+    CHECK_NEAR(s.real("PV Get cell num value", a, 1, 3), 5, 0);
+    s.run("PV EXECUTE COMMAND", a, 1);
+    cancel = true;
+    s.run("PV EXECUTE COMMAND", a, 134);
+    CHECK_EQ(s.number("PV Get cell value type", a, 1, 3), 0);
+    s.run("PV SET AREA PROPERTY", a, area::allowUndo, 0);                       // also without undo
+    s.run("PV EXECUTE COMMAND", a, 134);
+    CHECK_EQ(s.number("PV Get cell value type", a, 1, 3), 0);
+    cancel = false;
+    s.run("PV EXECUTE COMMAND", a, 134);
+    CHECK(s.number("PV Get cell value type", a, 1, 3) == 1 && !s.ptr()->document.canUndo());
+}
+// A workbook of another application: what cannot be kept is told, and a formula never becomes an error.
+TEST(workbook_from_elsewhere) {
+    Session s;
+    int a = s.area;
+    std::ifstream in(VIEW_TEST_DATA "/other-application.xlsx", std::ios::binary);
+    s.host.files["in.xlsx"] = Bytes(std::istreambuf_iterator<char>(in), {});
+    CHECK_EQ(s.run("PV OPEN DOCUMENT", a, "in.xlsx", 0), Err::ok);
+    CHECK_EQ(s.text("PV Get cell formula", a, 2, 4), std::string("=SUM(B2:B3)*Rate"));
+    CHECK_NEAR(s.real("PV Get cell num value", a, 2, 4), 24, 0);
+    json::Value r;
+    CHECK(json::parse(s.text("PV Get document report", a), r));
+    CHECK(r["sheets"].size() == 2 && r["sheets"].items()[0]["name"].string() == "Sales" && r["sheets"].items()[0]["edited"].boolean() && !r["sheets"].items()[1]["edited"].boolean());
+    std::set<std::string> lost;
+    for (const auto& l : r["lost"].items()) { CHECK(!l["text"].string().empty()); CHECK(lost.insert(l["kind"].string()).second); }
+    CHECK((lost == std::set<std::string>{"charts", "comments", "conditional", "filter", "formulas", "frozen", "links", "outline", "protection", "rich", "sheets", "tab", "tables", "validation"}));
+    CHECK_EQ(r["warnings"].size(), std::size_t(0));
+
+    s.run("PV SAVE DOCUMENT", a, "out.xlsx", 0, 1, 0);
+    json::parse(s.text("PV Get document report", a), r);
+    CHECK(r["lost"].size() == 0 && r["sheets"].size() == 1);
+    ZipReader z;
+    z.open(s.host.files["out.xlsx"]);
+    std::string sheet = z.text("xl/worksheets/sheet1.xml"), book = z.text("xl/workbook.xml");
+    CHECK(sheet.find("<f>") == std::string::npos);                              // Rates and Rate are not in this file
+    CHECK(sheet.find("<v>24</v>") != std::string::npos);
+    CHECK(book.find("name=\"Sales\"") != std::string::npos);
+    s.run("PV OPEN DOCUMENT", a, "out.xlsx", 0);
+    CHECK_EQ(s.text("PV Get cell formula", a, 2, 4), std::string("=SUM(B2:B3)*Rate"));
+    CHECK_EQ(s.text("PV Get cell formula", a, 3, 4), std::string("=Rates!A1"));
+    CHECK_NEAR(s.real("PV Get cell num value", a, 2, 4), 24, 0);
+    json::parse(s.text("PV Get document report", a), r);
+    CHECK_EQ(r["lost"].size(), std::size_t(0));
+
+    s.host.files["in.xlsm"] = s.host.files["in.xlsx"];
+    s.run("PV OPEN DOCUMENT", a, "in.xlsm", 0);
+    CHECK(s.ptr()->path.empty());                                               // Save asks for a name: an .xlsx called .xlsm does not open in Excel
+    CHECK_EQ(s.run("PV Get document report", 999), Err::viewArea);
+}
+// Formulas that this version does not calculate are written when Excel finds all they need in the file.
+TEST(kept_formulas) {
+    auto written = [](const char* f) {
+        Document d;
+        d.edit().names.push_back({"Total", {1, 1, 1, 1}});
+        auto g = parseFormula(f, Dialect::excel, 100, 100);
+        g->supported = false;
+        d.setFormula({2, 2}, std::make_shared<const Formula>(std::move(*g)));
+        ZipReader z;
+        Bytes b = writeXlsx(d);
+        z.open(b);
+        return z.text("xl/worksheets/sheet1.xml").find("<f>") != std::string::npos;
+    };
+    for (const char* f : {"XLOOKUP(A1,B:B,$C$1:$C$9)", "_xlfn.LET(_xlpm.x,1E3,_xlpm.x+1)", "FOO(\"Rates!A1\",TRUE)&\"[x]\"", "BAR(Total)", "FOO(#REF!)", "FOO(1:1)"}) CHECK(written(f));
+    for (const char* f : {"Rates!A1", "'My sheet'!A1", "SUM(Sales[Qty])", "[1]Book!A1", "FOO(Rate)", "FOO(\xE7\xA8\x8E\xE7\x8E\x87)", "Tax*2"}) CHECK(!written(f));
 }

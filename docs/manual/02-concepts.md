@@ -264,4 +264,14 @@ See [Error codes](reference/errors.md).
 
 The user can undo 100 steps. What your code changes on its own is no step, but after something the user did, it becomes one that **Undo** takes back as a whole.
 
+An edit in a linked cell, a dynamic column or a control also changes a variable, an array or a record. Undo writes the old value back there too. It first checks that nobody has changed the value since. If somebody has, nothing is undone, and the error is 1015. The same happens when:
+
+- the record is no longer in the selection, or is not the current record of a linked field
+- the table has no primary key, so the record cannot be found again for certain
+- the array was sorted by a click on its header
+
+**File > New** and **Open** can be undone as well: the document before them comes back, with its name. Opening a document with `PV OPEN DOCUMENT` or `PV BLOB TO AREA` empties the list instead. Where undo is off, New and Open ask whether to save the changes, unless `pv saving dialog` is off.
+
+Saving keeps the steps. `pv document modified` is 1 whenever the document differs from what was saved, also after an undo.
+
 `PV SET AREA PROPERTY` with `pv allow undo redo` turns undo off, which saves memory in large sheets.

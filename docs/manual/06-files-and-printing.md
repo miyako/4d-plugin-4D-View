@@ -28,10 +28,29 @@ Formulas that call your methods, and the few functions that Excel lacks, are wri
 4D View opens other people's workbooks too, with these limits:
 
 - It reads the **active sheet** only.
-- Charts, comments, conditional formats and data validation are left out. Pivot tables come in as plain cells.
+- Charts, shapes, comments, links, conditional formats, data validation, frozen panes, filters, outlines and macros are left out. Tables and pivot tables come in as plain cells.
+- A formula that needs another sheet, a table or a function that View does not have keeps its text and its last value. It is not calculated again. If it needs something that is not in the saved file, Excel finds the value there, and View finds the formula too.
 - Encrypted files are refused.
+- A workbook with macros (`.xlsm`) or a template (`.xltx`) opens without a name, so **Save** asks for one.
 
-When a user opens such a file, a message says what is missing. Your code gets no message, so do not save over a workbook that you did not make: **saving under the same name loses what was left out**.
+**Saving under the same name loses what was left out.** When a user opens such a file, a message says what is missing. Your code asks:
+
+```4d
+var $report : Object
+$report:=PV Get document report(budget)  // in ViewKit: $area.report
+If ($report.lost.length>0)
+	ALERT($report.lost.extract("text").join("\r"))
+End if
+```
+
+| Property | |
+|:--|:--|
+| `sheets` | The sheets of the file: `name`, and `edited` for the one you see |
+| `lost` | What saving would lose. `kind` is a word for your code, such as `charts` or `sheets`; `text` is a sentence in English |
+| `kept` | Empty in this version |
+| `warnings` | Other remarks about the file |
+
+After saving, `lost` is empty: the file then holds what the document holds.
 
 ## Other formats
 
